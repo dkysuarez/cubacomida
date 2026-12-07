@@ -4,13 +4,14 @@ Uso: python -m cubacomida.construir
      python -m cubacomida.construir --unico   (todo en un solo archivo, para una demo)
 """
 import json
+import re
 import shutil
 import sys
 from datetime import date, datetime, timedelta, timezone
 
 from .categorias import CATEGORIAS, categoria_de
-from .normalizar import TIPOS
-from .recolectar import DATA, leer_csv, reclasificar
+from .normalizar import BASICOS, TIPOS
+from .recolectar import DATA, clasificar, leer_csv
 from .tiendas import PROVINCIAS, TIENDAS
 
 RAIZ = DATA.parent
@@ -34,18 +35,20 @@ def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=
         ficha = (f["tienda"], f["id"])
         if f["fecha"] >= corte.get(ficha, ""):
             cambios.setdefault(ficha, []).append([f["fecha"], float(f["eur"])])
-    productos, tiendas = [], {}
+    productos, tiendas, todos = [], {}, clasificar(estado)
     for clave, t in estado["tiendas"].items():
         if clave not in TIENDAS or t["fecha"] < restar(hoy, DIAS_VIGENTE):
             continue
         base = TIENDAS[clave]["base"]
-        tiendas[clave] = {"n": TIENDAS[clave]["nombre"], "b": base, "f": t["fecha"]}
-        for p in map(reclasificar, t["productos"]):
+        tiendas[clave] = {"n": TIENDAS[clave]["nombre"], "b": base, "f": t["fecha"], "c": TIENDAS[clave]["contacto"]}
+        for p in (x for x in todos if x["tienda"] == clave):
             fila = {"i": p["id"], "t": clave, "n": p["nombre"], "u": p["url"][len(base):], "e": p["eur"],
                     "g": categoria_de(p["nombre"]), "p": [PROVINCIAS.index(x) for x in p["provincias"]]}
             h = [x for x in cambios.get((clave, p["id"]), []) if x[0] >= desde]
             if len(h) > 1:
                 fila["h"] = h[-60:]
+            if p["foto"]:
+                fila["f"] = p["foto"]
             if p["tipo"]:
                 fila.update(k=p["tipo"], c=p["cant"])
             productos.append(fila)
@@ -54,7 +57,7 @@ def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=
         if f["fecha"] >= desde and f["tienda"] in tiendas:
             serie.setdefault(f["tipo"], []).append([f["fecha"], f["tienda"], float(f["min"])])
     return {"tipos": {k: {"n": v[0], "u": v[1], "q": v[2]} for k, v in TIPOS.items()},
-            "categorias": {k: v[0] for k, v in CATEGORIAS.items()}, "provincias": PROVINCIAS,
+            "basicos": BASICOS, "categorias": {k: v[0] for k, v in CATEGORIAS.items()}, "provincias": PROVINCIAS,
             "tiendas": tiendas, "tasas": tasas, "serie": serie, "productos": productos, "hoy": hoy}
 
 
@@ -76,9 +79,9 @@ def principal():
     (sitio / "datos.json").write_text(texto, "utf-8")
     if "--unico" in sys.argv:
         html = (web / "index.html").read_text("utf-8")
-        html = html.replace('<link rel="stylesheet" href="estilo.css">', "<style>" + (web / "estilo.css").read_text("utf-8") + "</style>")
-        html = html.replace('<script src="app.js" defer></script>', "")
-        html = html.replace("</body>", f'<script type="application/json" id="datos">{texto}</script>\n<script>' + (web / "app.js").read_text("utf-8") + "</script>\n</body>")
+        html = re.sub(r"<link[^>]*estilo\.css[^>]*>", lambda _: "<style>" + (web / "estilo.css").read_text("utf-8") + "</style>", html)
+        html = re.sub(r"<script[^>]*app\.js[^>]*></script>", "", html)
+        html = html.replace("</body>", f'<script type="application/json" id="datos">{texto}</script>\n<script type="module">' + (web / "app.js").read_text("utf-8").replace("</script", "<\\/script") + "</script>\n</body>")
         (sitio / "demo.html").write_text(html, "utf-8")
     print(f"sitio/: {len(datos['productos'])} productos, datos de {len(texto.encode()) // 1024} KB")
 

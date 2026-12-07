@@ -83,6 +83,10 @@ class Servidor(unittest.TestCase):
             servidor.CUENTAS = True
             servidor._cache.clear()
 
+    def test_el_navegador_revisa_si_hay_version_nueva(self):
+        for ruta in ("/", "/app.js", "/sw.js", "/datos.json"):
+            self.assertIn("no-cache", self.c.get(ruta).headers["cache-control"])
+
     def test_protecciones(self):
         self.assertEqual(self.c.post("/api/entrar", json=A, headers={"x-cubacomida": ""}).status_code, 403)
         estados = [self.c.post("/api/entrar", json=A).status_code for _ in range(11)]

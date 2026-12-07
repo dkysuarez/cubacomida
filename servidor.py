@@ -20,12 +20,14 @@ from pydantic import BaseModel, Field
 from . import usuarios as U
 from .construir import RAIZ, cargar, hoy_cuba
 from .normalizar import TIPOS
-from .recolectar import DATA
+from .recolectar import DATA, HOSTS_FOTO
 from .recolectar import principal as recolectar
-from .tiendas import PROVINCIAS
+from .tiendas import PROVINCIAS, TIENDAS
 
 DIAS_GRATIS = 30
 ALERTAS = {False: 1, True: 20}
+FOTOS = " ".join([t["base"] for t in TIENDAS.values()] + ["https://" + h for h in HOSTS_FOTO])
+CUENTAS = os.environ.get("CUBACOMIDA_CUENTAS") == "1"  # apagadas hasta que toque cobrar
 PLAN = {"precio": os.environ.get("CUBACOMIDA_PRECIO", "2 USD al mes"), "contacto": os.environ.get("CUBACOMIDA_CONTACTO", ""),
         "dias_gratis": DIAS_GRATIS, "alertas_gratis": ALERTAS[False], "alertas_pro": ALERTAS[True]}
 
@@ -59,8 +61,10 @@ async def proteger(request: Request, seguir):
     # Un formulario de otro sitio no puede mandar esta cabecera: corta el CSRF.
     if request.method not in ("GET", "HEAD") and request.headers.get("x-cubacomida") != "1":
         return Response(status_code=403)
+    if request.url.path.startswith("/api/") and not CUENTAS:
+        return Response(status_code=404)
     r = await seguir(request)
-    r.headers["Content-Security-Policy"] = "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
+    r.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' " + FOTOS + "; font-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
     r.headers["X-Content-Type-Options"] = "nosniff"
     r.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     if request.url.path.startswith("/api/"):
@@ -76,7 +80,7 @@ def datos(pro):
     marca = (hoy_cuba(), *((DATA / f).stat().st_mtime_ns if (DATA / f).exists() else 0
                            for f in ("catalogo.json", "historial.csv", "diario.csv", "tasas.json", "cortes.csv")))
     if _cache.get(pro, (None,))[0] != marca:
-        _cache[pro] = (marca, json.dumps({**cargar(None if pro else DIAS_GRATIS), "plan": PLAN}, ensure_ascii=False, separators=(",", ":")).encode())
+        _cache[pro] = (marca, json.dumps({**cargar(DIAS_GRATIS if CUENTAS and not pro else None), **({"plan": PLAN} if CUENTAS else {})}, ensure_ascii=False, separators=(",", ":")).encode())
     return _cache[pro][1]
 
 

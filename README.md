@@ -10,7 +10,7 @@
 
 - Saber si un producto está a buen precio, normal o caro.
 - Comparar entre tiendas y ver si ha subido o bajado.
-- Armar tu jaba y saber dónde te conviene comprar.
+- Escribir por WhatsApp, llamar o abrir la publicación de quien vende, con un toque.
 - Seguir productos sin crear una cuenta.
 - Elegir tema claro u oscuro, no cargar fotos y usarla sin conexión.
 

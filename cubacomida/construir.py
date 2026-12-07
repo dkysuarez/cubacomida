@@ -40,7 +40,7 @@ def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=
         if clave not in TIENDAS or t["fecha"] < restar(hoy, DIAS_VIGENTE):
             continue
         base = TIENDAS[clave]["base"]
-        tiendas[clave] = {"n": TIENDAS[clave]["nombre"], "b": base, "f": t["fecha"]}
+        tiendas[clave] = {"n": TIENDAS[clave]["nombre"], "b": base, "f": t["fecha"], "c": TIENDAS[clave]["contacto"]}
         for p in (x for x in todos if x["tienda"] == clave):
             fila = {"i": p["id"], "t": clave, "n": p["nombre"], "u": p["url"][len(base):], "e": p["eur"],
                     "g": categoria_de(p["nombre"]), "p": [PROVINCIAS.index(x) for x in p["provincias"]]}

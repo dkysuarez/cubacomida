@@ -36,7 +36,6 @@ main{padding:18px 14px calc(96px + env(safe-area-inset-bottom));min-width:0}
 .abajo li{flex:1}
 .abajo a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;font-size:13px;text-decoration:none;color:var(--suave)}
 .abajo a[aria-current]{color:var(--tinta);font-weight:600}
-.abajo b{position:absolute;top:3px;left:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--mango);color:var(--mtinta);font-size:13px;line-height:20px;text-align:center;animation:salto .35s}
 
 .pizarra{background:var(--verde);color:#fff;margin:-18px -14px 0;padding:14px 18px 22px}
 .pizarra h1{font-size:25px}
@@ -53,8 +52,6 @@ main{padding:18px 14px calc(96px + env(safe-area-inset-bottom));min-width:0}
 .boton.si{background:var(--verde);border-color:var(--verde);color:#fff}
 .boton.mango{background:var(--mango);border-color:var(--mango);color:var(--mtinta)}
 .boton.ancho{width:100%;margin-top:18px}
-.salto{animation:salto .35s}
-@keyframes salto{40%{transform:scale(1.12)}}
 
 .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:22px 14px}
 .carril{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -14px;padding:2px 14px 10px;scroll-padding:14px}
@@ -77,15 +74,29 @@ main{padding:18px 14px calc(96px + env(safe-area-inset-bottom));min-width:0}
 .sello.caro{background:var(--carof);color:var(--caro)}
 .tarjeta .sello{margin-top:8px}
 
+.tarjeta{display:flex;flex-direction:column}
+.rapido{display:flex;gap:6px;margin-top:auto;padding-top:10px}
+.rapido .boton{min-height:44px;padding:0 10px;font-size:15px}
+.rapido .si{flex:1}
+.tel{font-size:14px;padding:9px 0 4px;text-align:center;white-space:nowrap}
+.contacto li{display:flex;align-items:center;gap:10px;min-height:46px;border-bottom:1px solid var(--raya);max-width:460px}
+.contacto li a{flex:1;font-size:17px;overflow-wrap:anywhere}
+.contacto li button{display:flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;color:var(--suave);padding:0}
+.contacto .acciones{margin:12px 0 8px}
+.vendedores{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:18px}
+.vendedores>li{background:var(--capa);border-radius:18px;padding:18px;display:flex;flex-direction:column}
+.vendedores h2{margin:0}
+.vendedores .ancho{margin-top:auto}
+
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:10px}
 .cats a{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;background:var(--tono);border-radius:14px;padding:12px 6px;text-align:center;text-decoration:none;font-size:14px;line-height:1.2;font-weight:600}
 .cats .dibujo{width:54px}
 .basicos{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));column-gap:36px}
-.basicos a,.jaba li,.totales li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--raya);text-decoration:none}
-.basicos .foto,.jaba .foto,.jaba li>i{width:52px;flex:none;border-radius:10px}
-.basicos span,.jaba span,.totales span{flex:1;min-width:0}
-.basicos small,.jaba small,.totales small{display:block;overflow-wrap:anywhere}
-.basicos b,.totales b{font:400 24px/1 var(--rotulo);text-align:right;white-space:nowrap}
+.basicos a{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--raya);text-decoration:none}
+.basicos .foto{width:52px;flex:none;border-radius:10px}
+.basicos span{flex:1;min-width:0}
+.basicos small{display:block;overflow-wrap:anywhere}
+.basicos b{font:400 24px/1 var(--rotulo);text-align:right;white-space:nowrap}
 .basicos b small{font:14px system-ui,sans-serif}
 .titulo{display:flex;align-items:center;gap:16px;background:var(--tono);border-radius:18px;padding:14px 18px}
 .titulo .dibujo{width:76px;flex:none}
@@ -122,14 +133,6 @@ select{border:1px solid var(--borde);border-radius:10px;background:var(--fondo);
 .ficha .corazon{position:static;border:1px solid var(--borde);border-radius:50%;color:var(--tinta);width:48px;height:48px}
 .ficha .corazon .icono{background:none}
 .ficha .corazon[aria-pressed=true]{color:#e8445a}
-.cuenta{display:flex;align-items:center}
-.cuenta button{width:44px;height:44px;border:0;border-radius:50%;background:var(--capa);font-size:22px}
-.cuenta output{min-width:62px;text-align:center;font-size:15px;font-weight:600}
-.jaba li{flex-wrap:wrap;gap:4px 12px}
-.jaba span{flex:1 1 calc(100% - 64px)}
-.jaba .cuenta{margin-left:auto}
-.totales{max-width:620px}
-.totales li:first-child b{color:var(--bien)}
 .vacio{text-align:center;padding:12vh 10px;max-width:440px;margin:auto}
 .vacio .boton{margin-top:12px}
 
@@ -154,7 +157,6 @@ legend{font-weight:600;padding:0;margin-bottom:6px}
 .opciones :focus-visible+span{outline:3px solid #e08a00}
 .brindis{position:fixed;inset:auto 14px calc(78px + env(safe-area-inset-bottom));z-index:6;display:grid;place-items:center;pointer-events:none}
 .brindis p{display:flex;gap:16px;align-items:center;background:var(--tinta);color:var(--fondo);border-radius:14px;padding:8px 18px;pointer-events:auto;animation:subir .2s}
-.brindis a,.brindis button{background:none;border:0;padding:8px 0;font-weight:600;text-decoration:underline;white-space:nowrap}
 footer{margin-top:44px;padding-top:12px;border-top:1px solid var(--raya);font-size:14px;color:var(--suave)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
 
@@ -172,7 +174,6 @@ footer{margin-top:44px;padding-top:12px;border-top:1px solid var(--raya);font-si
  .abajo{position:static;background:none;border:0;max-width:1240px;margin:auto;padding:0 24px;height:0}
  .abajo ul{position:absolute;top:78px;gap:6px}
  .abajo a{flex-direction:row;padding:10px 14px;font-size:16px;gap:8px}
- .abajo b{position:static}
  main{padding:74px 0 60px}
  .pizarra{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:0;border-radius:22px;padding:30px 34px}
  .pizarra ul{margin:0}.pizarra h1{font-size:32px}.total{font-size:112px}
@@ -181,7 +182,6 @@ footer{margin-top:44px;padding-top:12px;border-top:1px solid var(--raya);font-si
  .carril{margin:0;padding:2px 2px 12px}.carril .tarjeta{flex-basis:176px}.chips{margin:0 0 10px;padding:3px;flex-wrap:wrap}
  .cats{grid-template-columns:repeat(auto-fill,minmax(124px,1fr))}
  .ficha{grid-template-columns:360px 1fr;gap:34px;align-items:start}.ficha .foto{max-height:none}.ficha h1{font-size:36px}
- .jaba li{flex-wrap:nowrap}.jaba span{flex:1}
  dialog{max-width:460px;margin:auto;border-radius:22px}
  .brindis{bottom:26px}
 }

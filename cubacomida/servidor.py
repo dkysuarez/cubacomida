@@ -69,6 +69,8 @@ async def proteger(request: Request, seguir):
     r.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     if request.url.path.startswith("/api/"):
         r.headers["Cache-Control"] = "no-store"
+    else:
+        r.headers.setdefault("Cache-Control", "no-cache")  # pregunta siempre si hay versión nueva
     return r
 
 

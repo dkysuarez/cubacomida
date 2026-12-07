@@ -5,7 +5,7 @@ export const oir = f => { oyentes.add(f); return () => oyentes.delete(f) };
 export let D = null;
 export const S = {
   prov: leer('prov', 2), mon: leer('mon', 'USD'), fuera: leer('fuera', []), tema: leer('tema', 'auto'), fotos: leer('fotos', true),
-  jaba: leer('jaba', {}), sigo: leer('sigo', {}),
+  sigo: leer('sigo', {}),
 };
 export const poner = (k, v) => { S[k] = v; try { localStorage.setItem(k, JSON.stringify(v)) } catch {} if (k === 'tema') vestir(); limpiarMemoria(); oyentes.forEach(f => f()) };
 
@@ -21,7 +21,6 @@ export async function cargar() {
   if (inc) D = JSON.parse(inc.textContent);
   else { const r = await fetch('datos.json'); if (!r.ok) throw new Error(r.status); D = await r.json() }
   for (const p of D.productos) { p.id = p.t + '/' + p.i; p.v = bonito(p.n); p.b = plano(p.n) }
-  for (const k in S.jaba) if (!D.tipos[k] && !D.productos.some(p => p.id === k)) delete S.jaba[k];
 }
 
 export const plano = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -68,24 +67,17 @@ const CANASTA = ['arroz', 'frijol', 'azucar', 'aceite', 'huevo', 'pollo', 'espag
 export const canasta = () => recordar('c', () => {
   const ks = CANASTA.filter(k => ofertas(k).length), dias = {};
   ks.forEach(k => minimos(k).forEach(([f, m]) => (dias[f] ??= []).push(m * D.tipos[k].q)));
-  return { ks, falta: CANASTA.length - ks.length, total: ks.reduce((s, k) => s + mejor(k, null, D.tipos[k].q).e, 0), pts: Object.entries(dias).filter(([, v]) => v.length === ks.length).map(([f, v]) => [f, v.reduce((a, b) => a + b)]).sort() };
+  return { ks, falta: CANASTA.length - ks.length, total: ks.reduce((s, k) => s + comprar(k, D.tipos[k].q), 0), pts: Object.entries(dias).filter(([, v]) => v.length === ks.length).map(([f, v]) => [f, v.reduce((a, b) => a + b)]).sort() };
 });
 
-// --- Jaba: cosas en general ("arroz") o un producto exacto ("tienda/id") ---
-export const enJaba = () => Object.keys(S.jaba).length;
-export const paso = k => !D.tipos[k] ? 1 : Math.min({ lb: 1, l: 1, ud: 6, rollo: 4 }[D.tipos[k].u], D.tipos[k].q);
-export const echar = (k, n) => { const j = { ...S.jaba }, v = +((j[k] || 0) + n).toFixed(2); if (v > 0) j[k] = v; else delete j[k]; poner('jaba', j) };
-export const nombre = k => D.tipos[k]?.n || D.productos.find(p => p.id === k)?.v;
-export const mejor = (k, t, q = S.jaba[k]) => {
-  // Paquetes enteros. El margen hace que 4 lb y 2 kg cuenten como lo mismo.
-  const o = D.tipos[k] ? ofertas(k).map(p => { const n = Math.max(1, Math.ceil(q / p.c - .03)); return { p, n, e: n * p.e } })
-    : visibles().filter(p => p.id === k).map(p => ({ p, n: q, e: q * p.e }));
-  return o.filter(x => !t || x.p.t === t).sort((a, b) => a.e - b.e)[0];
-};
-export function cuentas() {
-  const ks = Object.keys(S.jaba), sumar = t => { const r = ks.map(k => [k, mejor(k, t)]); return { t, si: r.filter(x => x[1]), no: r.filter(x => !x[1]).map(x => nombre(x[0])), e: r.reduce((s, x) => s + (x[1]?.e || 0), 0) } };
-  return { porT: Object.keys(D.tiendas).map(sumar).filter(x => x.si.length).sort((a, b) => a.no.length - b.no.length || a.e - b.e), mix: sumar() };
-}
-export const mensaje = m => `Mi compra en CubaComida (${provincia()}):\n` + m.si.map(([, x]) => `${x.n} x ${x.p.v}, ${D.tiendas[x.p.t].n}: ${dinero(x.e)}\n${D.tiendas[x.p.t].b + x.p.u}`).join('\n') + `\nTotal sin envío: ${dinero(m.e)}`;
+// Lo que cuesta de verdad juntar q libras: paquetes enteros. El margen hace que 4 lb y 2 kg cuenten como lo mismo.
+export const comprar = (k, q) => Math.min(...ofertas(k).map(p => Math.max(1, Math.ceil(q / p.c - .03)) * p.e));
+
+// --- Contacto ---
+export const publicacion = p => D.tiendas[p.t].b + p.u;
+export const telefono = n => n.startsWith('53') ? `+53 ${n.slice(2)}` : n.startsWith('34') ? `+34 ${n.slice(2).replace(/(\d{3})(?=\d)/g, '$1 ')}` : '+' + n;
+export const escribir = (n, p) => `https://wa.me/${n}?text=` + encodeURIComponent(p
+  ? `Hola, vi en CubaComida: ${p.v}, a ${p.e.toFixed(2)} €. ¿Está disponible${p.p.includes(S.prov) ? ` para entregar en ${provincia()}` : ''}?\n${publicacion(p)}`
+  : 'Hola, los encontré en CubaComida y quiero hacer una pregunta.');
 
 export const seguir = p => { const s = { ...S.sigo }; if (s[p.id]) delete s[p.id]; else s[p.id] = [D.tiendas[p.t].f, p.e]; poner('sigo', s) };

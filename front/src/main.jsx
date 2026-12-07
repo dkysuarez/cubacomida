@@ -3,7 +3,7 @@ import { flushSync } from 'preact/compat';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Dibujo, Icono, tono } from './dibujos.jsx';
 import './estilo.css';
-import { D, S, canasta, cambio, cant, cargar, cuentas, dinero, echar, enJaba, fecha, juicio, mejor, mensaje, minimos, nombre, ofertas, oir, paso, plano, poner, por, provincia, seguir, tasa, un, vestir, visibles } from './tienda.js';
+import { D, S, cambio, canasta, cant, cargar, comprar, dinero, escribir, fecha, juicio, minimos, ofertas, oir, plano, poner, por, provincia, publicacion, seguir, tasa, telefono, un, vestir, visibles } from './tienda.js';
 
 // --- Piezas ---
 function Foto({ p, grande }) {
@@ -27,8 +27,24 @@ const Tarjeta = ({ p, nota }) => <li class="tarjeta">
     <small>{nota || (p.k ? `${dinero(por(p))} por ${un(p.k)}` : D.tiendas[p.t].n)}</small>
     {(nota || p.k) && <small>{D.tiendas[p.t].n}</small>}
   </a>
+  <div class="rapido"><a class="boton si" href={escribir(D.tiendas[p.t].c.whatsapp[0], p)} target="_blank" rel="noopener" aria-label={`Escribir por WhatsApp a ${D.tiendas[p.t].n} sobre ${p.v}`}><Icono n="chat" />Escribir</a>
+    <a class="boton" href={publicacion(p)} target="_blank" rel="noopener" aria-label={`Abrir la publicación de ${p.v}`}><Icono n="enlace" /></a></div>
+  <a class="tel" href={`tel:+${D.tiendas[p.t].c.telefono}`}>{telefono(D.tiendas[p.t].c.telefono)}</a>
   <Corazon p={p} />
 </li>;
+
+function Contacto({ t, p }) { // WhatsApp primero: casi todos estos números son de fuera de Cuba
+  const { n, b, c } = D.tiendas[t], otros = c.whatsapp.slice(1);
+  const copiar = async x => { try { await navigator.clipboard.writeText('+' + x); avisar('Número copiado') } catch { avisar('No se pudo copiar. Mantén pulsado el número.') } };
+  return <div class="contacto">
+    <div class="acciones"><a class="boton mango" href={escribir(c.whatsapp[0], p)} target="_blank" rel="noopener"><Icono n="chat" />Escribir por WhatsApp</a>
+      <a class="boton si" href={p ? publicacion(p) : b} target="_blank" rel="noopener"><Icono n="enlace" />{p ? 'Ver la publicación' : 'Abrir su página'}</a>{p && <Corazon p={p} />}</div>
+    <ul><li><Icono n="tel" /><a href={`tel:+${c.telefono}`}>{telefono(c.telefono)}</a><button onClick={() => copiar(c.telefono)}><Icono n="copiar" />Copiar</button></li>
+      {otros.map(x => <li key={x}><Icono n="chat" /><a href={escribir(x, p)} target="_blank" rel="noopener">{telefono(x)}</a><button onClick={() => copiar(x)}><Icono n="copiar" />Copiar</button></li>)}
+      {c.correo && <li><Icono n="correo" /><a href={`mailto:${c.correo}`}>{c.correo}</a></li>}</ul>
+    {(c.horario || !c.telefono.startsWith('53')) && <p class="nota">{c.horario && `${c.horario}. `}{!c.telefono.startsWith('53') && `El número de ${n} es de fuera de Cuba: por WhatsApp no pagas llamada internacional.`}</p>}
+  </div>;
+}
 
 function Rejilla({ o }) {
   const [n, mas] = useState(24);
@@ -67,9 +83,8 @@ function Inicio() {
   return <>
     <section class="pizarra">
       <div><h1>La comida básica hoy sale en</h1><p class="total">{dinero(c.total)}</p>
-        <p>{x == null ? `Comprando cada cosa donde sale mejor en ${provincia()}.` : x ? `${x < 0 ? 'Bajó' : 'Subió'} ${Math.abs(x)}% desde el ${fecha(a[0])}.` : `Cuesta lo mismo que el ${fecha(a[0])}.`} Sin contar el envío.</p>
-        <button class="boton mango" onClick={() => { poner('jaba', { ...Object.fromEntries(c.ks.map(k => [k, D.tipos[k].q])), ...S.jaba }); location.hash = '#/jaba' }}>Echar todo a la jaba</button></div>
-      <ul>{c.ks.map(k => <li key={k}><a href={`#/p/${k}`}><span>{D.tipos[k].n}</span><i>{cant(k, D.tipos[k].q)}</i><b>{dinero(mejor(k, null, D.tipos[k].q).e)}</b></a></li>)}</ul>
+        <p>{x == null ? `Comprando cada cosa donde sale mejor en ${provincia()}.` : x ? `${x < 0 ? 'Bajó' : 'Subió'} ${Math.abs(x)}% desde el ${fecha(a[0])}.` : `Cuesta lo mismo que el ${fecha(a[0])}.`} Sin contar el envío.</p></div>
+      <ul>{c.ks.map(k => <li key={k}><a href={`#/p/${k}`}><span>{D.tipos[k].n}</span><i>{cant(k, D.tipos[k].q)}</i><b>{dinero(comprar(k, D.tipos[k].q))}</b></a></li>)}</ul>
     </section>
     <h2>Buenos precios de hoy</h2><ul class="carril" tabindex="0" aria-label="Buenos precios de hoy">{buenos.slice(0, 14).map(p => <Tarjeta key={p.id} p={p} />)}</ul>
     <h2>¿Qué buscas?</h2><Categorias />
@@ -98,7 +113,7 @@ function Tipo({ k }) {
   const tiendas = Object.keys(D.tiendas).map(t => o.find(p => p.t === t)).filter(Boolean).sort((a, b) => por(a) - por(b));
   const x = pts.length > 1 && Math.round((pts[pts.length - 1][1] / pts[0][1] - 1) * 100);
   return <><h1>{T.n}</h1><p class="gran">{dinero(por(o[0]))} <small>por {un(k)}, lo más barato en {provincia()}</small></p>
-    <Echar k={k} n={T.q} t={`Echar ${cant(k, T.q)} a la jaba`} />
+    <p>Lo vende {D.tiendas[o[0].t].n}: <a href={`#/x/${o[0].id}`}>{o[0].v}</a>, a {dinero(o[0].e)}.</p><Contacto t={o[0].t} p={o[0]} />
     <h2>¿En qué tienda sale mejor?</h2>{tiendas.length > 1 ? <><p>En {D.tiendas[tiendas[0].t].n} te ahorras {dinero(por(tiendas[1]) - por(tiendas[0]))} por {un(k)}.</p><Barras filas={tiendas.map(p => [D.tiendas[p.t].n, por(p), `#/x/${p.id}`, p.v])} /></> : <p>Por ahora solo lo vende {D.tiendas[o[0].t].n}.</p>}
     <h2>¿Ha subido o bajado?</h2>{pts.length > 1 ? <><p>{x ? `${x < 0 ? 'Bajó' : 'Subió'} ${Math.abs(x)}% desde el ${fecha(pts[0][0])}.` : `Cuesta lo mismo que el ${fecha(pts[0][0])}.`}</p><Linea pts={pts} /></> : <p>Empezamos a anotarlo el {fecha(pts[0]?.[0] || D.hoy)}. Vuelve mañana para ver si cambió.</p>}
     <h2>Todas las opciones</h2><Rejilla o={o} /></>;
@@ -113,27 +128,19 @@ function Producto({ id }) {
     <h1>{p.v}</h1><p class="gran">{dinero(p.e)} {p.k && <small>{dinero(por(p))} por {un(p.k)}</small>}</p>
     {j && <p class="dictamen"><Sello j={j} /> {j.d}</p>}
     {otra && Math.abs(dif) * tasa() >= .01 && <p>En {D.tiendas[otra.t].n}, lo más barato sale en <a href={`#/x/${otra.id}`}>{dinero(Math.abs(dif))} {dif > 0 ? 'más' : 'menos'} por {un(p.k)}</a>.</p>}
-    <div class="acciones"><a class="boton si" href={D.tiendas[p.t].b + p.u} target="_blank" rel="noopener">Ver en {D.tiendas[p.t].n}</a><Echar k={p.id} n={1} t="Echar a la jaba" /><Corazon p={p} /></div>
+    <h2>Contactar a {D.tiendas[p.t].n}</h2><Contacto t={p.t} p={p} />
     <p class="nota">Precio revisado el {fecha(f)}. Llega a {p.p.map(x => D.provincias[x]).join(', ') || 'donde indique la tienda'}.</p></div></div>
     <h2>¿Ha subido o bajado?</h2>{pts.length > 1 ? <><p>{c.t}.</p><Linea key={id} pts={pts} /></> : <p>No ha cambiado desde que lo anotamos.</p>}
     {p.k && ofertas(p.k).length > 1 && <><h2>Parecidos, del más barato al más caro</h2><ul class="carril" tabindex="0" aria-label="Productos parecidos">{ofertas(p.k).filter(x => x !== p).slice(0, 12).map(x => <Tarjeta key={x.id} p={x} />)}</ul></>}</>;
 }
 
-function Echar({ k, n, t }) {
-  const [ya, si] = useState(false);
-  return <button class={'boton mango' + (ya ? ' salto' : '')} onAnimationEnd={() => si(false)} onClick={() => { echar(k, n); si(true); avisar(`${nombre(k)}: en la jaba`) }}><Icono n="jaba" />{t}</button>;
+function Vendedores() {
+  return <><h1>Vendedores</h1><p class="nota">Habla directo con quien vende. CubaComida no cobra ni se mete en el trato.</p>
+    <ul class="vendedores">{Object.entries(D.tiendas).map(([t, T]) => { const n = D.productos.filter(p => p.t === t).length; return <li key={t}><h2>{T.n}</h2><p>{n} productos. Entrega en {[...new Set(D.productos.filter(p => p.t === t).flatMap(p => p.p))].sort((a, b) => a - b).map(i => D.provincias[i]).join(', ')}.</p><Contacto t={t} /><a class="boton ancho" href={`#/v/${t}`}>Ver sus productos</a></li> })}</ul></>;
 }
-
-function Jaba() {
-  const ks = Object.keys(S.jaba);
-  if (!ks.length) return <Vacio t="Tu jaba está vacía">Echa lo que necesitas y te decimos cuánto cuesta en cada tienda.</Vacio>;
-  const { porT, mix } = cuentas(), usadas = new Set(mix.si.map(x => x[1].p.t)).size, lo = porT.filter(x => !x.no.length), falta = x => x.no.length ? `Le falta: ${x.no.join(', ')}` : 'Lo tiene todo';
-  return <><h1>Tu jaba</h1><ul class="jaba">{ks.map(k => { const m = mix.si.find(x => x[0] === k)?.[1]; return <li key={k}>{m ? <Foto p={m.p} key={m.p.id} /> : <i />}<span>{nombre(k)}<small>{m ? (D.tipos[k] ? `${m.n} x ${m.p.v}` : D.tiendas[m.p.t].n) : `No llega a ${provincia()}`}</small></span><div class="cuenta"><button aria-label={`Menos ${nombre(k)}`} onClick={() => echar(k, -paso(k))}>−</button><output>{D.tipos[k] ? cant(k, S.jaba[k]) : S.jaba[k]}</output><button aria-label={`Más ${nombre(k)}`} onClick={() => echar(k, paso(k))}>+</button></div></li> })}</ul>
-    <h2>¿Dónde te conviene comprar?</h2>
-    {lo.length > 1 && <p>Comprando todo en {D.tiendas[lo[0].t].n} te ahorras {dinero(lo[1].e - lo[0].e)}.</p>}
-    <ul class="totales">{porT.map(x => <li key={x.t}><span>Solo en {D.tiendas[x.t].n}<small>{falta(x)}</small></span><b>{dinero(x.e)}</b></li>)}{usadas > 1 && <li><span>Cada cosa donde sale mejor<small>{usadas} pedidos. {mix.no.length ? falta(mix) : ''}</small></span><b>{dinero(mix.e)}</b></li>}</ul>
-    <p class="nota">Contamos paquetes enteros. Mira el envío en la tienda antes de pagar.</p>
-    <div class="acciones">{mix.si.length > 0 && <a class="boton si" target="_blank" rel="noopener" href={`https://wa.me/?text=${encodeURIComponent(mensaje(mix))}`}>Mandar la lista por WhatsApp</a>}<button class="boton" onClick={() => { const v = S.jaba; poner('jaba', {}); avisar('Jaba vacía', () => poner('jaba', v)) }}>Vaciar</button></div></>;
+function Vendedor({ t }) {
+  const o = D.productos.filter(p => p.t === t).sort((a, b) => (juicio(a)?.x ?? 9) - (juicio(b)?.x ?? 9) || a.e - b.e);
+  return <><h1>{D.tiendas[t].n}</h1><Contacto t={t} /><h2>{o.length} productos</h2><Rejilla o={o} /></>;
 }
 
 function Siguiendo() {
@@ -165,8 +172,8 @@ function Ajustes() {
 }
 function Aviso() {
   const [a, ver] = useState(null), t = useRef();
-  avisar = (m, deshacer) => { clearTimeout(t.current); ver({ m, deshacer }); t.current = setTimeout(() => ver(null), 4000) };
-  return <div class="brindis" role="status">{a && <p key={a.m}>{a.m}{a.deshacer ? <button onClick={() => { a.deshacer(); ver(null) }}>Deshacer</button> : <a href="#/jaba" onClick={() => ver(null)}>Ver jaba</a>}</p>}</div>;
+  avisar = m => { clearTimeout(t.current); ver(m); t.current = setTimeout(() => ver(null), 3000) };
+  return <div class="brindis" role="status">{a && <p>{a}</p>}</div>;
 }
 
 // --- Marco ---
@@ -180,10 +187,10 @@ function App() {
   }, []);
   const clave = r.join('/');
   useLayoutEffect(() => { if (primera.current) { primera.current = false; return } if (r[0] !== 'buscar') { scrollTo(0, 0); main.current.focus({ preventScroll: true }) } }, [clave]);
-  const [v = '', a, b] = r, n = enJaba(), aqui = x => v === x ? 'page' : null;
+  const [v = '', a, b] = r, aqui = x => v === x ? 'page' : null;
   const dias = Math.floor((Date.now() - Math.max(...Object.values(D.tiendas).map(t => +new Date(t.f + 'T12:00')))) / 864e5);
-  const pantalla = v === 'c' && D.categorias[a] ? <Categoria key={a} g={a} /> : v === 'p' && D.tipos[a] ? <Tipo key={a} k={a} /> : v === 'x' ? <Producto id={a + '/' + b} /> : v === 'categorias' ? <><h1>Categorías</h1><Categorias /></> : v === 'jaba' ? <Jaba /> : v === 'siguiendo' ? <Siguiendo /> : v === 'buscar' ? <Buscar q={q} /> : <Inicio />;
-  const Menu = [['', 'inicio', 'Inicio'], ['categorias', 'categorias', 'Categorías'], ['jaba', 'jaba', 'Jaba'], ['siguiendo', 'seguir', 'Siguiendo']];
+  const pantalla = v === 'c' && D.categorias[a] ? <Categoria key={a} g={a} /> : v === 'p' && D.tipos[a] ? <Tipo key={a} k={a} /> : v === 'x' ? <Producto id={a + '/' + b} /> : v === 'categorias' ? <><h1>Categorías</h1><Categorias /></> : v === 'vendedores' ? <Vendedores /> : v === 'v' && D.tiendas[a] ? <Vendedor key={a} t={a} /> : v === 'siguiendo' ? <Siguiendo /> : v === 'buscar' ? <Buscar q={q} /> : <Inicio />;
+  const Menu = [['', 'inicio', 'Inicio'], ['categorias', 'categorias', 'Categorías'], ['vendedores', 'vendedores', 'Vendedores'], ['siguiendo', 'seguir', 'Siguiendo']];
   return <>
     <header><div class="barra">
       {v && !Menu.some(m => m[0] === v) && v !== 'buscar' ? <button class="redondo volver" aria-label="Volver" onClick={() => history.length > 1 ? history.back() : location.hash = '#/'}><Icono n="atras" /></button> : null}
@@ -195,9 +202,9 @@ function App() {
     {dias >= 2 && <p class="viejo" role="status">Estos precios son de hace {dias} días. Conéctate para ver los de hoy.</p>}
     <div class="marco">
       <aside aria-label="Categorías y filtros"><nav><ul>{Object.entries(D.categorias).map(([k, t]) => <li key={k}><a href={`#/c/${k}`} style={{ '--tono': tono(k) }} aria-current={v === 'c' && a === k ? 'page' : null}><Dibujo g={k} />{t}</a></li>)}</ul></nav><Lugar /><Tiendas /></aside>
-      <main ref={main} tabindex="-1">{pantalla}<footer><p>Las tiendas cobran en euros. Usamos 1 € = ${D.tasas.usd_por_eur.toFixed(2)} y 1 € = {D.tasas.cup_por_eur} CUP en el mercado informal ({fecha(D.tasas.fecha_cup)}).</p><p>CubaComida compara precios. La compra la haces directo en la tienda.</p></footer></main>
+      <main ref={main} tabindex="-1">{pantalla}<footer><p>Las tiendas cobran en euros. Usamos 1 € = ${D.tasas.usd_por_eur.toFixed(2)} y 1 € = {D.tasas.cup_por_eur} CUP en el mercado informal ({fecha(D.tasas.fecha_cup)}).</p><p>CubaComida reúne y compara precios. El trato es directo entre tú y quien vende.</p></footer></main>
     </div>
-    <nav class="abajo" aria-label="Principal"><ul>{Menu.map(([h, i, t]) => <li key={h}><a href={'#/' + h} aria-current={aqui(h)}><Icono n={i} lleno={aqui(h) && i !== 'categorias'} />{t}{h === 'jaba' && n > 0 && <b key={n}>{n}</b>}</a></li>)}</ul></nav>
+    <nav class="abajo" aria-label="Principal"><ul>{Menu.map(([h, i, t]) => <li key={h}><a href={'#/' + h} aria-current={aqui(h)}><Icono n={i} lleno={aqui(h) && (i === 'inicio' || i === 'seguir')} />{t}</a></li>)}</ul></nav>
     <Aviso /><Ajustes />
   </>;
 }

@@ -19,7 +19,8 @@ export const Dibujo = ({ g }) => <svg class="dibujo" viewBox="0 0 64 64" aria-hi
 
 const I = {
   inicio: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', categorias: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
-  jaba: 'M5 8h14l1 12H4zM8.500 10V7a3.500 3.500 0 017 0v3', seguir: 'M12 20S4 15 4 9a4 4 0 018-1.500A4 4 0 0120 9c0 6-8 11-8 11z',
+  chat: 'M4 5h16v11H10l-5 4v-4H4zM8 9.500h8M8 12.500h5', tel: 'M6 4h3l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v3a2 2 0 01-2 2A14 14 0 014 6a2 2 0 012-2z', enlace: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6', copiar: 'M9 9h11v11H9zM5 15H4V4h11v1', correo: 'M4 6h16v12H4zM4 7l8 6 8-6', vendedores: 'M4 10l1.500-6h13L20 10M4 10a2.700 2.700 0 005.300 0 2.700 2.700 0 005.400 0 2.700 2.700 0 005.300 0M5.500 13v7h13v-7M10 20v-4h4v4',
+  seguir: 'M12 20S4 15 4 9a4 4 0 018-1.500A4 4 0 0120 9c0 6-8 11-8 11z',
   ajustes: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5', buscar: 'M10.500 4a6.500 6.500 0 100 13 6.500 6.500 0 000-13zM15.500 15.500L20 20',
   atras: 'M15 5l-7 7 7 7', mas: 'M12 5v14M5 12h14', bien: 'M5 13l4 4L19 7', sube: 'M12 19V5M6 11l6-6 6 6', baja: 'M12 5v14M6 13l6 6 6-6', igual: 'M6 12h12', lugar: 'M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 8a2 2 0 100 4 2 2 0 000-4z', cerrar: 'M6 6l12 12M18 6L6 18',
 };

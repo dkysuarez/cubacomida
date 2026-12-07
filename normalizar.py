@@ -14,7 +14,9 @@ TIPOS = {
     "huevo": ("Huevos", "ud", 30, r"^(carton de |caja de )?huevos?\b", r"chocolate|polvo|sorpresa|codorniz"),
     "pollo": ("Muslos y cuartos de pollo", "lb", 10, r"\b(muslos?|contramuslos?|cuartos?( traseros?)?) de pollo", r"empanad|asad|fiambre|deshuesad|ahumad"),
     "pechuga": ("Pechuga de pollo", "lb", 4, r"^pechugas? (de )?pollo", r"empanad|ahumad|lonchead|fiambre"),
-    "picadillo": ("Picadillo", "lb", 2, r"^(bandeja de )?picadillo\b|^carne de res molida", r"soya|vegetal|lata"),
+    "picadillo_mdm": ("Picadillo MDM", "lb", 2, r"^(bandeja de )?picadillo\b.*\bmdm\b", r"$^"),
+    "picadillo_res": ("Picadillo de res", "lb", 2, r"^picadillo\b.*\bres\b|^carne de res molida", r"soya|vegetal|lata|cerdo|pollo"),
+    "picadillo": ("Picadillo de cerdo o mixto", "lb", 2, r"^(bandeja de )?picadillo\b", r"soya|vegetal|lata|\bres 100|paleta de res"),
     "cerdo": ("Carne de cerdo", "lb", 5, r"\b(carne|masas?|lomo|solomillo|boliche|pierna|paleta|chuletas?|costillas?|bistec|bistet|fajitas|troceado)\b.*\bcerdo|\bcerdo (limpio|troceado)", r"ahumad|embutid|conserva|lata|picadillo|hamburgues|adobad|jamon"),
     "res": ("Carne de res", "lb", 3, r"\b(carne|bistec|palomilla|boliche|falda|filete)\b.*\bres\b", r"fiambre|conserva|lata|picadillo|hamburgues|higado|molida|noodle|fideo|sabor|pampeano|beef|beff|caldo"),
     "leche": ("Leche en polvo", "lb", 2, r"^leche (entera )?en polvo", r"formula|sabor|chocolate"),
@@ -27,7 +29,40 @@ TIPOS = {
     "tomate": ("Pasta de tomate", "lb", 1, r"^(pasta|pure|concentrado) (de )?tomate", r"frito"),
     "malanga": ("Malanga", "lb", 5, r"^malanga\b", r"chicharrit|frita|congelad|pure"),
     "detergente": ("Detergente en polvo", "lb", 2, r"^detergente en polvo", r"lavavajilla"),
+    # Desde aquí no salen en la tablilla de básicos, pero sí se comparan entre sí.
+    "garbanzo": ("Garbanzos secos", "lb", 2, r"^garbanzos?\b", r"cocid|diamir|cister|vima|coviran|verdura|chorizo|2[.,]5 kg"),
+    "lenteja": ("Lentejas secas", "lb", 2, r"^lentejas?\b", r"cocid|diamir|cister|vima|chorizo|2[.,]5 kg"),
+    "pasta": ("Pastas cortas y otras", "lb", 2, r"^pasta (elbow|penne|fusilli|macarrones|galo|fettuccine|lazana)", r"$^"),
+    "pescado": ("Pescado congelado", "lb", 2, r"^(filetes?|rodajas?|tronquitos|lomos premium|sardina congelada)\b", r"aceite|empaniz|apanad|salmon|espada|lata|pota"),
+    "atun": ("Atún en lata", "lb", 1, r"^atun\b", r"lomo rojo|rodaja"),
+    "salchicha": ("Salchichas", "lb", 1, r"^salchichas?\b", r"$^"),
+    "chorizo": ("Chorizo", "lb", 1, r"^chorizos?\b", r"$^"),
+    "croqueta": ("Croquetas", "lb", 1, r"^croquetas?\b", r"$^"),
+    "yogurt": ("Yogurt en vasitos", "lb", 1, r"^yogurt?\b.*vasitos", r"$^"),
+    "yogurt_cubeta": ("Yogurt en cubeta", "l", 4, r"^yogurt?\b.*cubeta", r"$^"),
+    "mayonesa": ("Mayonesa", "l", 0.5, r"^mayonesa\b", r"$^"),
+    "ketchup": ("Ketchup", "lb", 1, r"^ketchup\b", r"$^"),
+    "mostaza": ("Mostaza", "lb", 1, r"^mostaza\b", r"$^"),
+    "vinagre": ("Vinagre", "l", 1, r"^vinagre\b", r"balsamico"),
+    "aceituna": ("Aceitunas", "lb", 1, r"^aceitunas?\b", r"$^"),
+    "oliva": ("Aceite de oliva", "l", 1, r"^aceite de oliva", r"$^"),
+    "galleta": ("Galletas", "lb", 1, r"^galletas?\b", r"$^"),
+    "sorbeto": ("Sorbetos", "lb", 1, r"^sorbetos?\b", r"$^"),
+    "mermelada": ("Mermelada y confitura", "lb", 1, r"^(mermelada|confitura)\b", r"$^"),
+    "caramelo": ("Caramelos", "lb", 1, r"^(bolsa de )?caramelos\b", r"$^"),
+    "nectar": ("Néctar y jugo", "l", 1, r"^(nectar|jugo)\b", r"caja"),
+    "refresco": ("Refresco", "l", 2, r"^(refresco|mirinda|seven up)\b", r"polvo|zuko|instantaneo|caja"),
+    "malta": ("Malta", "l", 1, r"^malta\b", r"caja"),
+    "cerveza": ("Cerveza", "l", 1, r"^cerveza\b", r"caja|pack"),
+    "champu": ("Champú", "l", 0.5, r"^(champu|shampoo)\b", r"\+"),
+    "gel": ("Gel de baño", "l", 0.5, r"^gel de (bano|ducha)", r"$^"),
+    "liquido": ("Detergente líquido", "l", 2, r"^detergente liquido", r"$^"),
+    "fregar": ("Lavavajillas", "l", 1, r"^(detergente )?lavavajillas\b", r"$^"),
+    "piso": ("Limpiapisos", "l", 1.5, r"^fregasuelos\b", r"$^"),
+    "dental": ("Pasta dental", "l", 0.1, r"^(pasta dental|colgate)\b", r"infantil"),
+    "papel": ("Papel higiénico", "rollo", 4, r"^papel higienico", r"$^"),
 }
+BASICOS = list(TIPOS)[:list(TIPOS).index("garbanzo")]
 # Dos cosas en un paquete no tienen un precio por libra que signifique algo.
 COMBO = re.compile(r"\+|\bcombo\b|\bcanasta\b|\bsurtid")
 
@@ -82,6 +117,9 @@ def cantidad_de(nombre, unidad):
         nums = [int(n) for n in re.findall(r"(\d+)\s*(?:huevos?|unid\w*|uds?\b|u\b)", t)]
         total = max(nums, default=None)
         return total if total and total <= 400 else None
+    if unidad == "rollo":
+        m = re.search(r"(\d+) rollos", t)
+        return int(m.group(1)) if m else None
     for m in _MEDIDA.finditer(t):
         mult, n1, u1, _n2, u2 = m.groups()
         u = u1 or u2

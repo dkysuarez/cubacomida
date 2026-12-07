@@ -24,6 +24,9 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 AGENTE = "CubaComida/2.0 (+https://github.com/dkysuarez/cubacomida)"
 
 
+HOSTS_FOTO = ("i0.wp.com", "i1.wp.com", "i2.wp.com")  # servicio de imágenes de WordPress
+
+
 class DatosSospechosos(Exception):
     pass
 
@@ -56,16 +59,20 @@ def convertir(crudo, clave):
         provincias = [p for p in PROVINCIAS if plano(p) in cats]
     else:
         provincias = t["provincias"]
+    foto = ((crudo.get("images") or [{}])[0].get("thumbnail") or "").replace("&amp;", "&")
+    if urllib.parse.urlsplit(foto).scheme != "https" or urllib.parse.urlsplit(foto).hostname not in (urllib.parse.urlsplit(t["base"]).hostname, *HOSTS_FOTO):
+        foto = ""
     return armar(clave, str(crudo["id"]), nombre, url, eur, provincias,
-                 variable=bool(precios.get("price_range")))
+                 variable=bool(precios.get("price_range")), foto=foto)
 
 
-def armar(tienda, id_, nombre, url, eur, provincias, variable=False):
+def armar(tienda, id_, nombre, url, eur, provincias, variable=False, foto=""):
     # Un producto con variantes muestra el precio de la más barata, no el del tamaño del nombre.
     tipo = None if variable else tipo_de(nombre)
     cant = cantidad_de(nombre, TIPOS[tipo][1]) if tipo else None
     return {"tienda": tienda, "id": id_, "nombre": nombre, "url": url, "eur": round(eur, 2),
-            "provincias": provincias, "tipo": tipo if cant else None, "cant": cant, "variable": variable}
+            "provincias": provincias, "tipo": tipo if cant else None, "cant": cant,
+            "variable": variable, "foto": foto}
 
 
 def leer_tienda(clave):
@@ -151,10 +158,25 @@ def anotar_cortes(nuevos, previos, hoy, ruta):
                 w.writerow([hoy, p["tienda"], p["id"]])
 
 
+def clasificar(estado):
+    """Todos los productos con las reglas actuales. Si el precio por unidad es absurdo frente a los
+    parecidos, casi siempre la tienda escribió mal el tamaño ("300 cl" por 300 ml): no se compara."""
+    productos = [reclasificar(p) for t in estado["tiendas"].values() for p in t["productos"]]
+    grupos = {}
+    for p in productos:
+        if p["tipo"]:
+            grupos.setdefault(p["tipo"], []).append(p["eur"] / p["cant"])
+    for p in productos:
+        v = grupos.get(p["tipo"], [])
+        if len(v) >= 4 and not 0.35 <= p["eur"] / p["cant"] / median(v) <= 3:
+            p["tipo"] = p["cant"] = None
+    return productos
+
+
 def anotar_diario(estado, ruta):
     """Resumen por día, tienda y tipo: de aquí salen las gráficas del histórico."""
     hechos = {(f["fecha"], f["tienda"]) for f in leer_csv(ruta)}
-    nuevo = not ruta.exists()
+    nuevo, productos = not ruta.exists(), clasificar(estado)
     with open(ruta, "a", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         if nuevo:
@@ -163,8 +185,8 @@ def anotar_diario(estado, ruta):
             if (t["fecha"], clave) in hechos:
                 continue
             grupos = {}
-            for p in map(reclasificar, t["productos"]):
-                if p["tipo"]:
+            for p in productos:
+                if p["tienda"] == clave and p["tipo"]:
                     grupos.setdefault(p["tipo"], []).append(p["eur"] / p["cant"])
             for tipo, v in sorted(grupos.items()):
                 w.writerow([t["fecha"], clave, tipo, round(min(v), 4), round(median(v), 4), len(v)])
@@ -172,7 +194,8 @@ def anotar_diario(estado, ruta):
 
 def reclasificar(p):
     """Aplica las reglas actuales a lo ya guardado, sin volver a descargar."""
-    return armar(p["tienda"], p["id"], p["nombre"], p["url"], p["eur"], p["provincias"], p.get("variable", False))
+    return armar(p["tienda"], p["id"], p["nombre"], p["url"], p["eur"], p["provincias"],
+                 p.get("variable", False), p.get("foto", ""))
 
 
 def principal():
