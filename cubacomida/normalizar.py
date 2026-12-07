@@ -8,7 +8,7 @@ LB_POR_KG = 2.20462
 # Cister, Diamir y Vima (y el formato de 2,5 kg) venden los frijoles ya cocidos, en lata, aunque el nombre no lo diga.
 TIPOS = {
     "arroz": ("Arroz", "lb", 10, r"^(saco de |bolsa de )?arroz\b", r"leche|harina|pollo|marisco|vinagre|precocin"),
-    "frijol": ("Frijoles", "lb", 4, r"^(saco de |bolsa de )?(frijol|judias? negra|alubia)", r"lata|cocid|chorizo|conserva|potaje|cister|diamir|vima|2[.,]5 kg"),
+    "frijol": ("Frijoles", "lb", 4, r"^(saco de |bolsa de )?(frijol|judias? negra|alubia)", r"lata|cocid|condimentad|frasco|salmuera|chorizo|conserva|potaje|cister|diamir|vima|2[.,]5 kg"),
     "azucar": ("Azúcar", "lb", 4, r"^azucar\b", r"glas|vainilla|sobre"),
     "aceite": ("Aceite", "l", 1, r"^(botella de )?aceite\b", r"oliva|motor|coco|corporal|bebe|esencial|atun"),
     "huevo": ("Huevos", "ud", 30, r"^(carton de |caja de )?huevos?\b", r"chocolate|polvo|sorpresa|codorniz"),
@@ -18,7 +18,7 @@ TIPOS = {
     "picadillo_res": ("Picadillo de res", "lb", 2, r"^picadillo\b.*\bres\b|^carne de res molida", r"soya|vegetal|lata|cerdo|pollo"),
     "picadillo": ("Picadillo mixto, de cerdo o de pollo", "lb", 2, r"^(bandeja de )?picadillo\b|^carne de cerdo molida", r"soya|vegetal|lata|\bres 100|paleta de res"),
     "cerdo": ("Carne de cerdo", "lb", 5, r"\b(carne|masas?|lomo|solomillo|boliche|pierna|paleta|chuletas?|costillas?|bistec|bistet|fajitas|troceado)\b.*\bcerdo|\bcerdo (limpio|troceado)", r"ahumad|embutid|conserva|lata|picadillo|molida|su jugo|hamburgues|adobad|jamon"),
-    "res": ("Carne de res", "lb", 3, r"\b(carne|bistec|palomilla|boliche|falda|filete)\b.*\bres\b", r"fiambre|conserva|lata|picadillo|hamburgues|higado|molida|noodle|fideo|sabor|pampeano|beef|beff|caldo"),
+    "res": ("Carne de res", "lb", 3, r"\b(carne|bistec|palomilla|boliche|falda|filete|paleta|canada)\b.*\bres\b", r"fiambre|conserva|lata|picadillo|hamburgues|higado|molida|noodle|fideo|sabor|pampeano|beef|beff|caldo"),
     "leche": ("Leche en polvo", "lb", 2, r"^leche (entera )?en polvo", r"formula|sabor|chocolate"),
     "queso": ("Queso gouda", "lb", 1, r"^queso gouda", r"lasquead.*mortad"),
     "mantequilla": ("Mantequilla", "lb", 1, r"^mantequilla\b", r"mani|minidosis|corporal"),
@@ -30,7 +30,7 @@ TIPOS = {
     "malanga": ("Malanga", "lb", 5, r"^malanga\b", r"chicharrit|frita|congelad|pure"),
     "detergente": ("Detergente en polvo", "lb", 2, r"^detergente en polvo", r"lavavajilla"),
     # Desde aquí no salen en la tablilla de básicos, pero sí se comparan entre sí.
-    "garbanzo": ("Garbanzos secos", "lb", 2, r"^garbanzos?\b", r"cocid|diamir|cister|vima|coviran|verdura|chorizo|2[.,]5 kg"),
+    "garbanzo": ("Garbanzos secos", "lb", 2, r"^garbanzos?\b", r"cocid|jardinera|madrilena|frasco|salmuera|diamir|cister|vima|coviran|verdura|chorizo|2[.,]5 kg"),
     "lenteja": ("Lentejas secas", "lb", 2, r"^lentejas?\b", r"cocid|diamir|cister|vima|chorizo|2[.,]5 kg"),
     "pasta": ("Pastas cortas y otras", "lb", 2, r"^(pasta )?(elbow|penne|fusilli|rigatoni|fettuccine)|^pasta (macarrones|galo|lazana)", r"$^"),
     "pescado": ("Pescado congelado", "lb", 2, r"^(filetes?|rodajas?|tronquitos|lomos premium|sardina congelada)\b", r"aceite|empaniz|apanad|salmon|espada|lata|pota"),

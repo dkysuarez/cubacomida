@@ -42,6 +42,32 @@ JS = r"""() => {
   return Object.values(salida);
 }"""
 
+# Busca cómo pasar de página: "ver más", "siguiente" o el número que sigue. Marca el botón para pulsarlo.
+JS_SIGUIENTE = r"""n => {
+  document.querySelectorAll('[data-cc]').forEach(e => e.removeAttribute('data-cc'));
+  const texto = e => (e.innerText || '').trim().toLowerCase();
+  const sirve = e => e.getClientRects().length && !e.disabled && e.getAttribute('aria-disabled') !== 'true' &&
+    !e.closest('[disabled],.disabled,[class*="carousel"],[class*="swiper"],[class*="slick"],[class*="owl-"],[class*="slider"]') &&
+    !/\/producto\//.test(e.closest('a')?.getAttribute('href') || '');
+  const botones = [...document.querySelectorAll('a,button,li,[role="button"],span')].filter(sirve);
+  const numero = e => texto(e) === String(n) && [e, e.parentElement, e.parentElement?.parentElement].some(
+    p => p && new RegExp('(^|\\s)' + (n - 1) + '\\s+' + n + '(\\s|$)').test(texto(p)) && texto(p).length < 80);
+  const elegido = botones.find(e => /^(ver|cargar|mostrar) m[aá]s( productos| resultados)?$/.test(texto(e)))
+    || botones.find(e => e.rel === 'next' || /^(siguiente|next|p[aá]gina siguiente|next page|go to next page)$/.test((e.getAttribute('aria-label') || '').trim().toLowerCase()))
+    || botones.find(e => /^(siguiente|next|›|»|>|chevron_right|navigate_next|keyboard_arrow_right)$/.test(texto(e)))
+    || botones.filter(numero).pop();
+  if (!elegido) return false;
+  elegido.setAttribute('data-cc', '1');
+  return true;
+}"""
+
+# Para corregir la lectura: los botones y las categorías que enseña la página.
+JS_PISTAS = r"""() => ({
+  url: location.href,
+  categorias: [...new Set([...document.querySelectorAll('a[href*="/categoria/"]')].map(a => a.getAttribute('href') + ' ' + (a.innerText || '').trim()))],
+  botones: [...document.querySelectorAll('button,[role="button"],[class*="pag"],select')].map(e => e.outerHTML.slice(0, 300)).slice(-60),
+})"""
+
 # Un número solo no es un precio ("31" era otra cosa): tiene que llevar $ o USD, dos decimales, y no ser "por libra".
 PRECIO = re.compile(r"(?:US\s?\$|USD|\$)\s*(\d{1,4}(?:[.,]\d{3})*[.,]\d{2})(?!\d)(?!\s*(?:/|x\s|por\s)\s*(?:lb|kg|libra|u))"
                     r"|(\d{1,4}[.,]\d{2})\s*(?:USD|US\$|\$)(?!\s*(?:/|x\s|por\s)\s*(?:lb|kg|libra|u))", re.I)
@@ -61,6 +87,9 @@ def leer_tarjeta(c):
     nombre = " ".join((c["titulo"] or c["alt"]).split())
     if PRECIO.search(nombre) or len(nombre) < 4:
         nombre = " ".join(c["alt"].split())
+    nombre = re.sub(r"\)\s+[^a-záéíóúñü()]+$", ")", nombre)  # la marca repetida al final, en mayúsculas
+    if re.search(r"\bagotado|no disponible|sin existencia", c["entero"], re.I):
+        return None
     if len(nombre) < 4 or not precios:
         return None
     return nombre, min(precios)
@@ -84,22 +113,54 @@ def abrir(p):
     sys.exit("No encontré Edge ni Chrome. Ejecuta: python -m playwright install chromium")
 
 
-def recorrer(pagina, url):
-    pagina.goto(url, wait_until="domcontentloaded", timeout=90_000)
+def abrir_categoria(pagina, url):
+    """Abre la categoría; si la web corta la carga, lo intenta dos veces más."""
+    for intento in range(3):
+        try:
+            pagina.goto(url, wait_until="domcontentloaded", timeout=90_000)
+            break
+        except Exception:
+            if intento == 2:
+                raise
+            time.sleep(5)
     try:
         pagina.wait_for_selector('a[href*="/producto/"]', timeout=40_000)
+        return True
     except Exception:
-        return {}
-    tarjetas, quietas = {}, 0
-    for _ in range(40):
+        return False
+
+
+def bajar(pagina, tarjetas, quietas_max=3, pausa=1.5):
+    """Baja por la página guardando tarjetas hasta que dejan de salir nuevas."""
+    quietas = 0
+    for _ in range(150):
         antes = len(tarjetas)
         tarjetas |= {c["id"]: c for c in pagina.evaluate(JS)}
         quietas = quietas + 1 if len(tarjetas) == antes else 0
-        if quietas == 3:
-            break
+        if quietas == quietas_max:
+            return
+        pagina.evaluate("""() => [...document.querySelectorAll('a[href*="/producto/"]')].pop()?.scrollIntoView({block: 'end'})""")
+        pagina.mouse.move(500, 400)
         pagina.mouse.wheel(0, 1400)
-        time.sleep(1.5)
-    return tarjetas
+        time.sleep(pausa)
+
+
+def recorrer(pagina, pausa=1.5, maximo=60):
+    """Todas las páginas de la categoría abierta: (tarjetas, páginas)."""
+    tarjetas, n = {}, 1
+    bajar(pagina, tarjetas, pausa=pausa)
+    while n < maximo and pagina.evaluate(JS_SIGUIENTE, n + 1):
+        antes = len(tarjetas)
+        try:
+            pagina.locator('[data-cc="1"]').first.click(timeout=10_000)
+        except Exception:
+            break
+        time.sleep(pausa * 2)
+        bajar(pagina, tarjetas, 4, pausa)
+        if len(tarjetas) == antes:
+            break
+        n += 1
+    return tarjetas, n
 
 
 def principal():
@@ -107,17 +168,22 @@ def principal():
         from playwright.sync_api import sync_playwright
     except ImportError:
         sys.exit("Falta Playwright. Ejecuta: python -m pip install playwright")
-    tarjetas = {}
+    tarjetas, preguntado = {}, False
     with sync_playwright() as p:
         navegador = abrir(p)
         pagina = navegador.new_page(locale="es-ES")
         for c in CATEGORIAS:
             try:
-                nuevas = recorrer(pagina, f"{BASE}/es/categoria/{c}")
+                hay = abrir_categoria(pagina, f"{BASE}/es/categoria/{c}")
+                if hay and not preguntado:
+                    preguntado = True
+                    input("En la ventana que se abrió, elige La Habana como lugar de entrega. Después pulsa Enter aquí... ")
+                    hay = abrir_categoria(pagina, f"{BASE}/es/categoria/{c}")
+                nuevas, paginas = recorrer(pagina) if hay else ({}, 0)
             except Exception as e:
                 print(f"Categoría {c}: {str(e).splitlines()[0]}")
                 continue
-            print(f"Categoría {c}: {len(nuevas)} tarjetas")
+            print(f"Categoría {c}: {len(nuevas)} productos en {paginas} páginas", flush=True)
             if not nuevas and not tarjetas:
                 guardar_muestra(pagina, [])
                 sys.exit("No vi productos. Si en la ventana salió una verificación, la web no acepta robots y ahí paramos.")
@@ -138,7 +204,8 @@ def guardar_muestra(pagina, tarjetas):
     d = DATA.parent / "privado"
     d.mkdir(exist_ok=True)
     (d / "supermarket23-muestra.json").write_text(json.dumps(tarjetas, ensure_ascii=False, indent=1), "utf-8")
-    pagina.screenshot(path=d / "supermarket23.png")
+    (d / "supermarket23-pistas.json").write_text(json.dumps(pagina.evaluate(JS_PISTAS), ensure_ascii=False, indent=1), "utf-8")
+    pagina.screenshot(path=d / "supermarket23.png", full_page=True)
 
 
 if __name__ == "__main__":

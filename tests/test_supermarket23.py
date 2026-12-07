@@ -25,3 +25,9 @@ class Supermarket23(unittest.TestCase):
     def test_producto(self):
         p = extraer([tarjeta([("$12.50", False)])])["1"]
         self.assertEqual((p["tipo"], p["cant"], p["url"]), ("pollo", 10, "https://www.supermarket23.com/es/producto/1"))
+
+    def test_marca_repetida_y_agotado(self):
+        t = [("$5.88", False)]
+        self.assertEqual(leer_tarjeta(tarjeta(t, "Picadillo de res Tobías (1 kg / 2.2 lb) TOBÍAS"))[0], "Picadillo de res Tobías (1 kg / 2.2 lb)")
+        self.assertEqual(leer_tarjeta(tarjeta(t, "Masas Y&D Ricos (1 kg) Y&D RICOS"))[0], "Masas Y&D Ricos (1 kg)")
+        self.assertIsNone(leer_tarjeta(tarjeta(t + [("Agotado", False)])))
