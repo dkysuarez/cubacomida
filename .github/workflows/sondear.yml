@@ -22,9 +22,3 @@ jobs:
         run: |
           set -f
           python -m cubacomida.sondear $URLS | tee -a "$GITHUB_STEP_SUMMARY"
-      - if: inputs.urls != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: muestra
-          path: muestra/
-          retention-days: 1

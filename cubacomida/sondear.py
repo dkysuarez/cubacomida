@@ -6,11 +6,13 @@ Respeta robots.txt y hace pocas peticiones por sitio. No intenta saltarse bloque
 """
 import csv
 import json
+import re
 import sys
 import time
 import urllib.error
 import urllib.request
 import urllib.robotparser
+from collections import Counter
 
 from .recolectar import AGENTE, DATA
 
@@ -54,6 +56,16 @@ def probar(base):
     return "no da catálogo en JSON"
 
 
+def pistas(t):
+    """Trozos cortos alrededor de los precios, para saber en qué formato vienen."""
+    if len(t) < 3000:
+        return t
+    t = t.replace('\\"', '"')
+    hallados = [m.start() for m in re.finditer(r'"(?:price|precio|salePrice|finalPrice|amount)"', t)] or [m.start() for m in re.finditer(r"USD|\$ ?\d", t)]
+    claves = Counter(re.findall(r'"(\w{3,30})":', t)).most_common(70)
+    return f"  precios: {len(hallados)}; claves: {claves}\n  " + "\n  ".join(" ".join(t[max(0, x - 900):x + 900].split()) for x in hallados[:1])
+
+
 def muestras(urls):
     """Guarda páginas públicas para ver cómo están hechas. Lo que robots.txt no permite, no se pide."""
     carpeta = DATA.parent / "muestra"
@@ -65,6 +77,7 @@ def muestras(urls):
             cuerpo = pedir(url) if permitido else b""
             print(f"{i} {url}: {len(cuerpo)} bytes" if permitido else f"{i} {url}: robots.txt no lo permite")
             (carpeta / f"{i}.txt").write_bytes(cuerpo)
+            print(pistas(cuerpo.decode("utf-8", "replace")))
         except Exception as e:
             print(f"{i} {url}: {e}")
         time.sleep(2)
