@@ -64,6 +64,9 @@ def pistas(t):
         return "\n".join(re.findall(r"<loc>(.*?)</loc>", t)[:400])
     t = t.replace('\\"', '"')
     hallados = [m.start() for m in re.finditer(r'"(?:price|precio|salePrice|finalPrice|amount)"', t)] or [m.start() for m in re.finditer(r"USD|\$ ?\d", t)]
+    lugares = sorted(set(re.findall(r'\{[^{}]*"(?:region|municipality|state)"[^{}]*"name"[^{}]*\}|\{[^{}]*"name"[^{}]*"(?:region|state)"[^{}]*\}', t)))[:40]
+    if lugares:
+        print("  lugares:", *lugares, sep="\n    ")
     claves = Counter(re.findall(r'"(\w{3,30})":', t)).most_common(70)
     return f"  precios: {len(hallados)}; claves: {claves}\n  " + "\n  ".join(" ".join(t[max(0, x - 900):x + 900].split()) for x in hallados[:1])
 
