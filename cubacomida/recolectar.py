@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from statistics import median
 
-from .normalizar import TIPOS, cantidad_de, plano, tipo_de
+from .normalizar import TIPOS, cantidad_de, plano, tamano_en, tipo_de
 from .tiendas import ALIAS, FUERA, PROVINCIAS, TIENDAS
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -31,7 +31,8 @@ HOSTS_FOTO = ("i0.wp.com", "i1.wp.com", "i2.wp.com")  # servicio de imágenes de
 
 def hosts(tienda):
     h = urllib.parse.urlsplit(tienda["base"]).hostname.removeprefix("www.")
-    return h, "www." + h
+    api = urllib.parse.urlsplit(tienda.get("api", tienda["base"])).hostname
+    return tuple(dict.fromkeys((h, "www." + h, api)))
 
 
 class DatosSospechosos(Exception):
@@ -50,7 +51,27 @@ def descargar(url, cabeceras=None, intentos=3):
             time.sleep(5 * (i + 1))
 
 
-def convertir(crudo, clave):
+def madres(categorias, arbol):
+    """Nombres de las categorías de arriba: en algunas tiendas la provincia solo está ahí."""
+    for c in categorias:
+        id_, vistos = arbol.get(c.get("id"), ("", 0))[1], set()
+        while id_ in arbol and id_ not in vistos:
+            vistos.add(id_)
+            yield arbol[id_][0]
+            id_ = arbol[id_][1]
+
+
+def leer_arbol(base):
+    arbol, pagina, total = {}, 1, 1
+    while pagina <= min(total, 10):
+        cuerpo, cab = descargar(f"{base}/wp-json/wc/store/v1/products/categories?per_page=100&page={pagina}")
+        total = int(cab.get("X-WP-TotalPages") or 1)
+        arbol |= {c["id"]: (plano(html.unescape(c["name"])), c.get("parent", 0)) for c in json.loads(cuerpo)}
+        pagina += 1
+    return arbol
+
+
+def convertir(crudo, clave, arbol=None):
     """Producto de la API de WooCommerce a nuestro formato. None si no se puede usar.
 
     El campo "eur" guarda el precio en la moneda de la tienda; construir.py lo pasa a euros
@@ -61,14 +82,18 @@ def convertir(crudo, clave):
     if precios.get("currency_code") != t["moneda"] or not crudo.get("is_in_stock"):
         return None
     eur = int(precios.get("price") or 0) / 10 ** int(precios.get("currency_minor_unit", 2))
-    url = crudo.get("permalink", "")
+    url = crudo.get("permalink", "").replace(t.get("api", t["base"]) + "/", t["base"] + "/", 1)
     if eur <= 0 or not url.startswith(t["base"] + "/"):
         return None
     nombre = " ".join(html.unescape(crudo["name"]).split())
+    if t.get("resumen") and not tamano_en(nombre):
+        tam = tamano_en(html.unescape(re.sub(r"<[^>]+>", " ", crudo.get("short_description") or ""))[:80])
+        nombre += f" ({tam})" if tam else ""
     cats = " | ".join(plano(html.unescape(c["name"])) for c in crudo.get("categories", []))
     if re.search(FUERA, f"{cats} | {plano(nombre)}") or not re.search(t.get("solo", ""), cats):
         return None
     if t["provincias"] is None:
+        cats += " | " + " | ".join(madres(crudo.get("categories", []), arbol or {}))
         provincias = [p for p in PROVINCIAS if re.search(rf"\b{ALIAS.get(p, plano(p))}\b", cats)]
     else:
         provincias = t["provincias"]
@@ -89,12 +114,13 @@ def armar(tienda, id_, nombre, url, eur, provincias, variable=False, foto=""):
 
 
 def leer_tienda(clave):
-    base, pagina, total, salida = TIENDAS[clave]["base"], 1, 1, {}
+    base, pagina, total, salida = TIENDAS[clave].get("api", TIENDAS[clave]["base"]), 1, 1, {}
+    arbol = leer_arbol(base) if TIENDAS[clave]["provincias"] is None else {}
     while pagina <= min(total, MAX_PAGINAS):
         cuerpo, cab = descargar(f"{base}/wp-json/wc/store/v1/products?per_page=100&page={pagina}&orderby=id")
         total = int(cab.get("X-WP-TotalPages") or 1)
         for crudo in json.loads(cuerpo):
-            p = convertir(crudo, clave)
+            p = convertir(crudo, clave, arbol)
             if p:
                 salida[p["id"]] = p
         pagina += 1
@@ -217,6 +243,21 @@ def reclasificar(p):
                  p.get("variable", False), p.get("foto", ""))
 
 
+def sumar_manuales(estado):
+    """Agrega las tiendas que se leen desde la PC. Devuelve las que traen datos más nuevos."""
+    nuevas = []
+    for clave, t in TIENDAS.items():
+        ruta = DATA / f"{clave}.json"
+        if t.get("manual") and ruta.exists():
+            d = json.loads(ruta.read_text("utf-8"))
+            previo = estado["tiendas"].get(clave, {"fecha": "", "productos": []})
+            if d["fecha"] >= previo["fecha"]:
+                estado["tiendas"][clave] = d
+                if d["fecha"] > previo["fecha"]:
+                    nuevas.append((clave, d, previo["productos"]))
+    return nuevas
+
+
 def principal():
     hoy = datetime.now(timezone(timedelta(hours=-5))).date().isoformat()
     DATA.mkdir(exist_ok=True)
@@ -225,7 +266,11 @@ def principal():
     tasas = json.loads((DATA / "tasas.json").read_text("utf-8"))
     anotar_diario(estado, DATA / "diario.csv", tasas["usd_por_eur"])  # por si faltaba el día anterior
     bien = 0
-    for clave in TIENDAS:
+    for clave, d, previos in sumar_manuales(estado):
+        anotar_cortes(d["productos"], previos, d["fecha"], DATA / "cortes.csv")
+        anotar_historial(d["productos"], d["fecha"], DATA / "historial.csv")
+        print(f"{clave}: {len(d['productos'])} productos leídos en tu PC el {d['fecha']}")
+    for clave in (k for k, t in TIENDAS.items() if not t.get("manual")):
         previos = estado["tiendas"].get(clave, {}).get("productos", [])
         try:
             nuevos = leer_tienda(clave)

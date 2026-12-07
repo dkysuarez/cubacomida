@@ -26,6 +26,8 @@ CubaComida no vende comida. Cada compra se hace directo en la tienda.
 | [Mercavana](https://www.mercavana.com) | La Habana |
 | [Superexitus](https://superexitus.com) | La Habana |
 | [Alawao](https://alawao.com) | 15 provincias |
+| [La Jabalina](https://lajabalina.com) | Toda Cuba, según el producto |
+| [Dímelo Cubano](https://dimelocubano.com) | 9 provincias |
 
 La lista de proveedores, conectados y pendientes, está en `data/proveedores.csv`.
 

@@ -77,6 +77,35 @@ class Recolectar(unittest.TestCase):
         d = preparar(estado, hist, [], {"usd_por_eur": 1.11}, "2026-12-07")["productos"][0]
         self.assertEqual((p["eur"], d["e"], d["h"][0][1]), (7.99, 7.1982, 8.0))
 
+    def test_la_jabalina(self):
+        c = crudo(name="Arroz a granel (lbs)", permalink="https://wp.lajabalina.com/product/arroz-blanco/",
+                  categories=[{"name": "Artemisa / Mayabeque"}, {"name": "Isla de la Juventud"}],
+                  images=[{"thumbnail": "https://wp.lajabalina.com/a.webp"}], prices={"price": "250", "currency_code": "USD", "currency_minor_unit": 2})
+        p = convertir(c, "lajabalina")
+        self.assertEqual((p["url"], p["eur"], p["tipo"], p["cant"]), ("https://lajabalina.com/product/arroz-blanco/", 2.5, "arroz", 1))
+        self.assertEqual((p["provincias"], p["foto"]), (["Artemisa", "Mayabeque", "Isla de la Juventud"], "https://wp.lajabalina.com/a.webp"))
+        self.assertIsNone(convertir({**c, "categories": [{"name": "Apagones"}, {"name": "La Habana"}]}, "lajabalina"))
+
+    def test_tamano_en_la_descripcion(self):
+        usd = {"price": "3071", "currency_code": "USD", "currency_minor_unit": 2}
+        f = lambda n, d: convertir(crudo(name=n, short_description=d, permalink="https://dimelocubano.com/a/", prices=usd), "dimelocubano")
+        p = f("Arroz Importado", "<p>Arroz Importado 20lb</p>")
+        self.assertEqual((p["nombre"], p["cant"]), ("Arroz Importado (20lb)", 20))
+        self.assertEqual(f("Arroz 10lb", "<p>Bolsa 10lb</p>")["nombre"], "Arroz 10lb")
+        self.assertEqual(f("Pasta dental", "")["nombre"], "Pasta dental")
+
+    def test_provincia_en_la_categoria_madre(self):
+        c = crudo(permalink="https://esencialpack.com/producto/a/", categories=[{"id": 5, "name": "Carnes"}])
+        arbol = {5: ("carnes", 4), 4: ("mercado", 1), 1: ("envio de comida a granma", 0)}
+        self.assertEqual(convertir(c, "esencialpack", arbol)["provincias"], ["Granma"])
+        self.assertEqual(convertir(c, "esencialpack", {5: ("a", 4), 4: ("b", 5)})["provincias"], [])  # un ciclo no lo cuelga
+
+    def test_cajas_de_varias_bolsas(self):
+        for n, lb in [("Caja de Muslo de Pollo 4 Bolsas de10Lb", 40), ("Garbanzo Arbel 5ud de 1kg", 5 * K), ("Pasta de Tomate 24x400g", 9.6 * K),
+                      ("AZUCAR (BOLSA GRANDE DE 11 LB) 5 Kg", 11), ("Picadillo 500 gr de RES", .5 * K)]:
+            with self.subTest(n):
+                self.assertAlmostEqual(cantidad_de(n, "lb"), lb, 2)
+
     def test_provincias_abreviadas(self):
         c = crudo(permalink="https://esencialpack.com/producto/a/", categories=[{"name": n} for n in ("Mercado Pinar", "Mercado Santiago", "Mercado Sancti Spíritus")])
         self.assertEqual(convertir(c, "esencialpack")["provincias"], ["Pinar del Río", "Sancti Spíritus", "Santiago de Cuba"])
@@ -114,7 +143,7 @@ class Recolectar(unittest.TestCase):
 
     def test_categorias(self):
         for n, c in [("Atún en Aceite Vegetal", "pescado"), ("Pasta Dental COLGATE", "aseo"), ("Cerdo + Pollo + Aceite", "combos"),
-                     ("Combo Desayuno", "combos"), ("Shampoo + Acondicionador Almendra", "aseo"), ("Leche en Polvo 1 KG (500 gr + 500 gr)", "lacteos"), ("PASTA PENNE 500 gr", "granos"),
+                     ("Combo Desayuno", "combos"), ("Friegasuelos Marino", "aseo"), ("FREGASUELOS 1,5 L", "aseo"), ("Shampoo + Acondicionador Almendra", "aseo"), ("Leche en Polvo 1 KG (500 gr + 500 gr)", "lacteos"), ("PASTA PENNE 500 gr", "granos"),
                      ("Pasta Tomate Vima", "despensa"), ("Bistec de Lomo de Cerdo", "cerdo"), ("Tomate Fresco (1lb)", "viandas")]:
             with self.subTest(n):
                 self.assertEqual(categoria_de(n), c)

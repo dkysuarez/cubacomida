@@ -11,7 +11,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from .categorias import CATEGORIAS, categoria_de
 from .normalizar import BASICOS, TIPOS
-from .recolectar import DATA, a_eur, clasificar, leer_csv
+from .recolectar import DATA, a_eur, clasificar, leer_csv, sumar_manuales
 from .tiendas import PROVINCIAS, TIENDAS
 
 RAIZ = DATA.parent
@@ -39,12 +39,21 @@ def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=
     for clave, t in estado["tiendas"].items():
         if clave not in TIENDAS or t["fecha"] < restar(hoy, DIAS_VIGENTE):
             continue
+        repetidos = {}
         T, f = TIENDAS[clave], a_eur(clave, tasas["usd_por_eur"])
         base = T["base"]
         tiendas[clave] = {"n": T["nombre"], "b": base, "f": t["fecha"], "c": T["contacto"], "m": T["moneda"], "v": T.get("envio", "")}
         for p in (x for x in todos if x["tienda"] == clave):
+            g = categoria_de(p["nombre"])
+            if g == "hogar":
+                continue
             fila = {"i": p["id"], "t": clave, "n": p["nombre"], "u": p["url"][len(base):], "e": round(p["eur"] * f, 4),
-                    "g": categoria_de(p["nombre"]), "p": [PROVINCIAS.index(x) for x in p["provincias"]]}
+                    "g": g, "p": [PROVINCIAS.index(x) for x in p["provincias"]]}
+            # La misma ficha repetida por provincia, al mismo precio, es un solo producto.
+            igual = repetidos.setdefault((p["nombre"], p["eur"]), fila)
+            if igual is not fila:
+                igual["p"] = sorted({*igual["p"], *fila["p"]})
+                continue
             h = [[x[0], round(x[1] * f, 4)] for x in cambios.get((clave, p["id"]), []) if x[0] >= desde]
             if len(h) > 1:
                 fila["h"] = h[-60:]
@@ -58,13 +67,15 @@ def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=
         if f["fecha"] >= desde and f["tienda"] in tiendas:
             serie.setdefault(f["tipo"], []).append([f["fecha"], f["tienda"], round(float(f["min"]) * a_eur(f["tienda"], tasas["usd_por_eur"]), 4)])
     return {"tipos": {k: {"n": v[0], "u": v[1], "q": v[2]} for k, v in TIPOS.items()},
-            "basicos": BASICOS, "categorias": {k: v[0] for k, v in CATEGORIAS.items()}, "provincias": PROVINCIAS,
+            "basicos": BASICOS, "categorias": {k: v[0] for k, v in CATEGORIAS.items() if k != "hogar"}, "provincias": PROVINCIAS,
             "tiendas": tiendas, "tasas": tasas, "serie": serie, "productos": productos, "hoy": hoy}
 
 
 def cargar(dias_historial=None):
     historial = leer_csv(DATA / "historial_inicial.csv") + leer_csv(DATA / "historial.csv")
-    return preparar(json.loads((DATA / "catalogo.json").read_text("utf-8")), historial, leer_csv(DATA / "diario.csv"),
+    estado = json.loads((DATA / "catalogo.json").read_text("utf-8"))
+    sumar_manuales(estado)
+    return preparar(estado, historial, leer_csv(DATA / "diario.csv"),
                     json.loads((DATA / "tasas.json").read_text("utf-8")), hoy_cuba(), dias_historial, leer_csv(DATA / "cortes.csv"))
 
 

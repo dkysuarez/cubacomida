@@ -84,8 +84,8 @@ function Inicio() {
   const [a, b] = [c.pts[0], c.pts[c.pts.length - 1]], x = c.pts.length > 1 ? Math.round((b[1] / a[1] - 1) * 100) : null;
   return <>
     <section class="pizarra">
-      <div><h1>La comida básica hoy sale en</h1><p class="total">{dinero(c.total)}</p>
-        <p>{x == null ? `Comprando cada cosa donde sale mejor en ${provincia()}.` : x ? `${x < 0 ? 'Bajó' : 'Subió'} ${Math.abs(x)}% desde el ${fecha(a[0])}.` : `Cuesta lo mismo que el ${fecha(a[0])}.`} Sin contar el envío.</p></div>
+      <div><h1>{c.falta.length ? `${c.ks.length} de los ${c.ks.length + c.falta.length} básicos salen hoy en` : 'La comida básica hoy sale en'}</h1><p class="total">{dinero(c.total)}</p>
+        <p>{x == null ? `Comprando cada cosa donde sale mejor en ${provincia()}.` : x ? `${x < 0 ? 'Bajó' : 'Subió'} ${Math.abs(x)}% desde el ${fecha(a[0])}.` : `Cuesta lo mismo que el ${fecha(a[0])}.`} Sin contar el envío.</p>{c.falta.length > 0 && <p>No encontramos quien lleve {c.falta.map(k => D.tipos[k].n.toLowerCase()).join(', ')} a {provincia()}.</p>}</div>
       <ul>{c.ks.map(k => <li key={k}><a href={`#/p/${k}`}><span>{D.tipos[k].n}</span><i>{cant(k, D.tipos[k].q)}</i><b>{dinero(comprar(k, D.tipos[k].q))}</b></a></li>)}</ul>
     </section>
     <h2>Buenos precios de hoy</h2><ul class="carril" tabindex="0" aria-label="Buenos precios de hoy">{buenos.slice(0, 14).map(p => <Tarjeta key={p.id} p={p} />)}</ul>

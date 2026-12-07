@@ -19,7 +19,12 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
       - run: python -m unittest discover -s tests
-      - run: python -m cubacomida.recolectar
+      - name: Recolectar precios (el resumen sale en la página de la tarea)
+        shell: bash
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python -m cubacomida.recolectar 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
         env:
           ELTOQUE_TOKEN: ${{ secrets.ELTOQUE_TOKEN }}
       - name: Guardar precios e histórico

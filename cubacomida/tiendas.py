@@ -5,6 +5,9 @@ catálogo:  python -m cubacomida.sondear
 
 moneda      la que cobra la tienda (EUR o USD)
 provincias  lista fija, o None si se lee de las categorías de cada producto
+api         opcional: dirección del catálogo, si no es la misma de la web
+resumen     opcional: True si el tamaño ("5lb") viene en la descripción corta y no en el nombre
+manual      opcional: no la lee GitHub; sale de data/<clave>.json, que se genera en tu PC
 solo        opcional: solo entran productos con alguna categoría que coincida
 envio       lo que la propia tienda dice sobre la entrega
 contacto    solo lo que el negocio publica en su web. Números con código de país, sin "+"
@@ -56,10 +59,30 @@ TIENDAS = {
         "envio": "Muchos productos llevan envío gratis. Confírmalo para tu provincia.",
         "contacto": {"whatsapp": ["13056840984"], "telefono": "13056840984", "correo": "info@alawao.com"},
     },
+    "lajabalina": {
+        "nombre": "La Jabalina", "base": "https://lajabalina.com", "api": "https://wp.lajabalina.com", "moneda": "USD",
+        "provincias": None,
+        "envio": "Lo que llega depende de tu zona. Confirma el envío en la tienda.",
+        "contacto": {"whatsapp": ["17868878125"], "telefono": "442035826273"},
+    },
+    "dimelocubano": {
+        "nombre": "Dímelo Cubano", "base": "https://dimelocubano.com", "moneda": "USD", "resumen": True,
+        "provincias": ["Pinar del Río", "Artemisa", "La Habana", "Mayabeque", "Matanzas", "Villa Clara", "Cienfuegos",
+                       "Las Tunas", "Holguín"],
+        "envio": "La entrega se paga aparte: 5 USD en La Habana y entre 5 y 20 USD en otras provincias.",
+        "contacto": {"whatsapp": ["34611886788"], "telefono": "34611886788", "correo": "dimelocubano@gmail.com"},
+    },
+    "supermarket23": {
+        "nombre": "Supermarket23", "base": "https://www.supermarket23.com", "moneda": "USD", "manual": True,
+        "provincias": ["La Habana"],
+        "envio": "La entrega se paga aparte y depende de la zona. Confírmala en la tienda.",
+        "contacto": {"whatsapp": [], "telefono": "34911829973"},
+    },
 }
 
 # CubaComida es de comida y aseo. Esto se queda fuera, por la categoría o por el nombre.
-FUERA = (r"electronic|electrodom|\bconstruccion|ferreter|\bmotor|\bmotos?\b|deporte|\btintes?\b|maquillaje|\bperfumes?\b|perfumeria|joyer"
-         r"|calzado|azulejo|bicicleta|mascotas|regalos|juguete|dikson|skullcandy|postal de|bolsa alawao|envio de paquetes")
+FUERA = (r"electronic|electrodom|\bconstruccion|ferreter|\bmotor|\bmotos?\b|deporte|\btintes?\b|maquillaje|\bperfumes?\b|perfumeria|joyer|\bparfums?\b|toilette|\btenis\b|colchon|canape"
+         r"|calzado|azulejo|bicicleta|mascotas|regalos|juguete|dikson|skullcandy|postal de|bolsa alawao|envio de paquetes"
+         r"|\bapagones|energia solar|estaciones de energia|tarjetas? de regalo")
 # Las tiendas abrevian las provincias en sus categorías.
 ALIAS = {"Pinar del Río": r"pinar", "La Habana": r"habana", "Santiago de Cuba": r"santiago", "Isla de la Juventud": r"isla de la juventud"}

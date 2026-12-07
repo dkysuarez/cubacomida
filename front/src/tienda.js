@@ -67,7 +67,7 @@ const CANASTA = ['arroz', 'frijol', 'azucar', 'aceite', 'huevo', 'pollo', 'espag
 export const canasta = () => recordar('c', () => {
   const ks = CANASTA.filter(k => ofertas(k).length), dias = {};
   ks.forEach(k => minimos(k).forEach(([f, m]) => (dias[f] ??= []).push(m * D.tipos[k].q)));
-  return { ks, falta: CANASTA.length - ks.length, total: ks.reduce((s, k) => s + comprar(k, D.tipos[k].q), 0), pts: Object.entries(dias).filter(([, v]) => v.length === ks.length).map(([f, v]) => [f, v.reduce((a, b) => a + b)]).sort() };
+  return { ks, falta: CANASTA.filter(k => !ks.includes(k)), total: ks.reduce((s, k) => s + comprar(k, D.tipos[k].q), 0), pts: Object.entries(dias).filter(([, v]) => v.length === ks.length).map(([f, v]) => [f, v.reduce((a, b) => a + b)]).sort() };
 });
 
 // Lo que cuesta de verdad juntar q libras: paquetes enteros. El margen hace que 4 lb y 2 kg cuenten como lo mismo.
