@@ -15,12 +15,16 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from statistics import median
 
 from .normalizar import TIPOS, cantidad_de, plano, tipo_de
 from .tiendas import PROVINCIAS, TIENDAS
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 AGENTE = "CubaComida/2.0 (+https://github.com/dkysuarez/cubacomida)"
+
+
+HOSTS_FOTO = ("i0.wp.com", "i1.wp.com", "i2.wp.com")  # servicio de imágenes de WordPress
 
 
 class DatosSospechosos(Exception):
@@ -55,16 +59,20 @@ def convertir(crudo, clave):
         provincias = [p for p in PROVINCIAS if plano(p) in cats]
     else:
         provincias = t["provincias"]
+    foto = ((crudo.get("images") or [{}])[0].get("thumbnail") or "").replace("&amp;", "&")
+    if urllib.parse.urlsplit(foto).scheme != "https" or urllib.parse.urlsplit(foto).hostname not in (urllib.parse.urlsplit(t["base"]).hostname, *HOSTS_FOTO):
+        foto = ""
     return armar(clave, str(crudo["id"]), nombre, url, eur, provincias,
-                 variable=bool(precios.get("price_range")))
+                 variable=bool(precios.get("price_range")), foto=foto)
 
 
-def armar(tienda, id_, nombre, url, eur, provincias, variable=False):
+def armar(tienda, id_, nombre, url, eur, provincias, variable=False, foto=""):
     # Un producto con variantes muestra el precio de la más barata, no el del tamaño del nombre.
     tipo = None if variable else tipo_de(nombre)
     cant = cantidad_de(nombre, TIPOS[tipo][1]) if tipo else None
     return {"tienda": tienda, "id": id_, "nombre": nombre, "url": url, "eur": round(eur, 2),
-            "provincias": provincias, "tipo": tipo if cant else None, "cant": cant}
+            "provincias": provincias, "tipo": tipo if cant else None, "cant": cant,
+            "variable": variable, "foto": foto}
 
 
 def leer_tienda(clave):
@@ -136,11 +144,66 @@ def anotar_historial(productos, hoy, ruta):
     return n
 
 
+def anotar_cortes(nuevos, previos, hoy, ruta):
+    """La tienda a veces reutiliza una ficha con otro peso. Ahí el histórico empieza de nuevo."""
+    antes = {p["id"]: p["nombre"] for p in previos}
+    nuevo = not ruta.exists()
+    with open(ruta, "a", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        if nuevo:
+            w.writerow(["fecha", "tienda", "id"])
+        for p in nuevos:
+            a = antes.get(p["id"])
+            if a and any(cantidad_de(a, u) != cantidad_de(p["nombre"], u) for u in ("lb", "l", "ud")):
+                w.writerow([hoy, p["tienda"], p["id"]])
+
+
+def clasificar(estado):
+    """Todos los productos con las reglas actuales. Si el precio por unidad es absurdo frente a los
+    parecidos, casi siempre la tienda escribió mal el tamaño ("300 cl" por 300 ml): no se compara."""
+    productos = [reclasificar(p) for t in estado["tiendas"].values() for p in t["productos"]]
+    grupos = {}
+    for p in productos:
+        if p["tipo"]:
+            grupos.setdefault(p["tipo"], []).append(p["eur"] / p["cant"])
+    for p in productos:
+        v = grupos.get(p["tipo"], [])
+        if len(v) >= 4 and not 0.35 <= p["eur"] / p["cant"] / median(v) <= 3:
+            p["tipo"] = p["cant"] = None
+    return productos
+
+
+def anotar_diario(estado, ruta):
+    """Resumen por día, tienda y tipo: de aquí salen las gráficas del histórico."""
+    hechos = {(f["fecha"], f["tienda"]) for f in leer_csv(ruta)}
+    nuevo, productos = not ruta.exists(), clasificar(estado)
+    with open(ruta, "a", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        if nuevo:
+            w.writerow(["fecha", "tienda", "tipo", "min", "mediana", "n"])
+        for clave, t in estado["tiendas"].items():
+            if (t["fecha"], clave) in hechos:
+                continue
+            grupos = {}
+            for p in productos:
+                if p["tienda"] == clave and p["tipo"]:
+                    grupos.setdefault(p["tipo"], []).append(p["eur"] / p["cant"])
+            for tipo, v in sorted(grupos.items()):
+                w.writerow([t["fecha"], clave, tipo, round(min(v), 4), round(median(v), 4), len(v)])
+
+
+def reclasificar(p):
+    """Aplica las reglas actuales a lo ya guardado, sin volver a descargar."""
+    return armar(p["tienda"], p["id"], p["nombre"], p["url"], p["eur"], p["provincias"],
+                 p.get("variable", False), p.get("foto", ""))
+
+
 def principal():
     hoy = datetime.now(timezone(timedelta(hours=-5))).date().isoformat()
     DATA.mkdir(exist_ok=True)
     ruta = DATA / "catalogo.json"
     estado = json.loads(ruta.read_text("utf-8")) if ruta.exists() else {"tiendas": {}}
+    anotar_diario(estado, DATA / "diario.csv")  # por si faltaba el día anterior
     bien = 0
     for clave in TIENDAS:
         previos = estado["tiendas"].get(clave, {}).get("productos", [])
@@ -151,15 +214,19 @@ def principal():
             print(f"{clave}: se conservan los datos anteriores ({e})", file=sys.stderr)
             continue
         estado["tiendas"][clave] = {"fecha": hoy, "productos": nuevos}
+        anotar_cortes(nuevos, previos, hoy, DATA / "cortes.csv")
         n = anotar_historial(nuevos, hoy, DATA / "historial.csv")
         bien += 1
         print(f"{clave}: {len(nuevos)} productos, {sum(bool(p['tipo']) for p in nuevos)} comparables, {n} precios nuevos o cambiados")
     if not bien:
         sys.exit("Ninguna tienda respondió; no se cambió nada.")
+    anotar_diario(estado, DATA / "diario.csv")
     tasas = DATA / "tasas.json"
     t = actualizar_tasas(json.loads(tasas.read_text("utf-8")), hoy)
     tasas.write_text(json.dumps(t, indent=1) + "\n", "utf-8")
-    ruta.write_text(json.dumps(estado, ensure_ascii=False, indent=0) + "\n", "utf-8")
+    temporal = ruta.with_suffix(".tmp")  # el servidor nunca lee un archivo a medias
+    temporal.write_text(json.dumps(estado, ensure_ascii=False, indent=0) + "\n", "utf-8")
+    temporal.replace(ruta)
 
 
 if __name__ == "__main__":

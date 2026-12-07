@@ -1,0 +1,210 @@
+"""Lee los catálogos públicos, guarda el estado actual y el histórico de precios.
+
+Uso: python -m cubacomida.recolectar
+Sin dependencias: solo la biblioteca estándar.
+"""
+import csv
+import html
+import json
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from statistics import median
+
+from .normalizar import TIPOS, cantidad_de, plano, tipo_de
+from .tiendas import PROVINCIAS, TIENDAS
+
+DATA = Path(__file__).resolve().parent.parent / "data"
+AGENTE = "CubaComida/2.0 (+https://github.com/dkysuarez/cubacomida)"
+
+
+class DatosSospechosos(Exception):
+    pass
+
+
+def descargar(url, cabeceras=None, intentos=3):
+    for i in range(intentos):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": AGENTE, **(cabeceras or {})})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read(), r.headers
+        except OSError:
+            if i == intentos - 1:
+                raise
+            time.sleep(5 * (i + 1))
+
+
+def convertir(crudo, clave):
+    """Producto de la API de WooCommerce a nuestro formato. None si no se puede usar."""
+    t = TIENDAS[clave]
+    precios = crudo.get("prices") or {}
+    if precios.get("currency_code") != "EUR" or not crudo.get("is_in_stock"):
+        return None
+    eur = int(precios.get("price") or 0) / 10 ** int(precios.get("currency_minor_unit", 2))
+    url = crudo.get("permalink", "")
+    if eur <= 0 or not url.startswith(t["base"] + "/"):
+        return None
+    nombre = " ".join(html.unescape(crudo["name"]).split())
+    if t["provincias"] is None:
+        cats = " | ".join(plano(html.unescape(c["name"])) for c in crudo.get("categories", []))
+        provincias = [p for p in PROVINCIAS if plano(p) in cats]
+    else:
+        provincias = t["provincias"]
+    return armar(clave, str(crudo["id"]), nombre, url, eur, provincias,
+                 variable=bool(precios.get("price_range")))
+
+
+def armar(tienda, id_, nombre, url, eur, provincias, variable=False):
+    # Un producto con variantes muestra el precio de la más barata, no el del tamaño del nombre.
+    tipo = None if variable else tipo_de(nombre)
+    cant = cantidad_de(nombre, TIPOS[tipo][1]) if tipo else None
+    return {"tienda": tienda, "id": id_, "nombre": nombre, "url": url, "eur": round(eur, 2),
+            "provincias": provincias, "tipo": tipo if cant else None, "cant": cant, "variable": variable}
+
+
+def leer_tienda(clave):
+    base, pagina, total, salida = TIENDAS[clave]["base"], 1, 1, {}
+    while pagina <= total:
+        cuerpo, cab = descargar(f"{base}/wp-json/wc/store/v1/products?per_page=100&page={pagina}&orderby=id")
+        total = int(cab.get("X-WP-TotalPages") or 1)
+        for crudo in json.loads(cuerpo):
+            p = convertir(crudo, clave)
+            if p:
+                salida[p["id"]] = p
+        pagina += 1
+        time.sleep(1.5)  # sin apuro: es el servidor de otro
+    return list(salida.values())
+
+
+def validar(nuevos, anteriores):
+    """Frena datos rotos antes de publicarlos (en la v1 una tienda entera salió a $31)."""
+    if not nuevos:
+        raise DatosSospechosos("no llegó ningún producto")
+    if len(nuevos) < len(anteriores) * 0.5:
+        raise DatosSospechosos(f"de {len(anteriores)} productos se pasó a {len(nuevos)}")
+    if len(nuevos) >= 20:
+        precio, veces = Counter(p["eur"] for p in nuevos).most_common(1)[0]
+        if veces > len(nuevos) * 0.4:
+            raise DatosSospechosos(f"{veces} de {len(nuevos)} productos cuestan {precio}")
+
+
+def actualizar_tasas(tasas, hoy):
+    try:
+        xml, _ = descargar("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml")
+        for nodo in ET.fromstring(xml).iter():
+            if nodo.get("currency") == "USD":
+                tasas["usd_por_eur"] = float(nodo.get("rate"))
+    except Exception as e:
+        print(f"Tasa USD sin actualizar: {e}", file=sys.stderr)
+    token = os.environ.get("ELTOQUE_TOKEN")
+    if token:
+        try:
+            q = urllib.parse.urlencode({"date_from": f"{hoy} 00:00:01", "date_to": f"{hoy} 23:59:01"})
+            cuerpo, _ = descargar(f"https://tasas.eltoque.com/v1/trmi?{q}", {"Authorization": f"Bearer {token}"})
+            tasas["cup_por_eur"] = float(json.loads(cuerpo)["tasas"]["ECU"])
+            tasas["fecha_cup"] = hoy
+        except Exception as e:
+            print(f"Tasa CUP sin actualizar: {e}", file=sys.stderr)
+    return tasas
+
+
+def leer_csv(ruta):
+    if not ruta.exists():
+        return []
+    with open(ruta, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def anotar_historial(productos, hoy, ruta):
+    """Una línea solo cuando el precio cambia, para que el archivo crezca despacio."""
+    ultimo = {(f["tienda"], f["id"]): float(f["eur"]) for f in leer_csv(ruta)}
+    nuevo = not ruta.exists()
+    n = 0
+    with open(ruta, "a", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        if nuevo:
+            w.writerow(["fecha", "tienda", "id", "eur"])
+        for p in productos:
+            if ultimo.get((p["tienda"], p["id"])) != p["eur"]:
+                w.writerow([hoy, p["tienda"], p["id"], p["eur"]])
+                n += 1
+    return n
+
+
+def anotar_cortes(nuevos, previos, hoy, ruta):
+    """La tienda a veces reutiliza una ficha con otro peso. Ahí el histórico empieza de nuevo."""
+    antes = {p["id"]: p["nombre"] for p in previos}
+    nuevo = not ruta.exists()
+    with open(ruta, "a", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        if nuevo:
+            w.writerow(["fecha", "tienda", "id"])
+        for p in nuevos:
+            a = antes.get(p["id"])
+            if a and any(cantidad_de(a, u) != cantidad_de(p["nombre"], u) for u in ("lb", "l", "ud")):
+                w.writerow([hoy, p["tienda"], p["id"]])
+
+
+def anotar_diario(estado, ruta):
+    """Resumen por día, tienda y tipo: de aquí salen las gráficas del histórico."""
+    hechos = {(f["fecha"], f["tienda"]) for f in leer_csv(ruta)}
+    nuevo = not ruta.exists()
+    with open(ruta, "a", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        if nuevo:
+            w.writerow(["fecha", "tienda", "tipo", "min", "mediana", "n"])
+        for clave, t in estado["tiendas"].items():
+            if (t["fecha"], clave) in hechos:
+                continue
+            grupos = {}
+            for p in map(reclasificar, t["productos"]):
+                if p["tipo"]:
+                    grupos.setdefault(p["tipo"], []).append(p["eur"] / p["cant"])
+            for tipo, v in sorted(grupos.items()):
+                w.writerow([t["fecha"], clave, tipo, round(min(v), 4), round(median(v), 4), len(v)])
+
+
+def reclasificar(p):
+    """Aplica las reglas actuales a lo ya guardado, sin volver a descargar."""
+    return armar(p["tienda"], p["id"], p["nombre"], p["url"], p["eur"], p["provincias"], p.get("variable", False))
+
+
+def principal():
+    hoy = datetime.now(timezone(timedelta(hours=-5))).date().isoformat()
+    DATA.mkdir(exist_ok=True)
+    ruta = DATA / "catalogo.json"
+    estado = json.loads(ruta.read_text("utf-8")) if ruta.exists() else {"tiendas": {}}
+    anotar_diario(estado, DATA / "diario.csv")  # por si faltaba el día anterior
+    bien = 0
+    for clave in TIENDAS:
+        previos = estado["tiendas"].get(clave, {}).get("productos", [])
+        try:
+            nuevos = leer_tienda(clave)
+            validar(nuevos, previos)
+        except Exception as e:  # una tienda caída no tumba a las demás
+            print(f"{clave}: se conservan los datos anteriores ({e})", file=sys.stderr)
+            continue
+        estado["tiendas"][clave] = {"fecha": hoy, "productos": nuevos}
+        anotar_cortes(nuevos, previos, hoy, DATA / "cortes.csv")
+        n = anotar_historial(nuevos, hoy, DATA / "historial.csv")
+        bien += 1
+        print(f"{clave}: {len(nuevos)} productos, {sum(bool(p['tipo']) for p in nuevos)} comparables, {n} precios nuevos o cambiados")
+    if not bien:
+        sys.exit("Ninguna tienda respondió; no se cambió nada.")
+    anotar_diario(estado, DATA / "diario.csv")
+    tasas = DATA / "tasas.json"
+    t = actualizar_tasas(json.loads(tasas.read_text("utf-8")), hoy)
+    tasas.write_text(json.dumps(t, indent=1) + "\n", "utf-8")
+    temporal = ruta.with_suffix(".tmp")  # el servidor nunca lee un archivo a medias
+    temporal.write_text(json.dumps(estado, ensure_ascii=False, indent=0) + "\n", "utf-8")
+    temporal.replace(ruta)
+
+
+if __name__ == "__main__":
+    principal()

@@ -5,23 +5,19 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-permissions:
-  contents: write
-  pages: write
-  id-token: write
 concurrency:
   group: publicar
 jobs:
-  publicar:
+  precios:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
       - run: python -m unittest discover -s tests
       - run: python -m cubacomida.recolectar
         env:
@@ -36,5 +32,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: sitio
+  pagina: # con el repo privado se salta: GitHub gratis solo publica repos públicos
+    needs: precios
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
       - id: pages
         uses: actions/deploy-pages@v4

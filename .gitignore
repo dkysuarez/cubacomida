@@ -1,3 +1,6 @@
 sitio/
 __pycache__/
 *.pyc
+privado/
+.env
+node_modules/

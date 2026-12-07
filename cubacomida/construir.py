@@ -1,89 +1,89 @@
-"""Genera el sitio estático en sitio/.
+"""Prepara los datos para la página y genera la versión estática en sitio/.
 
-Uso: python -m cubacomida.construir            (datos reales)
-     python -m cubacomida.construir --muestra  (data/muestra.psv, para ver el diseño)
+Uso: python -m cubacomida.construir
+     python -m cubacomida.construir --unico   (todo en un solo archivo, para una demo)
 """
 import json
+import re
 import shutil
 import sys
-from datetime import datetime, timedelta, timezone
-from pathlib import Path
+from datetime import date, datetime, timedelta, timezone
 
-from .normalizar import TIPOS
-from .recolectar import DATA, armar, leer_csv
+from .categorias import CATEGORIAS, categoria_de
+from .normalizar import BASICOS, TIPOS
+from .recolectar import DATA, clasificar, leer_csv
 from .tiendas import PROVINCIAS, TIENDAS
 
 RAIZ = DATA.parent
 DIAS_VIGENTE = 7  # un precio más viejo que esto no se publica
 
 
-def muestra():
-    tiendas = {}
-    for linea in (DATA / "muestra.psv").read_text("utf-8").splitlines():
-        if not linea or linea.startswith("#"):
-            continue
-        clave, id_, nombre, slug, eur = linea.split("|")
-        provincias = TIENDAS[clave]["provincias"] or ["Artemisa", "La Habana", "Mayabeque", "Ciego de Ávila"]
-        url = f"{TIENDAS[clave]['base']}/producto/{slug}/" if slug else TIENDAS[clave]["base"] + "/"
-        tiendas.setdefault(clave, {"fecha": "2026-12-07", "productos": []})["productos"].append(
-            armar(clave, id_, nombre, url, float(eur), provincias))
-    return {"tiendas": tiendas}
+def hoy_cuba():
+    return datetime.now(timezone(timedelta(hours=-5))).date().isoformat()
 
 
-def preparar(estado, historial, tasas, hoy, es_muestra=False):
+def restar(hoy, dias):
+    return (date.fromisoformat(hoy) - timedelta(days=dias)).isoformat()
+
+
+def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=()):
+    """dias_historial limita cuánto pasado se entrega (None: todo)."""
+    desde = restar(hoy, dias_historial) if dias_historial else ""
+    corte = {(f["tienda"], f["id"]): f["fecha"] for f in cortes}
     cambios = {}
-    for f in historial:
-        cambios.setdefault((f["tienda"], f["id"]), []).append([f["fecha"], float(f["eur"])])
-    limite = (datetime.fromisoformat(hoy) - timedelta(days=DIAS_VIGENTE)).date().isoformat()
-    comparables, resto, tiendas = [], [], {}
+    for f in sorted(historial, key=lambda f: f["fecha"]):
+        ficha = (f["tienda"], f["id"])
+        if f["fecha"] >= corte.get(ficha, ""):
+            cambios.setdefault(ficha, []).append([f["fecha"], float(f["eur"])])
+    productos, tiendas, todos = [], {}, clasificar(estado)
     for clave, t in estado["tiendas"].items():
-        if clave not in TIENDAS or (t["fecha"] < limite and not es_muestra):
+        if clave not in TIENDAS or t["fecha"] < restar(hoy, DIAS_VIGENTE):
             continue
-        tiendas[clave] = {"n": TIENDAS[clave]["nombre"], "b": TIENDAS[clave]["base"], "f": t["fecha"]}
-        for p in t["productos"]:
-            fila = {"t": clave, "n": p["nombre"], "u": p["url"][len(TIENDAS[clave]["base"]):], "e": p["eur"],
-                    "p": [PROVINCIAS.index(x) for x in p["provincias"]]}
-            h = cambios.get((clave, p["id"]), [])
+        base = TIENDAS[clave]["base"]
+        tiendas[clave] = {"n": TIENDAS[clave]["nombre"], "b": base, "f": t["fecha"]}
+        for p in (x for x in todos if x["tienda"] == clave):
+            fila = {"i": p["id"], "t": clave, "n": p["nombre"], "u": p["url"][len(base):], "e": p["eur"],
+                    "g": categoria_de(p["nombre"]), "p": [PROVINCIAS.index(x) for x in p["provincias"]]}
+            h = [x for x in cambios.get((clave, p["id"]), []) if x[0] >= desde]
             if len(h) > 1:
-                fila["h"] = h[-12:]
+                fila["h"] = h[-60:]
+            if p["foto"]:
+                fila["f"] = p["foto"]
             if p["tipo"]:
-                comparables.append({**fila, "k": p["tipo"], "c": p["cant"]})
-            else:
-                resto.append(fila)
+                fila.update(k=p["tipo"], c=p["cant"])
+            productos.append(fila)
+    serie = {}
+    for f in diario:
+        if f["fecha"] >= desde and f["tienda"] in tiendas:
+            serie.setdefault(f["tipo"], []).append([f["fecha"], f["tienda"], float(f["min"])])
     return {"tipos": {k: {"n": v[0], "u": v[1], "q": v[2]} for k, v in TIPOS.items()},
-            "provincias": PROVINCIAS, "tiendas": tiendas, "tasas": tasas, "muestra": es_muestra,
-            "productos": comparables}, resto
+            "basicos": BASICOS, "categorias": {k: v[0] for k, v in CATEGORIAS.items()}, "provincias": PROVINCIAS,
+            "tiendas": tiendas, "tasas": tasas, "serie": serie, "productos": productos, "hoy": hoy}
 
 
-def a_json(x):
-    # "<" escapado: un nombre de producto no puede cerrar la etiqueta <script>.
-    return json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+def cargar(dias_historial=None):
+    historial = leer_csv(DATA / "historial_inicial.csv") + leer_csv(DATA / "historial.csv")
+    return preparar(json.loads((DATA / "catalogo.json").read_text("utf-8")), historial, leer_csv(DATA / "diario.csv"),
+                    json.loads((DATA / "tasas.json").read_text("utf-8")), hoy_cuba(), dias_historial, leer_csv(DATA / "cortes.csv"))
 
 
 def principal():
-    es_muestra = "--muestra" in sys.argv
-    ahora = datetime.now(timezone(timedelta(hours=-5)))
-    estado = muestra() if es_muestra else json.loads((DATA / "catalogo.json").read_text("utf-8"))
-    historial = [] if es_muestra else leer_csv(DATA / "historial.csv")
-    tasas = json.loads((DATA / "tasas.json").read_text("utf-8"))
-    datos, resto = preparar(estado, historial, tasas, ahora.date().isoformat(), es_muestra)
+    datos = cargar()
     if not datos["productos"]:
         sys.exit("No hay precios vigentes: no se publica un sitio vacío.")
     web, sitio = RAIZ / "web", RAIZ / "sitio"
     shutil.rmtree(sitio, ignore_errors=True)
-    sitio.mkdir()
-    html = (web / "index.html").read_text("utf-8")
-    css, js = (web / "estilo.css").read_text("utf-8"), (web / "app.js").read_text("utf-8")
-    if es_muestra:  # un solo archivo, se abre con doble clic
-        datos["resto"] = resto
-    for marca, valor in (("/*CSS*/", css), ("/*DATOS*/", a_json(datos)), ("/*JS*/", js)):
-        html = html.replace(marca, valor)
-    (sitio / "index.html").write_text(html, "utf-8")
-    (sitio / "catalogo.json").write_text(json.dumps(resto, ensure_ascii=False, separators=(",", ":")), "utf-8")
-    (sitio / "sw.js").write_text((web / "sw.js").read_text("utf-8"), "utf-8")
-    for f in ("manifest.webmanifest", "icono.svg"):
-        shutil.copy(web / f, sitio / f)
-    print(f"sitio/: {len(datos['productos'])} comparables y {len(resto)} más; portada de {len(html.encode()) // 1024} KB")
+    shutil.copytree(web, sitio)
+    # "<" escapado: un nombre de producto no puede cerrar la etiqueta <script>.
+    texto = json.dumps(datos, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    (sitio / "datos.json").write_text(texto, "utf-8")
+    if "--unico" in sys.argv:
+        html = (web / "index.html").read_text("utf-8")
+        html = re.sub(r"<link[^>]*estilo\.css[^>]*>", lambda _: "<style>" + (web / "estilo.css").read_text("utf-8") + "</style>", html)
+        html = re.sub(r"<script[^>]*app\.js[^>]*></script>", "", html)
+        html = html.replace("</body>", f'<script type="application/json" id="datos">{texto}</script>\n<script type="module">' + (web / "app.js").read_text("utf-8").replace("</script", "<\\/script") + "</script>\n</body>")
+        (sitio / "demo.html").write_text(html, "utf-8")
+    print(f"sitio/: {len(datos['productos'])} productos, datos de {len(texto.encode()) // 1024} KB")
 
 
 if __name__ == "__main__":

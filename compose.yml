@@ -1,0 +1,18 @@
+# Necesita un archivo .env con DOMINIO=tudominio.com
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      CUBACOMIDA_RECOLECTAR: "1"
+      CUBACOMIDA_PRECIO: ${PRECIO:-2 USD al mes}
+      CUBACOMIDA_CONTACTO: ${CONTACTO:-}
+      ELTOQUE_TOKEN: ${ELTOQUE_TOKEN:-}
+    volumes: [precios:/app/data, privado:/app/privado]
+  caddy: # pone el HTTPS; es lo único abierto a internet
+    image: caddy:2
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMINIO} --to app:8000
+    ports: ["80:80", "443:443"]
+    volumes: [caddy:/data]
+volumes: {precios: {}, privado: {}, caddy: {}}

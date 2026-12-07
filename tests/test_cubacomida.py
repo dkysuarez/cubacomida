@@ -2,8 +2,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from cubacomida.categorias import categoria_de
 from cubacomida.normalizar import LB_POR_KG, cantidad_de, tipo_de
-from cubacomida.recolectar import DatosSospechosos, anotar_historial, convertir, leer_csv, validar
+from cubacomida.recolectar import DatosSospechosos, anotar_cortes, anotar_historial, clasificar, convertir, leer_csv, validar
 
 K = LB_POR_KG
 
@@ -27,7 +28,8 @@ class Normalizar(unittest.TestCase):
             ("CERDO TROCEADO VIMA 1,3 kg -1,4 kg", "cerdo", "lb", 1.3 * K),
             ("750 kg CHULETAS DE CERDO sin hueso", "cerdo", "lb", None),
             ("Palomilla de RES SWIFT. Sellado USA 6.6 kg – 7 kg (14,5 lb minimo)", "res", "lb", 6.6 * K),
-            ("Picadillo 500 gr de RES 100 % , Carne Importada", "picadillo", "lb", .5 * K),
+            ("Picadillo 500 gr de RES 100 % , Carne Importada", "picadillo_res", "lb", .5 * K),
+            ("Papel Higiénico BISSÚ 12 ROLLOS", "papel", "rollo", 12),
             ("Café 100 % molido VIMA 250 g.", "cafe", "lb", .25 * K),
             ("Pasta Tomate Vima 400 gr", "tomate", "lb", .4 * K),
         ]:
@@ -40,9 +42,10 @@ class Normalizar(unittest.TestCase):
         self.assertAlmostEqual(cantidad_de("Yogurt 4 vasitos x 120 gr", "lb"), .48 * K, 3)
 
     def test_no_compara_lo_que_no_es(self):
-        for n in ["50 lbs de frijoles (saco)+ 40 libras de arroz", "Atún Vima en Aceite Vegetal 1kg",
+        for n in ["50 lbs de frijoles (saco)+ 40 libras de arroz", "Filetes de Caballa en Aceite 950 gr",
                   "Judías con Chorizos 415 gr", "Carne de Res Fiambre (Corner Beff Loaf) 320 gr",
-                  "Croquetas de Pollo 1 Kg", "BISTET DE HIGADO DE RES 1 KG", "Carne de RES PAMPEANO en conserva 340 gr"]:
+                  "FRIJOLES COLORADOS 2,5 kg CISTER",
+                  "NOODLES MARUCHA sabor CARNE DE RES 85 GR", "BISTET DE HIGADO DE RES 1 KG", "Carne de RES PAMPEANO en conserva 340 gr"]:
             with self.subTest(n):
                 self.assertIsNone(tipo_de(n))
 
@@ -58,6 +61,11 @@ class Recolectar(unittest.TestCase):
         p = convertir(crudo(), "lafamilyshop")
         self.assertEqual((p["eur"], p["tipo"], p["cant"], p["provincias"]), (7.99, "arroz", 5, ["Artemisa", "La Habana"]))
 
+    def test_foto_solo_de_la_tienda(self):
+        f = lambda u: convertir(crudo(images=[{"thumbnail": u}]), "lafamilyshop")["foto"]
+        self.assertEqual(f("https://lafamilyshop.com/a-231x231.png"), "https://lafamilyshop.com/a-231x231.png")
+        self.assertEqual([f("https://otra.com/a.png"), f("javascript:1")], ["", ""])
+
     def test_descarta(self):
         self.assertIsNone(convertir(crudo(is_in_stock=False), "lafamilyshop"))
         self.assertIsNone(convertir(crudo(permalink="javascript:alert(1)"), "lafamilyshop"))
@@ -68,6 +76,24 @@ class Recolectar(unittest.TestCase):
         with self.assertRaises(DatosSospechosos):
             validar([{"eur": i} for i in range(1, 11)], [{}] * 100)
         validar([{"eur": i} for i in range(1, 101)], [{}] * 100)
+
+    def test_tamano_absurdo_no_se_compara(self):
+        f = lambda i, n, e: {"tienda": "x", "id": str(i), "nombre": n, "url": "", "eur": e, "provincias": []}
+        ps = [f(i, "Refresco 2 L", 2.4) for i in range(4)] + [f(9, "Refresco 300 cl", .87)]
+        self.assertEqual([p["tipo"] for p in clasificar({"tiendas": {"x": {"productos": ps}}})], ["refresco"] * 4 + [None])
+
+    def test_otro_peso_corta_el_historico(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = Path(d) / "c.csv"
+            anotar_cortes([{"tienda": "x", "id": "1", "nombre": "Cerdo 1,5 kg"}, {"tienda": "x", "id": "2", "nombre": "Arroz BLANCO 1 kg"}],
+                          [{"id": "1", "nombre": "Cerdo 0,7 kg"}, {"id": "2", "nombre": "Arroz 1 kg"}], "d", r)
+            self.assertEqual([f["id"] for f in leer_csv(r)], ["1"])
+
+    def test_categorias(self):
+        for n, c in [("Atún en Aceite Vegetal", "pescado"), ("Pasta Dental COLGATE", "aseo"), ("PASTA PENNE 500 gr", "granos"),
+                     ("Pasta Tomate Vima", "despensa"), ("Bistec de Lomo de Cerdo", "cerdo"), ("Tomate Fresco (1lb)", "viandas")]:
+            with self.subTest(n):
+                self.assertEqual(categoria_de(n), c)
 
     def test_historial_solo_guarda_cambios(self):
         with tempfile.TemporaryDirectory() as d:
