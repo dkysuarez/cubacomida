@@ -57,7 +57,7 @@ class Servidor(unittest.TestCase):
         self.assertEqual(self.c.get("/api/yo").json()["jaba"], {"arroz": 5})
 
     def test_historico_gratis_es_limitado(self):
-        viejo = lambda: any(h[0] == "2026-03-30" for p in self.c.get("/datos.json").json()["productos"] for h in p.get("h", []))
+        viejo = lambda: any(h[0] == "2026-03-30" for p in self.c.get("/datos-2.json").json()["productos"] for h in p.get("h", []))
         self.assertFalse(viejo())
         self.c.post("/api/registro", json=A)
         self.c.post("/api/codigo", json={"codigo": usuarios.crear_codigo(1)})
@@ -76,7 +76,7 @@ class Servidor(unittest.TestCase):
         servidor._cache.clear()
         try:
             self.assertEqual(self.c.post("/api/registro", json=A).status_code, 404)
-            d = self.c.get("/datos.json").json()
+            d = self.c.get("/datos-2.json").json()
             self.assertNotIn("plan", d)
             self.assertTrue(any(h[0] == "2026-03-30" for p in d["productos"] for h in p.get("h", [])))
         finally:
@@ -84,7 +84,7 @@ class Servidor(unittest.TestCase):
             servidor._cache.clear()
 
     def test_el_navegador_revisa_si_hay_version_nueva(self):
-        for ruta in ("/", "/app.js", "/sw.js", "/datos.json"):
+        for ruta in ("/", "/app.js", "/sw.js", "/datos-2.json"):
             self.assertIn("no-cache", self.c.get(ruta).headers["cache-control"])
 
     def test_protecciones(self):

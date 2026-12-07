@@ -47,9 +47,8 @@ def convertir(p, armar):
     nombre, precio, provincias = " ".join((p.get("name") or "").split()), p.get("finalPrice"), provincias_de(p)
     if not (nombre and precio and provincias and p.get("enable") and p.get("hasStock", True)) or p.get("likeNew") or re.search(FUERA, plano(nombre)):
         return None
-    foto = next((m.get("thumb") for m in p.get("media") or [] if m.get("main")), "") or ""
     return armar("mercatoria", str(p["code"]), nombre, f"https://www.mercatoria.store/catalog/{p['slug']}", precio, provincias,
-                 bool(p.get("hasVariant")), foto if foto.startswith("https://") else "")
+                 bool(p.get("hasVariant")))  # sin foto: 4,000 direcciones largas pesan demasiado con datos móviles
 
 
 def leer(descargar, armar, pausa=2):

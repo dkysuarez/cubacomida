@@ -18,7 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import usuarios as U
-from .construir import RAIZ, cargar, hoy_cuba
+from .construir import RAIZ, cargar, de_provincia, hoy_cuba
 from .normalizar import TIPOS
 from .recolectar import DATA, HOSTS_FOTO, hosts
 from .recolectar import principal as recolectar
@@ -78,12 +78,13 @@ async def proteger(request: Request, seguir):
 _cache = {}
 
 
-def datos(pro):
+def datos(pro, prov):
     marca = (hoy_cuba(), *((DATA / f).stat().st_mtime_ns if (DATA / f).exists() else 0
-                           for f in ("catalogo.json", "historial.csv", "diario.csv", "tasas.json", "cortes.csv", "supermarket23.json")))
+                           for f in ("catalogo.json", "historial.csv", "diario.csv", "tasas.json", "cortes.csv", "supermarket23.json", "mercazon.json")))
     if _cache.get(pro, (None,))[0] != marca:
-        _cache[pro] = (marca, json.dumps({**cargar(DIAS_GRATIS if CUENTAS and not pro else None), **({"plan": PLAN} if CUENTAS else {})}, ensure_ascii=False, separators=(",", ":")).encode())
-    return _cache[pro][1]
+        todo = {**cargar(DIAS_GRATIS if CUENTAS and not pro else None), **({"plan": PLAN} if CUENTAS else {})}
+        _cache[pro] = (marca, [json.dumps(de_provincia(todo, i), ensure_ascii=False, separators=(",", ":")).encode() for i in range(len(PROVINCIAS))])
+    return _cache[pro][1][prov]
 
 
 def quien(request: Request):
@@ -104,9 +105,11 @@ def es_pro(u):
     return bool(u) and u["pro_hasta"] > time.time()
 
 
-@app.get("/datos.json")
-def ver_datos(u: Quizas):
-    return Response(datos(es_pro(u)), media_type="application/json", headers={"Cache-Control": "private, no-cache"})
+@app.get("/datos-{prov}.json")
+def ver_datos(u: Quizas, prov: int):
+    if not 0 <= prov < len(PROVINCIAS):
+        raise HTTPException(404)
+    return Response(datos(es_pro(u), prov), media_type="application/json", headers={"Cache-Control": "private, no-cache"})
 
 
 # --- Cuentas ---

@@ -10,7 +10,7 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 
 from .categorias import CATEGORIAS, categoria_de
-from .normalizar import BASICOS, TIPOS
+from .normalizar import BASICOS, TIPOS, plano
 from .recolectar import DATA, a_eur, clasificar, leer_csv, sumar_manuales
 from .tiendas import PROVINCIAS, TIENDAS
 
@@ -24,6 +24,12 @@ def hoy_cuba():
 
 def restar(hoy, dias):
     return (date.fromisoformat(hoy) - timedelta(days=dias)).isoformat()
+
+
+def enlace(T, p):
+    """La dirección de un producto según la regla de su tienda. {s} es el nombre en minúsculas y con guiones."""
+    s = re.sub(r"[\s-]+", "-", re.sub(r"[^a-z0-9\s-]", "", plano(p["nombre"]))).strip("-")
+    return T.get("enlace", "").replace("{s}", s).replace("{i}", p["id"])
 
 
 def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=()):
@@ -42,7 +48,7 @@ def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=
         repetidos = {}
         T, f = TIENDAS[clave], a_eur(clave, tasas["usd_por_eur"])
         base = T["base"]
-        tiendas[clave] = {"n": T["nombre"], "b": base, "f": t["fecha"], "c": T["contacto"], "m": T["moneda"], "v": T.get("envio", "")}
+        tiendas[clave] = {"n": T["nombre"], "b": base, "f": t["fecha"], "c": T["contacto"], "m": T["moneda"], "v": T.get("envio", ""), "a": T.get("enlace", "")}
         # "barato": en la tienda venden varios y repiten el mismo producto. En cada provincia queda el más barato.
         for p in sorted((x for x in todos if x["tienda"] == clave), key=lambda x: x["eur"] if T.get("barato") else 0):
             g = categoria_de(p["nombre"])
@@ -51,6 +57,8 @@ def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=
             fila = {"i": p["id"], "t": clave, "n": p["nombre"], "u": p["url"][len(base):], "e": round(p["eur"] * f, 4),
                     "g": g, "p": [PROVINCIAS.index(x) for x in p["provincias"]]}
             # La misma ficha repetida por provincia, al mismo precio, es un solo producto.
+            if fila["u"] == enlace(T, p):  # la página lo arma igual (tienda.js): son miles de direcciones menos que bajar
+                del fila["u"]
             if T.get("barato"):
                 cubiertas = repetidos.setdefault(p["nombre"].lower(), set())
                 fila["p"] = [x for x in fila["p"] if x not in cubiertas]
@@ -64,11 +72,14 @@ def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=
             h = [[x[0], round(x[1] * f, 4)] for x in cambios.get((clave, p["id"]), []) if x[0] >= desde]
             if len(h) > 1:
                 fila["h"] = h[-60:]
-            if p["foto"]:
+            if p["foto"] and clave != "mercatoria":
                 fila["f"] = p["foto"].removeprefix(base)
             if p["tipo"]:
                 fila.update(k=p["tipo"], c=p["cant"])
             productos.append(fila)
+    for clave, t in tiendas.items():
+        suyos = [p for p in productos if p["t"] == clave]
+        t.update(q=len(suyos), l=sorted({x for p in suyos for x in p["p"]}))
     serie = {}
     for f in diario:
         if f["fecha"] >= desde and f["tienda"] in tiendas:
@@ -86,6 +97,11 @@ def cargar(dias_historial=None):
                     json.loads((DATA / "tasas.json").read_text("utf-8")), hoy_cuba(), dias_historial, leer_csv(DATA / "cortes.csv"))
 
 
+def de_provincia(datos, i):
+    """Cada teléfono baja solo lo de su provincia: con datos móviles se nota."""
+    return {**datos, "productos": [p for p in datos["productos"] if i in p["p"]]}
+
+
 def principal():
     datos = cargar()
     if not datos["productos"]:
@@ -95,7 +111,8 @@ def principal():
     shutil.copytree(web, sitio)
     # "<" escapado: un nombre de producto no puede cerrar la etiqueta <script>.
     texto = json.dumps(datos, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    (sitio / "datos.json").write_text(texto, "utf-8")
+    for i in range(len(PROVINCIAS)):
+        (sitio / f"datos-{i}.json").write_text(json.dumps(de_provincia(datos, i), ensure_ascii=False, separators=(",", ":")), "utf-8")
     if "--unico" in sys.argv:
         html = (web / "index.html").read_text("utf-8")
         html = re.sub(r"<link[^>]*estilo\.css[^>]*>", lambda _: "<style>" + (web / "estilo.css").read_text("utf-8") + "</style>", html)

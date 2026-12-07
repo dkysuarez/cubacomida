@@ -7,7 +7,9 @@ export const S = {
   prov: leer('prov', 2), mon: leer('mon', 'USD'), fuera: leer('fuera', []), tema: leer('tema', 'auto'), fotos: leer('fotos', true),
   sigo: leer('sigo', {}),
 };
-export const poner = (k, v) => { S[k] = v; try { localStorage.setItem(k, JSON.stringify(v)) } catch {} if (k === 'tema') vestir(); limpiarMemoria(); oyentes.forEach(f => f()) };
+export const poner = async (k, v) => {
+  if (k === 'prov' && !document.getElementById('datos')) { const antes = S.prov; S.prov = v; try { await cargar() } catch { S.prov = antes; oyentes.forEach(f => f()); return false } }
+  S[k] = v; try { localStorage.setItem(k, JSON.stringify(v)) } catch {} if (k === 'tema') vestir(); limpiarMemoria(); oyentes.forEach(f => f()); return true };
 
 export const vestir = () => {
   const o = S.tema === 'oscuro' || (S.tema === 'auto' && matchMedia('(prefers-color-scheme:dark)').matches);
@@ -17,9 +19,12 @@ export const vestir = () => {
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', vestir);
 
 export async function cargar() {
-  const inc = document.getElementById('datos');
-  if (inc) D = JSON.parse(inc.textContent);
-  else { const r = await fetch('datos.json'); if (!r.ok) throw new Error(r.status); D = await r.json() }
+  const inc = document.getElementById('datos'), prov = S.prov;
+  let d;
+  if (inc) d = JSON.parse(inc.textContent);
+  else { const r = await fetch(`datos-${prov}.json`); if (!r.ok) throw new Error(r.status); d = await r.json() }
+  if (prov !== S.prov) return; // mientras bajaba, eligió otra provincia
+  D = d;
   for (const p of D.productos) { p.id = p.t + '/' + p.i; p.v = bonito(p.n); p.b = plano(p.n); if (p.f?.[0] === '/') p.f = D.tiendas[p.t].b + p.f }
 }
 
@@ -74,7 +79,9 @@ export const canasta = () => recordar('c', () => {
 export const comprar = (k, q) => Math.min(...ofertas(k).map(p => Math.max(1, Math.ceil(q / p.c - .03)) * p.e));
 
 // --- Contacto ---
-export const publicacion = p => D.tiendas[p.t].b + p.u;
+// La misma regla que enlace() en construir.py.
+const guiones = n => plano(n).replace(/[×–—]/g, c => c === '×' ? 'x' : '-').replace(/[^a-z0-9\s-]/g, '').replace(/[\s-]+/g, '-').replace(/^-|-$/g, '');
+export const publicacion = p => D.tiendas[p.t].b + (p.u ?? D.tiendas[p.t].a.replace('{s}', () => guiones(p.n)).replace('{i}', p.i));
 export const telefono = n => n.startsWith('53') ? `+53 ${n.slice(2)}` : n.startsWith('34') ? `+34 ${n.slice(2).replace(/(\d{3})(?=\d)/g, '$1 ')}` : n.startsWith('1') ? `+1 ${n.slice(1, 4)} ${n.slice(4, 7)} ${n.slice(7)}` : '+' + n;
 export const escribir = (n, p) => `https://wa.me/${n}?text=` + encodeURIComponent(p
   ? `Hola, vi en CubaComida: ${p.v}, a ${D.tiendas[p.t].m === 'USD' ? '$' + (p.e * D.tasas.usd_por_eur).toFixed(2) : p.e.toFixed(2) + ' €'}. ¿Está disponible${p.p.includes(S.prov) ? ` para entregar en ${provincia()}` : ''}?\n${publicacion(p)}`

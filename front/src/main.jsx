@@ -138,11 +138,11 @@ function Producto({ id }) {
 
 function Vendedores() {
   return <><h1>Vendedores</h1><p class="nota">Habla directo con quien vende. CubaComida no cobra ni se mete en el trato.</p>
-    <ul class="vendedores">{Object.entries(D.tiendas).map(([t, T]) => { const n = D.productos.filter(p => p.t === t).length; return <li key={t}><h2>{T.n}</h2><p>{n} productos. Entrega en {[...new Set(D.productos.filter(p => p.t === t).flatMap(p => p.p))].sort((a, b) => a - b).map(i => D.provincias[i]).join(', ')}.</p><Contacto t={t} /><a class="boton ancho" href={`#/v/${t}`}>Ver sus productos</a></li> })}</ul></>;
+    <ul class="vendedores">{Object.entries(D.tiendas).map(([t, T]) => { return <li key={t}><h2>{T.n}</h2><p>{T.q} productos. Entrega en {T.l.map(i => D.provincias[i]).join(', ')}.</p><Contacto t={t} /><a class="boton ancho" href={`#/v/${t}`}>Ver sus productos</a></li> })}</ul></>;
 }
 function Vendedor({ t }) {
   const o = D.productos.filter(p => p.t === t).sort((a, b) => (juicio(a)?.x ?? 9) - (juicio(b)?.x ?? 9) || a.e - b.e);
-  return <><h1>{D.tiendas[t].n}</h1><Contacto t={t} /><h2>{o.length} productos</h2><Rejilla o={o} /></>;
+  return <><h1>{D.tiendas[t].n}</h1><Contacto t={t} /><h2>{o.length ? `${o.length} productos en ${provincia()}` : `No entrega en ${provincia()}`}</h2><Rejilla o={o} /></>;
 }
 
 function Siguiendo() {
@@ -160,7 +160,7 @@ function Buscar({ q }) {
 // --- Ajustes y avisos ---
 let abrirAjustes = () => {}, avisar = () => {};
 const Opciones = ({ n, v, o, f }) => <fieldset><legend>{n}</legend><div class="opciones">{o.map(([k, t]) => <label key={k}><input type="radio" name={n} checked={v === k} onChange={() => f(k)} /><span>{t}</span></label>)}</div></fieldset>;
-const Lugar = () => <label class="campo">¿Dónde se entrega?<select value={S.prov} onChange={e => poner('prov', +e.target.value)}>{D.provincias.map((p, i) => <option key={i} value={i}>{p}{D.productos.some(x => x.p.includes(i)) ? '' : ' (sin tiendas aún)'}</option>)}</select></label>;
+const Lugar = () => <label class="campo">¿Dónde se entrega?<select value={S.prov} onChange={async e => { const s = e.target; s.disabled = true; avisar('Buscando precios de esa provincia'); avisar(await poner('prov', +s.value) ? `Precios de ${provincia()}` : 'Sin conexión: no se pudo cambiar la provincia'); s.disabled = false; s.value = S.prov }}>{D.provincias.map((p, i) => <option key={i} value={i}>{p}{Object.values(D.tiendas).some(t => t.l.includes(i)) ? '' : ' (sin tiendas aún)'}</option>)}</select></label>;
 const Tiendas = () => <fieldset><legend>Tiendas</legend>{Object.entries(D.tiendas).map(([k, t]) => <label class="check" key={k}><input type="checkbox" checked={!S.fuera.includes(k)} onChange={e => poner('fuera', e.target.checked ? S.fuera.filter(x => x !== k) : [...S.fuera, k])} />{t.n}</label>)}</fieldset>;
 function Ajustes() {
   const r = useRef();
@@ -213,5 +213,6 @@ function App() {
 
 vestir();
 const raiz = document.getElementById('app');
-cargar().then(() => { raiz.textContent = ''; render(<App />, raiz); if (!document.getElementById('datos') && 'serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('sw.js').catch(() => {}) })
+cargar().then(() => { raiz.textContent = ''; render(<App />, raiz); if (!document.getElementById('datos') && 'serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(async () => { const u = `datos-${S.prov}.json`; await caches.match(u) || setTimeout(fetch, 1500, u) }).catch(() => {}) }) // guarda los precios para verlos sin conexión
+ 
   .catch(e => { console.error(e); raiz.innerHTML = '<div class="vacio"><h1>No pudimos cargar los precios</h1><p>Revisa la conexión y recarga la página.</p></div>' });
