@@ -46,3 +46,6 @@ class Supermarket23(unittest.TestCase):
                 p = extraer([tarjeta(t, nombre)])["1"]
                 self.assertEqual((p["tipo"], round(p["cant"] or 0, 1)), (tipo, cant))
         self.assertEqual(extraer([tarjeta(t, "Alimento para perros Jimm (1 kg / 2.2 lb)")]), {})
+        self.assertEqual(extraer([tarjeta(t, "Huevo blanco importado PDL LMC (4 x 12 U)")])["1"]["cant"], 48)
+        for nombre in ("Rodajas de limón deshidratadas (45 g)", "Adobo para carne de cerdo (30 g)", "Carne de res tipo spam Texana (400 g)"):
+            self.assertIsNone(extraer([tarjeta(t, nombre)])["1"]["tipo"], nombre)

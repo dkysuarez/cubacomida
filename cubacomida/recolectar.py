@@ -210,10 +210,12 @@ def clasificar(estado, usd):
     grupos = {}
     for p in productos:
         if p["tipo"]:
-            grupos.setdefault(p["tipo"], []).append(unidad(p))
+            grupos.setdefault(p["tipo"], {}).setdefault(p["tienda"], []).append(unidad(p))
+    # Absurdo es estar lejos de los dos: del producto del medio y de la tienda del medio. Así una tienda enorme no decide sola.
+    normal = {k: (median(x for v in g.values() for x in v), median(median(v) for v in g.values()))
+              for k, g in grupos.items() if sum(map(len, g.values())) >= 4}
     for p in productos:
-        v = grupos.get(p["tipo"], [])
-        if len(v) >= 4 and not 0.35 <= unidad(p) / median(v) <= 3:
+        if p["tipo"] in normal and not any(0.35 <= unidad(p) / n <= 3 for n in normal[p["tipo"]]):
             p["tipo"] = p["cant"] = None
     return productos
 

@@ -7,35 +7,35 @@ LB_POR_KG = 2.20462
 # clave: (nombre visible, unidad, cantidad inicial en la jaba, incluye, excluye)
 # Cister, Diamir y Vima (y el formato de 2,5 kg) venden los frijoles ya cocidos, en lata, aunque el nombre no lo diga.
 TIPOS = {
-    "arroz": ("Arroz", "lb", 10, r"^(saco de |bolsa de )?arroz\b", r"leche|harina|pollo|marisco|vinagre|precocin"),
-    "frijol": ("Frijoles", "lb", 4, r"^(saco de |bolsa de )?(frijol|judias? negra|alubia)", r"\blatas?\b|enlatad|cocid|condimentad|frasco|salmuera|chorizo|conserva|potaje|cister|diamir|vima|2[.,]5 kg"),
-    "azucar": ("Azúcar", "lb", 4, r"^azucar\b", r"glas|vainilla|sobre"),
+    "arroz": ("Arroz", "lb", 10, r"^(saco de |bolsa de )?arroz\b", r"leche|harina|pollo|marisco|vinagre|precocin|^arroz con|inflado|instant"),
+    "frijol": ("Frijoles", "lb", 4, r"^(saco de |bolsa de )?(frijol|judias? negra|alubia)", r"\blatas?\b|enlatad|cocid|condimentad|frasco|salmuera|chorizo|conserva|potaje|cister|diamir|vima|2[.,]5 kg|riojana|con cerdo|refrit|jardinera|molid|en polvo|\ba la "),
+    "azucar": ("Azúcar", "lb", 4, r"^azucar\b", r"glas|vainilla|sobre|cacao|bebida|minidosis|mini dosis|coco"),
     "aceite": ("Aceite", "l", 1, r"^(botella de )?aceite\b", r"oliva|motor|coco|corporal|bebe|esencial|atun"),
-    "huevo": ("Huevos", "ud", 30, r"^(carton de |caja de )?huevos?\b", r"chocolate|polvo|sorpresa|codorniz"),
-    "pollo": ("Muslos y cuartos de pollo", "lb", 10, r"\b(muslos?|contramuslos?|cuartos?( traseros?)?) (de )?pollo", r"empanad|asad|fiambre|deshuesad|ahumad"),
-    "pechuga": ("Pechuga de pollo", "lb", 4, r"^(filetes? de )?pechugas? (de )?pollo", r"empanad|ahumad|lonchead|fiambre"),
+    "huevo": ("Huevos", "ud", 30, r"^(carton de |caja de )?huevos?\b", r"chocolate|polvo|sorpresa|codorniz|pascua"),
+    "pollo": ("Muslos y cuartos de pollo", "lb", 10, r"\b(muslos?|contramuslos?|cuartos?( traseros?)?) (de )?pollo", r"empanad|asad|fiambre|deshuesad|ahumad|carbon|condimentad|sazonad"),
+    "pechuga": ("Pechuga de pollo", "lb", 4, r"^(filetes? de )?pechugas? (de )?pollo", r"empanad|ahumad|lonchead|fiambre|condimentad|sazonad|\blatas?\b|en agua"),
     "picadillo_mdm": ("Picadillo MDM", "lb", 2, r"^(bandeja de )?picadillo\b.*\bmdm\b", r"$^"),
     "picadillo_res": ("Picadillo de res", "lb", 2, r"^picadillo\b.*\bres\b|^carne (molida de res|de res (magra )?molida)", r"soya|vegetal|\blatas?\b|enlatad|cerdo|pollo"),
     "picadillo": ("Picadillo mixto, de cerdo o de pollo", "lb", 2, r"^(bandeja de )?picadillo\b|^carne de cerdo molida", r"soya|vegetal|\blatas?\b|enlatad|\bres 100|paleta de res"),
-    "cerdo": ("Carne de cerdo", "lb", 5, r"\b(carne|filetes?|masas?|lomo|solomillo|boliche|pierna|paleta|chuletas?|costillas?|bistec|bistet|fajitas|troceado)\b.*\bcerdo|\bcerdo (limpio|troceado)", r"ahumad|embutid|conserva|\blatas?\b|enlatad|picadillo|molida|su jugo|hamburgues|adobad|jamon"),
-    "res": ("Carne de res", "lb", 3, r"\b(carne|bistec|palomilla|boliche|falda|filetes?|paleta|canada|masas?|lomo|pierna|bola|rinonada|aguayon)\b.*\bres\b", r"fiambre|conserva|\blatas?\b|enlatad|picadillo|hamburgues|higado|molida|noodle|fideo|\bsabor\b|pampeano|beef|beff|caldo"),
-    "leche": ("Leche en polvo", "lb", 2, r"^leche (entera )?en polvo", r"formula|\bsabor\b|chocolate"),
+    "cerdo": ("Carne de cerdo", "lb", 5, r"\b(carne|filetes?|masas?|lomo|solomillo|boliche|pierna|paleta|chuletas?|costillas?|bistec|bistet|fajitas|troceado)\b.*\bcerdo|\bcerdo (limpio|troceado)", r"ahumad|embutid|conserva|\blatas?\b|enlatad|picadillo|molida|su jugo|hamburgues|adobad|jamon|adobo|especias|mezcla|deshebrad|barbecue|bbq|spam|fiambre|condimentad|sazonad|en salsa|carbon|hueso de|grasa"),
+    "res": ("Carne de res", "lb", 3, r"\b(carne|bistec|palomilla|boliche|falda|filetes?|paleta|canada|masas?|lomo|pierna|bola|rinonada|aguayon)\b.*\bres\b", r"fiambre|conserva|\blatas?\b|enlatad|picadillo|hamburgues|higado|molida|noodle|fideo|\bsabor\b|pampeano|beef|beff|caldo|spam|\bseca\b|especias|mezcla|adobo|sublime|barbecue|en salsa|condimentad|sazonad"),
+    "leche": ("Leche en polvo", "lb", 2, r"^leche (entera )?en polvo", r"formula|\bsabor\b|chocolate|nino|infantil|fibra"),
     "queso": ("Queso gouda", "lb", 1, r"^queso gouda", r"lasquead.*mortad"),
     "mantequilla": ("Mantequilla", "lb", 1, r"^mantequilla\b", r"mani|minidosis|corporal"),
-    "harina": ("Harina de trigo", "lb", 2, r"^harina de trigo", r"$^"),
+    "harina": ("Harina de trigo", "lb", 2, r"^harina de trigo", r"preparad|crepas|hot cake"),
     "sal": ("Sal", "lb", 2, r"^sal (yodada|\d|fina|comun)", r"ajo|himalaya"),
     "cafe": ("Café", "lb", 0.5, r"^cafe\b", r"capsula|soluble|instant|descafein|cafetera|con leche|capuch"),
     "espagueti": ("Espaguetis", "lb", 2, r"^(pasta )?(espagueti|spaghetti)", r"salsa|\blatas?\b|enlatad|instant"),
-    "tomate": ("Pasta de tomate", "lb", 1, r"^(pasta|pure|concentrado) (de )?tomate", r"frito"),
+    "tomate": ("Pasta de tomate", "lb", 1, r"^(pasta|pure|concentrado) (de )?tomate", r"frito|pollo|frasco de"),
     "malanga": ("Malanga", "lb", 5, r"^malanga\b", r"chicharrit|frita|congelad|pure"),
     "detergente": ("Detergente en polvo", "lb", 2, r"^detergente en polvo", r"lavavajilla"),
     # Desde aquí no salen en la tablilla de básicos, pero sí se comparan entre sí.
-    "garbanzo": ("Garbanzos secos", "lb", 2, r"^garbanzos?\b", r"cocid|jardinera|madrilena|frasco|salmuera|diamir|cister|vima|coviran|verdura|chorizo|2[.,]5 kg"),
-    "lenteja": ("Lentejas secas", "lb", 2, r"^lentejas?\b", r"cocid|diamir|cister|vima|chorizo|2[.,]5 kg"),
+    "garbanzo": ("Garbanzos secos", "lb", 2, r"^garbanzos?\b", r"cocid|jardinera|madrilena|frasco|salmuera|diamir|cister|vima|coviran|verdura|chorizo|2[.,]5 kg|\bcon |\ba la "),
+    "lenteja": ("Lentejas secas", "lb", 2, r"^lentejas?\b", r"cocid|diamir|cister|vima|chorizo|2[.,]5 kg|jardinera|\bcon |\ba la |frasco"),
     "pasta": ("Pastas cortas y otras", "lb", 2, r"^(pasta )?(elbow|penne|fusilli|rigatoni|fettuccine)|^pasta (macarrones|galo|lazana)", r"$^"),
-    "pescado": ("Pescado congelado", "lb", 2, r"^(filetes?|rodajas?|tronquitos|lomos premium|sardina congelada)\b", r"pollo|cerdo|\bres\b|pavo|carnero|aceite|empaniz|apanad|salmon|espada|\blatas?\b|enlatad|pota"),
-    "atun": ("Atún en lata", "lb", 1, r"^atun\b", r"lomo rojo|rodaja"),
-    "salchicha": ("Salchichas", "lb", 1, r"^salchichas?\b", r"$^"),
+    "pescado": ("Pescado congelado", "lb", 2, r"^(filetes?|rodajas?|tronquitos|lomos premium|sardina congelada)\b", r"pollo|cerdo|\bres\b|pavo|carnero|aceite|empaniz|apanad|salmon|espada|\blatas?\b|enlatad|pota|\bpina\b|limon|naranja|pepin|deshidrat|almibar|platano|papa|cebolla|manzana|fruta|jalapen|pimiento|remolacha|betabel"),
+    "atun": ("Atún en lata", "lb", 1, r"^atun\b", r"lomo rojo|rodaja|ensalada|ahumad|aleta amarilla fresc"),
+    "salchicha": ("Salchichas", "lb", 1, r"^salchichas?\b", r"con frijol"),
     "chorizo": ("Chorizo", "lb", 1, r"^chorizos?\b", r"$^"),
     "croqueta": ("Croquetas", "lb", 1, r"^croquetas?\b", r"$^"),
     "yogurt": ("Yogurt en vasitos", "lb", 1, r"^yogurt?\b.*vasitos", r"$^"),
@@ -50,7 +50,7 @@ TIPOS = {
     "sorbeto": ("Sorbetos", "lb", 1, r"^sorbetos?\b", r"$^"),
     "mermelada": ("Mermelada y confitura", "lb", 1, r"^(mermelada|confitura)\b", r"$^"),
     "caramelo": ("Caramelos", "lb", 1, r"^(bolsa de )?caramelos\b", r"$^"),
-    "nectar": ("Néctar y jugo", "l", 1, r"^(nectar|jugo)\b", r"caja"),
+    "nectar": ("Néctar y jugo", "l", 1, r"^(nectar|jugo)\b", r"caja|limon|naranja agria"),
     "refresco": ("Refresco", "l", 2, r"^(refresco|mirinda|seven up)\b", r"polvo|zuko|instantaneo|caja"),
     "malta": ("Malta", "l", 1, r"^malta\b", r"caja"),
     "cerveza": ("Cerveza", "l", 1, r"^cerveza\b", r"caja|pack"),
@@ -120,6 +120,7 @@ def cantidad_de(nombre, unidad):
     """
     t = re.sub(r"(\d)\. (?=\d)", r"\1.", re.sub(r"rinde[^)]*", "", plano(nombre)))  # "1. 36 kg"
     if unidad == "ud":
+        t = re.sub(r"(\d+) ?x ?(\d+)(?= ?(?:u|huevo))", lambda m: str(int(m[1]) * int(m[2])), t)  # 4 x 12 U
         nums = [int(n) for n in re.findall(r"(\d+)\s*(?:huevos?|unid\w*|uds?\b|u\b)", t)]
         total = max(nums, default=None)
         return total if total and total <= 400 else None

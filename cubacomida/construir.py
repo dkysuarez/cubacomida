@@ -43,14 +43,15 @@ def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=
         T, f = TIENDAS[clave], a_eur(clave, tasas["usd_por_eur"])
         base = T["base"]
         tiendas[clave] = {"n": T["nombre"], "b": base, "f": t["fecha"], "c": T["contacto"], "m": T["moneda"], "v": T.get("envio", "")}
-        for p in (x for x in todos if x["tienda"] == clave):
+        # "barato": en la tienda venden varios y repiten el mismo producto. Queda el más barato.
+        for p in sorted((x for x in todos if x["tienda"] == clave), key=lambda x: x["eur"] if T.get("barato") else 0):
             g = categoria_de(p["nombre"])
             if g == "hogar":
                 continue
             fila = {"i": p["id"], "t": clave, "n": p["nombre"], "u": p["url"][len(base):], "e": round(p["eur"] * f, 4),
                     "g": g, "p": [PROVINCIAS.index(x) for x in p["provincias"]]}
             # La misma ficha repetida por provincia, al mismo precio, es un solo producto.
-            igual = repetidos.setdefault((p["nombre"], p["eur"]), fila)
+            igual = repetidos.setdefault((p["nombre"].lower(), *p["provincias"]) if T.get("barato") else (p["nombre"], p["eur"]), fila)
             if igual is not fila:
                 igual["p"] = sorted({*igual["p"], *fila["p"]})
                 continue

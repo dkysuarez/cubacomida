@@ -73,7 +73,7 @@ TIENDAS = {
         "contacto": {"whatsapp": ["34611886788"], "telefono": "34611886788", "correo": "dimelocubano@gmail.com"},
     },
     "supermarket23": {
-        "nombre": "Supermarket23", "base": "https://www.supermarket23.com", "moneda": "USD", "manual": True,
+        "nombre": "Supermarket23", "base": "https://www.supermarket23.com", "moneda": "USD", "manual": True, "barato": True,
         "provincias": ["La Habana"],
         "envio": "La entrega se paga aparte y depende de la zona. Confírmala en la tienda.",
         "contacto": {"whatsapp": [], "telefono": "34911829973"},
