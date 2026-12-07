@@ -22,7 +22,10 @@ BASE = "https://www.supermarket23.com"
 CLAVE = "supermarket23"
 PRIVADO = DATA.parent / "privado"
 AVANCE = PRIVADO / "supermarket23-avance.json"
-CATEGORIAS = [1072, 1157, 1155, 1263, 1158, 1159, 1077, 1164, 1162, 1271]
+# Carnes, embutidos, pescado; aceites, condimentos, conservas, dulces y panes, lácteos y huevos, granos y pastas,
+# instantáneos, viandas y frutas; bebidas; aseo (dental, femenina, bebés, general, jabón, cabello, desodorante), limpieza; combos.
+CATEGORIAS = [1072, 1158, 1159, 1163, 1164, 1162, 1165, 1168, 1161, 1389, 1167, 1078,
+              1176, 1639, 1520, 1177, 1179, 1173, 1178, 1196, 1287, 1203, 1204]
 
 # Por cada enlace a un producto sube hasta la tarjeta: lo más grande que contiene ese producto y ningún otro.
 JS = r"""() => {
@@ -192,7 +195,7 @@ def bajar(pagina, tarjetas, avance, quietas_max=3, pausa=1.5):
         time.sleep(pausa)
 
 
-def recorrer(pagina, avance, pausa=1.5, maximo=150, espera=30):
+def recorrer(pagina, avance, pausa=1.5, maximo=400, espera=30):
     """Todas las páginas de la categoría abierta: (tarjetas, páginas). Guarda el avance en cada una."""
     tarjetas, n = {}, 1
     bajar(pagina, tarjetas, avance, pausa=pausa)

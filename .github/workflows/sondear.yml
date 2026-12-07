@@ -1,6 +1,10 @@
 name: Sondear proveedores
 on:
   workflow_dispatch:
+    inputs:
+      urls:
+        description: "Páginas para guardar como muestra, separadas por espacios (vacío: sondea la lista)"
+        required: false
   push:
     paths: [data/proveedores.csv]
 permissions:
@@ -13,4 +17,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m cubacomida.sondear | tee -a "$GITHUB_STEP_SUMMARY"
+      - env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          set -f
+          python -m cubacomida.sondear $URLS | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: inputs.urls != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: muestra
+          path: muestra/
+          retention-days: 1
