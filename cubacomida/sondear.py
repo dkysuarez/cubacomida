@@ -60,6 +60,8 @@ def pistas(t):
     """Trozos cortos alrededor de los precios, para saber en qué formato vienen."""
     if len(t) < 3000:
         return t
+    if '<urlset' in t[:500]:
+        return "\n".join(re.findall(r"<loc>(.*?)</loc>", t)[:400])
     t = t.replace('\\"', '"')
     hallados = [m.start() for m in re.finditer(r'"(?:price|precio|salePrice|finalPrice|amount)"', t)] or [m.start() for m in re.finditer(r"USD|\$ ?\d", t)]
     claves = Counter(re.findall(r'"(\w{3,30})":', t)).most_common(70)
