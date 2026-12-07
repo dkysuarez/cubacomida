@@ -38,13 +38,13 @@ function Contacto({ t, p }) { // WhatsApp primero: casi todos estos números son
   const { n, b, c, v } = D.tiendas[t], otros = c.whatsapp.slice(1);
   const copiar = async x => { try { await navigator.clipboard.writeText('+' + x); avisar('Número copiado') } catch { avisar('No se pudo copiar. Mantén pulsado el número.') } };
   return <div class="contacto">
-    <div class="acciones">{c.whatsapp[0] ? <a class="boton mango" href={escribir(c.whatsapp[0], p)} target="_blank" rel="noopener"><Icono n="chat" />Escribir por WhatsApp</a> : <a class="boton mango" href={`tel:+${c.telefono}`}><Icono n="tel" />Llamar</a>}
+    <div class="acciones">{c.whatsapp[0] ? <a class="boton mango" href={escribir(c.whatsapp[0], p)} target="_blank" rel="noopener"><Icono n="chat" />Escribir por WhatsApp</a> : c.telefono && <a class="boton mango" href={`tel:+${c.telefono}`}><Icono n="tel" />Llamar</a>}
       <a class="boton si" href={p ? publicacion(p) : b} target="_blank" rel="noopener"><Icono n="enlace" />{p ? 'Ver la publicación' : 'Abrir su página'}</a>{p && <Corazon p={p} />}</div>
-    <ul><li><Icono n="tel" /><a href={`tel:+${c.telefono}`}>{telefono(c.telefono)}</a><button onClick={() => copiar(c.telefono)}><Icono n="copiar" />Copiar</button></li>
+    <ul>{c.telefono && <li><Icono n="tel" /><a href={`tel:+${c.telefono}`}>{telefono(c.telefono)}</a><button onClick={() => copiar(c.telefono)}><Icono n="copiar" />Copiar</button></li>}
       {otros.map(x => <li key={x}><Icono n="chat" /><a href={escribir(x, p)} target="_blank" rel="noopener">{telefono(x)}</a><button onClick={() => copiar(x)}><Icono n="copiar" />Copiar</button></li>)}
       {c.correo && <li><Icono n="correo" /><a href={`mailto:${c.correo}`}>{c.correo}</a></li>}</ul>
     {v && <p>{v}</p>}
-    {(c.horario || !c.telefono.startsWith('53')) && <p class="nota">{c.horario && `${c.horario}. `}{!c.telefono.startsWith('53') && `El número de ${n} es de fuera de Cuba: por WhatsApp no pagas llamada internacional.`}</p>}
+    {(c.horario || (c.whatsapp[0] && !c.telefono.startsWith('53'))) && <p class="nota">{c.horario && `${c.horario}. `}{(c.whatsapp[0] && !c.telefono.startsWith('53')) && `El número de ${n} es de fuera de Cuba: por WhatsApp no pagas llamada internacional.`}</p>}
   </div>;
 }
 

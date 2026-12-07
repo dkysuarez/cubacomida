@@ -1,7 +1,8 @@
-"""Lee Supermarket23 desde tu PC, abriendo sus páginas públicas de categorías en un navegador.
+"""Lee Supermarket23 y Mercazón desde tu PC, abriendo sus páginas públicas en un navegador.
 
-Uso: python -m cubacomida.supermarket23
-Guarda data/supermarket23.json. Al subirlo con git, entra en la app y en el histórico.
+Uso: python -m cubacomida.supermarket23            (Supermarket23)
+     python -m cubacomida.supermarket23 mercazon   (Mercazón)
+Guarda data/<tienda>.json. Al subirlo con git, entra en la app y en el histórico.
 
 Su web se arma con JavaScript, por eso no va con las demás tiendas. Solo abre páginas que su
 robots.txt permite, despacio y sin esconder que es un navegador automático. Si la web pide una
@@ -16,12 +17,14 @@ import time
 from .construir import hoy_cuba
 from .normalizar import plano
 from .recolectar import DATA, armar, validar
-from .tiendas import FUERA
+from .tiendas import FUERA, TIENDAS
 
 BASE = "https://www.supermarket23.com"
 CLAVE = "supermarket23"
 PRIVADO = DATA.parent / "privado"
 AVANCE = PRIVADO / "supermarket23-avance.json"
+RUTA = "producto"  # así son los enlaces a un producto: /es/producto/123
+LUGAR = "La Habana"
 # Carnes, embutidos, pescado; aceites, condimentos, conservas, dulces y panes, lácteos y huevos, granos y pastas,
 # instantáneos, viandas y frutas; bebidas; aseo (dental, femenina, bebés, general, jabón, cabello, desodorante), limpieza; combos.
 CATEGORIAS = [1072, 1158, 1159, 1163, 1164, 1162, 1165, 1168, 1161, 1389, 1167, 1078,
@@ -81,6 +84,18 @@ PRECIO = re.compile(r"(?:US\s?\$|USD|\$)\s*(\d{1,4}(?:[.,]\d{3})*[.,]\d{2})(?!\d
                     r"|(\d{1,4}[.,]\d{2})\s*(?:USD|US\$|\$)(?!\s*(?:/|x\s|por\s)\s*(?:lb|kg|libra|u))", re.I)
 
 
+def usar_mercazon():
+    """Cambia de tienda. Mercazón tiene un solo precio para toda Cuba, y no usa categorías numeradas."""
+    global BASE, CLAVE, AVANCE, RUTA, LUGAR, CATEGORIAS, JS, JS_SIGUIENTE
+    BASE, CLAVE, RUTA, LUGAR, CATEGORIAS = "https://mercazon.com", "mercazon", "product", None, ["product"]
+    AVANCE = PRIVADO / "mercazon-avance.json"
+    JS, JS_SIGUIENTE = (x.replace("/producto", "/product") for x in (JS, JS_SIGUIENTE))
+
+
+def direccion(c):
+    return f"{BASE}/es/categoria/{c}" if isinstance(c, int) else f"{BASE}/es/{c}"
+
+
 def numero(t):
     entero, _, dec = re.sub(r"[.,](?=\d{3})", "", t).replace(",", ".").partition(".")
     return float(f"{entero}.{dec or 0}")
@@ -108,7 +123,7 @@ def extraer(tarjetas):
     for c in tarjetas:
         x = leer_tarjeta(c)
         if x and not re.search(FUERA, plano(x[0])):
-            salida[c["id"]] = armar(CLAVE, c["id"], x[0], f"{BASE}/es/producto/{c['id']}", x[1], ["La Habana"])
+            salida[c["id"]] = armar(CLAVE, c["id"], x[0], f"{BASE}/es/{RUTA}/{c['id']}", x[1], TIENDAS[CLAVE]["provincias"])
     return salida
 
 
@@ -129,7 +144,7 @@ class Corte(Exception):
 
 def hay_conexion():
     try:
-        socket.create_connection(("www.supermarket23.com", 443), timeout=10).close()
+        socket.create_connection((BASE.split("/")[2], 443), timeout=10).close()
         return True
     except OSError:
         return False
@@ -172,7 +187,7 @@ def abrir_categoria(pagina, url):
                 raise
             time.sleep(5)
     try:
-        pagina.wait_for_selector('a[href*="/producto/"]', timeout=40_000)
+        pagina.wait_for_selector(f'a[href*="/{RUTA}/"]', timeout=40_000)
         return True
     except Exception:
         return False
@@ -189,7 +204,7 @@ def bajar(pagina, tarjetas, avance, quietas_max=3, pausa=1.5):
             guardar_avance(avance, tarjetas)
         if quietas == quietas_max:
             return
-        pagina.evaluate("""() => [...document.querySelectorAll('a[href*="/producto/"]')].pop()?.scrollIntoView({block: 'end'})""")
+        pagina.evaluate("""r => [...document.querySelectorAll(`a[href*="/${r}/"]`)].pop()?.scrollIntoView({block: 'end'})""", RUTA)
         pagina.mouse.move(500, 400)
         pagina.mouse.wheel(0, 1400)
         time.sleep(pausa)
@@ -237,7 +252,7 @@ def leer_categoria(pagina, c, avance):
         esperar_conexion()
         cortes.clear()
         try:
-            if not abrir_categoria(pagina, f"{BASE}/es/categoria/{c}"):
+            if not abrir_categoria(pagina, direccion(c)):
                 if hay_conexion():
                     return {}, 0
                 continue
@@ -259,6 +274,8 @@ def principal():
         from playwright.sync_api import sync_playwright
     except ImportError:
         sys.exit("Falta Playwright. Ejecuta: python -m pip install playwright")
+    if "mercazon" in sys.argv:
+        usar_mercazon()
     avance, fallidas = cargar_avance(), []
     if avance["productos"]:
         print(f"Sigo por donde iba: {len(avance['productos'])} productos ya leídos.")
@@ -267,10 +284,11 @@ def principal():
         pagina = contexto.pages[0] if contexto.pages else contexto.new_page()
         esperar_conexion()
         try:
-            abrir_categoria(pagina, f"{BASE}/es/categoria/{CATEGORIAS[0]}")
+            abrir_categoria(pagina, direccion(CATEGORIAS[0]))
         except Exception:
             print("La página tarda en abrir. Recárgala en la ventana.")
-        input("En la ventana que se abrió, pon La Habana como lugar de entrega (si ya sale, déjala). Después pulsa Enter aquí... ")
+        input((f"En la ventana que se abrió, pon {LUGAR} como lugar de entrega (si ya sale, déjala)." if LUGAR else "Espera a que la ventana enseñe productos.")
+              + " Después pulsa Enter aquí... ")
         for c in CATEGORIAS:
             if c in avance["hechas"]:
                 continue
@@ -302,9 +320,9 @@ def guardar_muestra(pagina, tarjetas):
     """Para poder corregir la lectura si la web cambia. Va a privado/, que no se sube."""
     d = PRIVADO
     d.mkdir(exist_ok=True)
-    (d / "supermarket23-muestra.json").write_text(json.dumps(tarjetas, ensure_ascii=False, indent=1), "utf-8")
-    (d / "supermarket23-pistas.json").write_text(json.dumps(pagina.evaluate(JS_PISTAS), ensure_ascii=False, indent=1), "utf-8")
-    pagina.screenshot(path=d / "supermarket23.png", full_page=True)
+    (d / f"{CLAVE}-muestra.json").write_text(json.dumps(tarjetas, ensure_ascii=False, indent=1), "utf-8")
+    (d / f"{CLAVE}-pistas.json").write_text(json.dumps(pagina.evaluate(JS_PISTAS), ensure_ascii=False, indent=1), "utf-8")
+    pagina.screenshot(path=d / f"{CLAVE}.png", full_page=True)
 
 
 if __name__ == "__main__":

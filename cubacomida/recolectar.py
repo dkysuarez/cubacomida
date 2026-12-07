@@ -4,6 +4,7 @@ Uso: python -m cubacomida.recolectar
 Sin dependencias: solo la biblioteca estándar.
 """
 import csv
+import gzip
 import html
 import json
 import os
@@ -14,10 +15,11 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from statistics import median
 
+from . import mercatoria
 from .normalizar import TIPOS, cantidad_de, plano, tamano_en, tipo_de
 from .tiendas import ALIAS, FUERA, PROVINCIAS, TIENDAS
 
@@ -42,9 +44,10 @@ class DatosSospechosos(Exception):
 def descargar(url, cabeceras=None, intentos=3):
     for i in range(intentos):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": AGENTE, **(cabeceras or {})})
+            req = urllib.request.Request(url, headers={"User-Agent": AGENTE, "Accept-Encoding": "gzip", **(cabeceras or {})})
             with urllib.request.urlopen(req, timeout=60) as r:
-                return r.read(), r.headers
+                cuerpo = r.read()
+                return gzip.decompress(cuerpo) if r.headers.get("Content-Encoding") == "gzip" else cuerpo, r.headers
         except OSError:
             if i == intentos - 1:
                 raise
@@ -114,6 +117,8 @@ def armar(tienda, id_, nombre, url, eur, provincias, variable=False, foto=""):
 
 
 def leer_tienda(clave):
+    if clave == "mercatoria":
+        return mercatoria.leer(descargar, armar)
     base, pagina, total, salida = TIENDAS[clave].get("api", TIENDAS[clave]["base"]), 1, 1, {}
     arbol = leer_arbol(base) if TIENDAS[clave]["provincias"] is None else {}
     while pagina <= min(total, MAX_PAGINAS):
@@ -274,6 +279,10 @@ def principal():
         print(f"{clave}: {len(d['productos'])} productos leídos en tu PC el {d['fecha']}")
     for clave in (k for k, t in TIENDAS.items() if not t.get("manual")):
         previos = estado["tiendas"].get(clave, {}).get("productos", [])
+        dias = (date.fromisoformat(hoy) - date.fromisoformat(estado["tiendas"][clave]["fecha"])).days if previos else 99
+        if dias < TIENDAS[clave].get("cada", 0):
+            print(f"{clave}: se leyó hace {dias} días, todavía no toca")
+            continue
         try:
             nuevos = leer_tienda(clave)
             validar(nuevos, previos)

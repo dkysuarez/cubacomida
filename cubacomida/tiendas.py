@@ -8,6 +8,8 @@ provincias  lista fija, o None si se lee de las categorías de cada producto
 api         opcional: dirección del catálogo, si no es la misma de la web
 resumen     opcional: True si el tamaño ("5lb") viene en la descripción corta y no en el nombre
 manual      opcional: no la lee GitHub; sale de data/<clave>.json, que se genera en tu PC
+barato      opcional: True si repite el mismo producto a varios precios; en cada provincia queda el más barato
+cada        opcional: se lee cada tantos días, para no cargar su web
 solo        opcional: solo entran productos con alguna categoría que coincida
 envio       lo que la propia tienda dice sobre la entrega
 contacto    solo lo que el negocio publica en su web. Números con código de país, sin "+"
@@ -71,6 +73,18 @@ TIENDAS = {
                        "Las Tunas", "Holguín"],
         "envio": "La entrega se paga aparte: 5 USD en La Habana y entre 5 y 20 USD en otras provincias.",
         "contacto": {"whatsapp": ["34611886788"], "telefono": "34611886788", "correo": "dimelocubano@gmail.com"},
+    },
+    "mercatoria": {  # lector propio: cubacomida/mercatoria.py
+        "nombre": "Mercatoria", "base": "https://www.mercatoria.store", "moneda": "USD", "provincias": PROVINCIAS,
+        "barato": True, "cada": 3,
+        "envio": "La entrega se paga aparte y depende de la provincia: unas 48 horas en La Habana y hasta 15 días hábiles en las demás.",
+        "contacto": {"whatsapp": ["5350943752"], "telefono": "5350943752"},
+    },
+    "mercazon": {
+        "nombre": "Mercazón", "base": "https://mercazon.com", "moneda": "USD", "manual": True, "barato": True,
+        "provincias": PROVINCIAS[:15],
+        "envio": "La entrega se paga aparte: 5 $ en La Habana, 7 $ en Artemisa y Mayabeque, 10 $ en las otras capitales de provincia y 20 $ en los municipios.",
+        "contacto": {"whatsapp": [], "telefono": ""},
     },
     "supermarket23": {
         "nombre": "Supermarket23", "base": "https://www.supermarket23.com", "moneda": "USD", "manual": True, "barato": True,
