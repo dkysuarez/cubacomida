@@ -11,7 +11,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from .categorias import CATEGORIAS, categoria_de
 from .normalizar import BASICOS, TIPOS
-from .recolectar import DATA, clasificar, leer_csv
+from .recolectar import DATA, a_eur, clasificar, leer_csv
 from .tiendas import PROVINCIAS, TIENDAS
 
 RAIZ = DATA.parent
@@ -35,27 +35,28 @@ def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=
         ficha = (f["tienda"], f["id"])
         if f["fecha"] >= corte.get(ficha, ""):
             cambios.setdefault(ficha, []).append([f["fecha"], float(f["eur"])])
-    productos, tiendas, todos = [], {}, clasificar(estado)
+    productos, tiendas, todos = [], {}, clasificar(estado, tasas["usd_por_eur"])
     for clave, t in estado["tiendas"].items():
         if clave not in TIENDAS or t["fecha"] < restar(hoy, DIAS_VIGENTE):
             continue
-        base = TIENDAS[clave]["base"]
-        tiendas[clave] = {"n": TIENDAS[clave]["nombre"], "b": base, "f": t["fecha"], "c": TIENDAS[clave]["contacto"]}
+        T, f = TIENDAS[clave], a_eur(clave, tasas["usd_por_eur"])
+        base = T["base"]
+        tiendas[clave] = {"n": T["nombre"], "b": base, "f": t["fecha"], "c": T["contacto"], "m": T["moneda"], "v": T.get("envio", "")}
         for p in (x for x in todos if x["tienda"] == clave):
-            fila = {"i": p["id"], "t": clave, "n": p["nombre"], "u": p["url"][len(base):], "e": p["eur"],
+            fila = {"i": p["id"], "t": clave, "n": p["nombre"], "u": p["url"][len(base):], "e": round(p["eur"] * f, 4),
                     "g": categoria_de(p["nombre"]), "p": [PROVINCIAS.index(x) for x in p["provincias"]]}
-            h = [x for x in cambios.get((clave, p["id"]), []) if x[0] >= desde]
+            h = [[x[0], round(x[1] * f, 4)] for x in cambios.get((clave, p["id"]), []) if x[0] >= desde]
             if len(h) > 1:
                 fila["h"] = h[-60:]
             if p["foto"]:
-                fila["f"] = p["foto"]
+                fila["f"] = p["foto"].removeprefix(base)
             if p["tipo"]:
                 fila.update(k=p["tipo"], c=p["cant"])
             productos.append(fila)
     serie = {}
     for f in diario:
         if f["fecha"] >= desde and f["tienda"] in tiendas:
-            serie.setdefault(f["tipo"], []).append([f["fecha"], f["tienda"], float(f["min"])])
+            serie.setdefault(f["tipo"], []).append([f["fecha"], f["tienda"], round(float(f["min"]) * a_eur(f["tienda"], tasas["usd_por_eur"]), 4)])
     return {"tipos": {k: {"n": v[0], "u": v[1], "q": v[2]} for k, v in TIPOS.items()},
             "basicos": BASICOS, "categorias": {k: v[0] for k, v in CATEGORIAS.items()}, "provincias": PROVINCIAS,
             "tiendas": tiendas, "tasas": tasas, "serie": serie, "productos": productos, "hoy": hoy}

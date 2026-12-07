@@ -22,6 +22,12 @@ CubaComida no vende comida. Cada compra se hace directo en la tienda.
 | --- | --- |
 | [TiendaHabana](https://tiendahabana.com) | La Habana |
 | [La Family Shop](https://lafamilyshop.com) | La Habana, Artemisa, Mayabeque y Ciego de Ávila, según el producto |
+| [Esencial Pack](https://esencialpack.com) | 12 provincias, según el producto |
+| [Mercavana](https://www.mercavana.com) | La Habana |
+| [Superexitus](https://superexitus.com) | La Habana |
+| [Alawao](https://alawao.com) | 15 provincias |
+
+La lista de proveedores, conectados y pendientes, está en `data/proveedores.csv`.
 
 ¿Conoces otra? [Propónla aquí](https://github.com/dkysuarez/cubacomida/issues/new).
 
@@ -85,7 +91,9 @@ Y ejecuta `docker compose up -d --build`. Las cuentas viven en el volumen `priva
 
 ## Agregar una tienda
 
-Si usa WooCommerce, abre `https://LA-TIENDA/wp-json/wc/store/v1/products?per_page=3`. Si ves productos con precios en EUR, agrega un bloque en `cubacomida/tiendas.py`.
+1. Agrégala a `data/proveedores.csv` con el estado `por sondear`.
+2. Ejecuta `python -m cubacomida.sondear`, o la acción "Sondear proveedores" en GitHub.
+3. Si dice `SIRVE: WooCommerce`, agrega un bloque en `cubacomida/tiendas.py`.
 
 ## Lo que sigue
 

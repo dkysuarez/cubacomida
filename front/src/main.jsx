@@ -27,21 +27,23 @@ const Tarjeta = ({ p, nota }) => <li class="tarjeta">
     <small>{nota || (p.k ? `${dinero(por(p))} por ${un(p.k)}` : D.tiendas[p.t].n)}</small>
     {(nota || p.k) && <small>{D.tiendas[p.t].n}</small>}
   </a>
-  <div class="rapido"><a class="boton si" href={escribir(D.tiendas[p.t].c.whatsapp[0], p)} target="_blank" rel="noopener" aria-label={`Escribir por WhatsApp a ${D.tiendas[p.t].n} sobre ${p.v}`}><Icono n="chat" />Escribir</a>
+  <div class="rapido">{D.tiendas[p.t].c.whatsapp[0] ? <a class="boton si" href={escribir(D.tiendas[p.t].c.whatsapp[0], p)} target="_blank" rel="noopener" aria-label={`Escribir por WhatsApp a ${D.tiendas[p.t].n} sobre ${p.v}`}><Icono n="chat" />Escribir</a>
+    : <a class="boton si" href={`tel:+${D.tiendas[p.t].c.telefono}`} aria-label={`Llamar a ${D.tiendas[p.t].n}`}><Icono n="tel" />Llamar</a>}
     <a class="boton" href={publicacion(p)} target="_blank" rel="noopener" aria-label={`Abrir la publicación de ${p.v}`}><Icono n="enlace" /></a></div>
   <a class="tel" href={`tel:+${D.tiendas[p.t].c.telefono}`}>{telefono(D.tiendas[p.t].c.telefono)}</a>
   <Corazon p={p} />
 </li>;
 
 function Contacto({ t, p }) { // WhatsApp primero: casi todos estos números son de fuera de Cuba
-  const { n, b, c } = D.tiendas[t], otros = c.whatsapp.slice(1);
+  const { n, b, c, v } = D.tiendas[t], otros = c.whatsapp.slice(1);
   const copiar = async x => { try { await navigator.clipboard.writeText('+' + x); avisar('Número copiado') } catch { avisar('No se pudo copiar. Mantén pulsado el número.') } };
   return <div class="contacto">
-    <div class="acciones"><a class="boton mango" href={escribir(c.whatsapp[0], p)} target="_blank" rel="noopener"><Icono n="chat" />Escribir por WhatsApp</a>
+    <div class="acciones">{c.whatsapp[0] ? <a class="boton mango" href={escribir(c.whatsapp[0], p)} target="_blank" rel="noopener"><Icono n="chat" />Escribir por WhatsApp</a> : <a class="boton mango" href={`tel:+${c.telefono}`}><Icono n="tel" />Llamar</a>}
       <a class="boton si" href={p ? publicacion(p) : b} target="_blank" rel="noopener"><Icono n="enlace" />{p ? 'Ver la publicación' : 'Abrir su página'}</a>{p && <Corazon p={p} />}</div>
     <ul><li><Icono n="tel" /><a href={`tel:+${c.telefono}`}>{telefono(c.telefono)}</a><button onClick={() => copiar(c.telefono)}><Icono n="copiar" />Copiar</button></li>
       {otros.map(x => <li key={x}><Icono n="chat" /><a href={escribir(x, p)} target="_blank" rel="noopener">{telefono(x)}</a><button onClick={() => copiar(x)}><Icono n="copiar" />Copiar</button></li>)}
       {c.correo && <li><Icono n="correo" /><a href={`mailto:${c.correo}`}>{c.correo}</a></li>}</ul>
+    {v && <p>{v}</p>}
     {(c.horario || !c.telefono.startsWith('53')) && <p class="nota">{c.horario && `${c.horario}. `}{!c.telefono.startsWith('53') && `El número de ${n} es de fuera de Cuba: por WhatsApp no pagas llamada internacional.`}</p>}
   </div>;
 }
@@ -202,7 +204,7 @@ function App() {
     {dias >= 2 && <p class="viejo" role="status">Estos precios son de hace {dias} días. Conéctate para ver los de hoy.</p>}
     <div class="marco">
       <aside aria-label="Categorías y filtros"><nav><ul>{Object.entries(D.categorias).map(([k, t]) => <li key={k}><a href={`#/c/${k}`} style={{ '--tono': tono(k) }} aria-current={v === 'c' && a === k ? 'page' : null}><Dibujo g={k} />{t}</a></li>)}</ul></nav><Lugar /><Tiendas /></aside>
-      <main ref={main} tabindex="-1">{pantalla}<footer><p>Las tiendas cobran en euros. Usamos 1 € = ${D.tasas.usd_por_eur.toFixed(2)} y 1 € = {D.tasas.cup_por_eur} CUP en el mercado informal ({fecha(D.tasas.fecha_cup)}).</p><p>CubaComida reúne y compara precios. El trato es directo entre tú y quien vende.</p></footer></main>
+      <main ref={main} tabindex="-1">{pantalla}<footer><p>Unas tiendas cobran en euros y otras en dólares. Para compararlas usamos 1 € = ${D.tasas.usd_por_eur.toFixed(2)} y 1 € = {D.tasas.cup_por_eur} CUP en el mercado informal ({fecha(D.tasas.fecha_cup)}).</p><p>CubaComida reúne y compara precios. El trato es directo entre tú y quien vende.</p></footer></main>
     </div>
     <nav class="abajo" aria-label="Principal"><ul>{Menu.map(([h, i, t]) => <li key={h}><a href={'#/' + h} aria-current={aqui(h)}><Icono n={i} lleno={aqui(h) && (i === 'inicio' || i === 'seguir')} />{t}</a></li>)}</ul></nav>
     <Aviso /><Ajustes />

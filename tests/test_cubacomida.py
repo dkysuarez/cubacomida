@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 from cubacomida.categorias import categoria_de
+from cubacomida.construir import preparar
 from cubacomida.normalizar import LB_POR_KG, cantidad_de, tipo_de
 from cubacomida.recolectar import DatosSospechosos, anotar_cortes, anotar_historial, clasificar, convertir, leer_csv, validar
 
@@ -66,6 +67,28 @@ class Recolectar(unittest.TestCase):
         self.assertEqual(f("https://lafamilyshop.com/a-231x231.png"), "https://lafamilyshop.com/a-231x231.png")
         self.assertEqual([f("https://otra.com/a.png"), f("javascript:1")], ["", ""])
 
+    def test_tienda_en_dolares(self):
+        c = crudo(permalink="https://superexitus.com/producto/a/")
+        self.assertIsNone(convertir(c, "superexitus"))  # llegó en EUR y esa tienda cobra en USD
+        c["prices"]["currency_code"] = "USD"
+        p = convertir(c, "superexitus")
+        estado = {"tiendas": {"superexitus": {"fecha": "2026-12-07", "productos": [p]}}}
+        hist = [{"fecha": f, "tienda": "superexitus", "id": "1", "eur": e} for f, e in (("2026-12-01", "8.88"), ("2026-12-07", "7.99"))]
+        d = preparar(estado, hist, [], {"usd_por_eur": 1.11}, "2026-12-07")["productos"][0]
+        self.assertEqual((p["eur"], d["e"], d["h"][0][1]), (7.99, 7.1982, 8.0))
+
+    def test_provincias_abreviadas(self):
+        c = crudo(permalink="https://esencialpack.com/producto/a/", categories=[{"name": n} for n in ("Mercado Pinar", "Mercado Santiago", "Mercado Sancti Spíritus")])
+        self.assertEqual(convertir(c, "esencialpack")["provincias"], ["Pinar del Río", "Sancti Spíritus", "Santiago de Cuba"])
+
+    def test_solo_comida_y_aseo(self):
+        for cat, nombre, clave in [("Electrodomésticos", "Licuadora", "lafamilyshop"), ("Hogar", "Crema 50ml – Dikson", "lafamilyshop")]:
+            self.assertIsNone(convertir(crudo(name=nombre, categories=[{"name": cat}]), clave))
+        usd = {"price": "799", "currency_code": "USD", "currency_minor_unit": 2}
+        a = lambda cat: convertir(crudo(permalink="https://alawao.com/producto/a/", prices=usd, categories=[{"name": cat}]), "alawao")
+        self.assertIsNone(a("Óptica"))
+        self.assertEqual(len(a("Despensa")["provincias"]), 15)
+
     def test_descarta(self):
         self.assertIsNone(convertir(crudo(is_in_stock=False), "lafamilyshop"))
         self.assertIsNone(convertir(crudo(permalink="javascript:alert(1)"), "lafamilyshop"))
@@ -78,9 +101,9 @@ class Recolectar(unittest.TestCase):
         validar([{"eur": i} for i in range(1, 101)], [{}] * 100)
 
     def test_tamano_absurdo_no_se_compara(self):
-        f = lambda i, n, e: {"tienda": "x", "id": str(i), "nombre": n, "url": "", "eur": e, "provincias": []}
+        f = lambda i, n, e: {"tienda": "tiendahabana", "id": str(i), "nombre": n, "url": "", "eur": e, "provincias": []}
         ps = [f(i, "Refresco 2 L", 2.4) for i in range(4)] + [f(9, "Refresco 300 cl", .87)]
-        self.assertEqual([p["tipo"] for p in clasificar({"tiendas": {"x": {"productos": ps}}})], ["refresco"] * 4 + [None])
+        self.assertEqual([p["tipo"] for p in clasificar({"tiendas": {"tiendahabana": {"productos": ps}}}, 1.1)], ["refresco"] * 4 + [None])
 
     def test_otro_peso_corta_el_historico(self):
         with tempfile.TemporaryDirectory() as d:
@@ -90,7 +113,8 @@ class Recolectar(unittest.TestCase):
             self.assertEqual([f["id"] for f in leer_csv(r)], ["1"])
 
     def test_categorias(self):
-        for n, c in [("Atún en Aceite Vegetal", "pescado"), ("Pasta Dental COLGATE", "aseo"), ("PASTA PENNE 500 gr", "granos"),
+        for n, c in [("Atún en Aceite Vegetal", "pescado"), ("Pasta Dental COLGATE", "aseo"), ("Cerdo + Pollo + Aceite", "combos"),
+                     ("Combo Desayuno", "combos"), ("Shampoo + Acondicionador Almendra", "aseo"), ("Leche en Polvo 1 KG (500 gr + 500 gr)", "lacteos"), ("PASTA PENNE 500 gr", "granos"),
                      ("Pasta Tomate Vima", "despensa"), ("Bistec de Lomo de Cerdo", "cerdo"), ("Tomate Fresco (1lb)", "viandas")]:
             with self.subTest(n):
                 self.assertEqual(categoria_de(n), c)

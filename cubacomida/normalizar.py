@@ -58,7 +58,7 @@ TIPOS = {
     "gel": ("Gel de baño", "l", 0.5, r"^gel de (bano|ducha)", r"$^"),
     "liquido": ("Detergente líquido", "l", 2, r"^detergente liquido", r"$^"),
     "fregar": ("Lavavajillas", "l", 1, r"^(detergente )?lavavajillas\b", r"$^"),
-    "piso": ("Limpiapisos", "l", 1.5, r"^fregasuelos\b", r"$^"),
+    "piso": ("Limpiapisos", "l", 1.5, r"^f(ri)?egasuelos\b", r"$^"),
     "dental": ("Pasta dental", "l", 0.1, r"^(pasta dental|colgate)\b", r"infantil"),
     "papel": ("Papel higiénico", "rollo", 4, r"^papel higienico", r"$^"),
 }

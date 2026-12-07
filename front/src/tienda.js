@@ -20,7 +20,7 @@ export async function cargar() {
   const inc = document.getElementById('datos');
   if (inc) D = JSON.parse(inc.textContent);
   else { const r = await fetch('datos.json'); if (!r.ok) throw new Error(r.status); D = await r.json() }
-  for (const p of D.productos) { p.id = p.t + '/' + p.i; p.v = bonito(p.n); p.b = plano(p.n) }
+  for (const p of D.productos) { p.id = p.t + '/' + p.i; p.v = bonito(p.n); p.b = plano(p.n); if (p.f?.[0] === '/') p.f = D.tiendas[p.t].b + p.f }
 }
 
 export const plano = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -75,9 +75,9 @@ export const comprar = (k, q) => Math.min(...ofertas(k).map(p => Math.max(1, Mat
 
 // --- Contacto ---
 export const publicacion = p => D.tiendas[p.t].b + p.u;
-export const telefono = n => n.startsWith('53') ? `+53 ${n.slice(2)}` : n.startsWith('34') ? `+34 ${n.slice(2).replace(/(\d{3})(?=\d)/g, '$1 ')}` : '+' + n;
+export const telefono = n => n.startsWith('53') ? `+53 ${n.slice(2)}` : n.startsWith('34') ? `+34 ${n.slice(2).replace(/(\d{3})(?=\d)/g, '$1 ')}` : n.startsWith('1') ? `+1 ${n.slice(1, 4)} ${n.slice(4, 7)} ${n.slice(7)}` : '+' + n;
 export const escribir = (n, p) => `https://wa.me/${n}?text=` + encodeURIComponent(p
-  ? `Hola, vi en CubaComida: ${p.v}, a ${p.e.toFixed(2)} €. ¿Está disponible${p.p.includes(S.prov) ? ` para entregar en ${provincia()}` : ''}?\n${publicacion(p)}`
+  ? `Hola, vi en CubaComida: ${p.v}, a ${D.tiendas[p.t].m === 'USD' ? '$' + (p.e * D.tasas.usd_por_eur).toFixed(2) : p.e.toFixed(2) + ' €'}. ¿Está disponible${p.p.includes(S.prov) ? ` para entregar en ${provincia()}` : ''}?\n${publicacion(p)}`
   : 'Hola, los encontré en CubaComida y quiero hacer una pregunta.');
 
 export const seguir = p => { const s = { ...S.sigo }; if (s[p.id]) delete s[p.id]; else s[p.id] = [D.tiendas[p.t].f, p.e]; poner('sigo', s) };
