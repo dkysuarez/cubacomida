@@ -1,133 +1,79 @@
-# 🇨🇺 CubaComida — Analizador de Precios de Alimentos en La Habana
+# CubaComida
 
-Scraper + base de datos + dashboard para monitorear precios de comida en grupos de Facebook y tiendas online cubanas.
+**¿Dónde está más barata la comida hoy?** CubaComida junta los precios de las tiendas online que entregan en Cuba y los compara por libra, litro o huevo. Abre sin VPN y gasta pocos datos.
 
----
+**Sitio:** https://dkysuarez.github.io/cubacomida/
 
-## Estructura del proyecto
+![Tablilla de precios y jaba de la compra en CubaComida](docs/captura.png)
 
-```
-cubacomida/
-├── scrapers/
-│   ├── facebook_scraper.py   ← Scraper de grupos de Facebook (Playwright)
-│   └── limpiador.py          ← Limpieza, categorización y carga a SQLite
-├── data/
-│   ├── raw/facebook/         ← JSONs crudos del scraper
-│   └── cubacomida.db         ← Base de datos SQLite
-├── logs/
-│   └── facebook_scraper.log
-├── requirements.txt
-└── README.md
-```
+*Captura hecha con datos de muestra.*
 
----
+## Qué puedes hacer
 
-## Setup
+- Ver el mejor precio de cada básico: arroz, frijoles, aceite, huevos, pollo y más.
+- Elegir tu provincia y ver solo lo que llega allí.
+- Armar tu jaba y saber cuánto cuesta la compra completa en cada tienda.
+- Mandar la lista por WhatsApp a quien va a pagar.
+- Cambiar entre USD, EUR y CUP al cambio informal.
+- Consultar los últimos precios sin conexión.
 
-```bash
-# 1. Instalar dependencias
-pip install -r requirements.txt
+CubaComida no vende ni cobra. Cada compra se hace directo en la tienda.
 
-# 2. Instalar Playwright y el navegador
-playwright install chromium
+## Tiendas
 
-# 3. Crear directorios
-mkdir -p data/raw/facebook logs
-```
+| Tienda | Entrega |
+| --- | --- |
+| [TiendaHabana](https://tiendahabana.com) | La Habana |
+| [La Family Shop](https://lafamilyshop.com) | Según el producto |
 
----
+¿Conoces otra? [Propónla aquí](https://github.com/dkysuarez/cubacomida/issues/new).
 
-## Uso
+## Cómo funciona
 
-### 1. Scrapear Facebook
+1. Cada día, GitHub Actions lee los catálogos públicos de las tiendas.
+2. El código reconoce qué es cada producto y cuánto trae. Si los datos parecen rotos, conserva los anteriores.
+3. Guarda los cambios de precio en `data/historial.csv`.
+4. Genera una página estática y la publica en GitHub Pages.
 
-```bash
-python scrapers/facebook_scraper.py
-```
+Está hecho con Python y JavaScript, sin dependencias ni servidor.
 
-- Se abrirá una ventana de Chromium con Facebook
-- Inicia sesión manualmente (tienes 3 minutos)
-- El scraper iterará por los 20 grupos automáticamente
-- Los JSONs crudos se guardan en `data/raw/facebook/`
+| Archivo | Para qué sirve |
+| --- | --- |
+| `cubacomida/tiendas.py` | Lista de tiendas |
+| `cubacomida/normalizar.py` | Reconoce productos y cantidades |
+| `cubacomida/recolectar.py` | Descarga, valida y guarda los precios |
+| `cubacomida/construir.py` | Genera el sitio |
+| `web/` | La página |
 
-### 2. Limpiar y cargar a SQLite
+## Probarlo en tu máquina
+
+Necesitas Python 3.10 o superior. La opción `--muestra` no gasta internet:
 
 ```bash
-# Procesar todos los JSONs en data/raw/facebook/
-python scrapers/limpiador.py
-
-# O procesar un archivo específico
-python scrapers/limpiador.py data/raw/facebook/facebook_raw_20240325_143000.json
+git clone https://github.com/dkysuarez/cubacomida.git
+cd cubacomida
+python -m unittest discover -s tests
+python -m cubacomida.construir --muestra
+python -m http.server -d sitio
 ```
 
----
+Abre http://localhost:8000. Para usar precios reales, ejecuta `python -m cubacomida.recolectar` y después `python -m cubacomida.construir`.
 
-## Campos extraídos por anuncio
+## Agregar una tienda
 
-| Campo | Descripción |
-|-------|-------------|
-| `titulo` | Primeras 200 chars del post |
-| `descripcion` | Texto completo |
-| `precio` | Número extraído |
-| `moneda` | USD / MLC / CUP |
-| `precio_usd` | Precio normalizado a USD |
-| `unidad` | libra / kg / caja / combo / etc. |
-| `cantidad` | Número de unidades |
-| `categoria` | Categoría detectada automáticamente |
-| `mayorista` | True si es venta mayorista |
-| `telefono` | Número de contacto |
-| `whatsapp` | Número de WhatsApp |
-| `vendedor` | Nombre del autor |
-| `fuente` | `facebook_grupo` o `tienda_online` |
-| `fuente_nombre` | Nombre del grupo/tienda |
-| `url` | Link al post |
-| `provincia` | La Habana (default) |
-| `fecha_post` | Fecha original del anuncio |
-| `fecha_scraping` | Timestamp del scraping |
+Si la tienda usa WooCommerce, abre `https://LA-TIENDA/wp-json/wc/store/v1/products?per_page=3`. Si ves una lista de productos con precios en EUR, agrega un bloque en `cubacomida/tiendas.py`.
 
----
+## Tasa del CUP
 
-## Categorías
+Guarda tu token de la API de elTOQUE como secreto `ELTOQUE_TOKEN` para actualizarla cada día. Sin token, edita `cup_por_eur` y `fecha_cup` en `data/tasas.json`.
 
-| Clave | Nombre visible |
-|-------|---------------|
-| `pollo` | Pollo y Cárnicos de Aves |
-| `carne` | Carne de Res |
-| `cerdo` | Cerdo y Embutidos |
-| `picadillo` | Picadillo y Perrito |
-| `mariscos` | Pescado y Mariscos |
-| `lacteos` | Lácteos |
-| `huevos` | Huevos |
-| `arroz` | Arroz y Granos |
-| `harina` | Harina, Pan y Pastas |
-| `azucar` | Azúcar y Dulces |
-| `aceite` | Aceite y Condimentos |
-| `vegetales` | Vegetales y Viandas |
-| `frutas` | Frutas |
-| `galletas` | Galletas y Snacks |
-| `bebidas` | Bebidas y Jugos |
-| `conservas` | Conservas y Enlatados |
-| `combos` | Combos y Paquetes mixtos |
-| `mayorista` | Venta Mayorista |
-| `otros` | Otros alimentos |
+## Lo que sigue
 
----
+- [ ] Más tiendas y más provincias
+- [ ] Gráfica del histórico de precios
+- [ ] Costo de envío dentro del total
+- [ ] Precios de mipymes en CUP
 
-## Tasas de cambio (actualizar en `limpiador.py`)
+## Autor
 
-```python
-TASAS = {
-    "USD": 1.0,
-    "MLC": 1.0,
-    "CUP": 1 / 340,  # Actualizar según tasa del mercado informal
-}
-```
-
----
-
-## Próximos pasos
-
-- [ ] Scraper de tiendas online (Supermarket23, TiendaHabana, etc.)
-- [ ] Dashboard Streamlit con filtros por categoría, precio, fuente
-- [ ] Alertas de precios bajos
-- [ ] Histórico de precios con gráficas Plotly
+Ali Suárez, [@dkysuarez](https://github.com/dkysuarez)

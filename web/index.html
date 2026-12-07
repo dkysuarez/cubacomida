@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CubaComida: dónde está más barata la comida</title>
+<meta name="description" content="Compara por libra los precios de la comida en las tiendas online que entregan en Cuba.">
+<meta name="theme-color" content="#1d4f43">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono.svg">
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+  <p class="marca">CubaComida</p>
+  <label>Entrega en <select id="prov"></select></label>
+  <label>Precios en <select id="mon"><option>USD</option><option>EUR</option><option>CUP</option></select></label>
+</header>
+<p id="aviso" class="aviso" hidden></p>
+<main>
+  <section class="tablilla" aria-labelledby="h1">
+    <h1 id="h1">Lo más barato hoy</h1>
+    <p id="sub"></p>
+    <ul id="tabla"></ul>
+  </section>
+  <div class="lado">
+    <section id="jaba" aria-labelledby="hj">
+      <h2 id="hj">Tu jaba</h2>
+      <ul id="items"></ul>
+      <div id="totales" aria-live="polite"></div>
+    </section>
+    <section aria-labelledby="hb">
+      <h2 id="hb">Buscar en todas las tiendas</h2>
+      <input id="q" type="search" placeholder="Yogurt, cebolla, jamón" aria-labelledby="hb" autocomplete="off">
+      <ul id="res" aria-live="polite"></ul>
+    </section>
+  </div>
+</main>
+<footer id="pie"></footer>
+<noscript>Esta página necesita JavaScript para comparar los precios.</noscript>
+<script type="application/json" id="datos">/*DATOS*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

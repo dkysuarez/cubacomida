@@ -1,0 +1,53 @@
+/* Fuentes del propio teléfono: cero descargas. La condensada viene en Android. */
+:root{--pizarra:#1d4f43;--raya:#356a5c;--tiza:#f3f7f1;--tizam:#b9d0c5;--amarilla:#ffe27a;--tinta:#16302a;--gris:#52665f;--linea:#cfdad5;--cond:"sans-serif-condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--tinta);font:16px/1.45 system-ui,Roboto,sans-serif}
+ul{list-style:none;margin:0;padding:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #d98a00;outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px 16px;max-width:1080px;margin:auto}
+.marca{font:700 24px/1 var(--cond);margin:0;flex:1 0 100%}
+header label{font-size:14px;color:var(--gris)}
+select{border:0;border-bottom:2px solid var(--pizarra);background:none;padding:8px 2px;font-weight:600;color:var(--tinta)}
+.aviso{background:#fff0b8;margin:0;padding:10px 16px;font-size:14px;text-align:center}
+main{max-width:1080px;margin:auto}
+.tablilla{background:var(--pizarra);color:var(--tiza);border:solid #a9794a;border-width:8px 0;padding:18px 16px 10px}
+h1{font:700 36px/1.05 var(--cond);margin:0}
+#sub{margin:4px 0 12px;color:var(--tizam);font-size:14px}
+.fila{display:flex;width:100%;align-items:baseline;gap:8px;background:none;border:0;border-top:1px solid var(--raya);padding:11px 0;text-align:left}
+.fila span:first-child{font:600 20px/1.15 var(--cond);flex:1}
+.fila small{display:block;font:14px/1.3 system-ui,Roboto,sans-serif;color:var(--tizam);margin-top:2px}
+.fila b{font:700 25px/1 var(--cond);color:var(--amarilla);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fila i{font-style:normal;font-size:14px;color:var(--tizam);width:4.4em}
+.ops{padding:0 0 14px}
+.ops li{display:flex;gap:12px;padding:7px 0;font-size:15px;justify-content:space-between}
+.ops a{color:var(--tiza);overflow-wrap:anywhere}
+.ops small,#res small{display:block;font-size:13px}
+.ops small{color:var(--tizam)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.echar{background:var(--amarilla);color:var(--tinta);border:0;border-radius:4px;padding:11px 16px;font-weight:600;margin-top:8px}
+.lado{padding:6px 16px 24px}
+h2{font:700 25px/1.1 var(--cond);margin:24px 0 8px}
+#items li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--linea);padding:5px 0}
+#items span{flex:1}
+#items output{min-width:4.4em;text-align:center;font-weight:600}
+#items button{width:44px;height:44px;border:1px solid var(--linea);border-radius:4px;background:#fff;font-size:20px}
+.tot{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--linea)}
+.tot b{font:700 22px/1.2 var(--cond);white-space:nowrap}
+.tot small,.nota,#res small{color:var(--gris)}
+.tot small{display:block}
+.nota{font-size:14px}
+.wa{display:block;text-align:center;background:var(--pizarra);color:#fff;text-decoration:none;font-weight:600;padding:13px;border-radius:4px;margin-top:14px}
+#q{width:100%;border:2px solid var(--pizarra);border-radius:4px;padding:12px;background:#fff}
+#res li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--linea)}
+#res a{color:var(--tinta);overflow-wrap:anywhere}
+footer{max-width:1080px;margin:auto;padding:16px;font-size:14px;color:var(--gris);border-top:1px solid var(--linea)}
+footer p{max-width:70ch;margin:0 0 8px}
+@media(min-width:820px){
+ .marca{flex:1}
+ main{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;padding:8px 16px 32px;align-items:start}
+ .tablilla{border-width:10px;padding:24px 26px 12px}
+ h1{font-size:46px}
+ .lado{padding:0}.lado h2{margin-top:8px}#jaba{margin-bottom:34px}
+}

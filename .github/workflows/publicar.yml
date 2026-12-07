@@ -1,0 +1,40 @@
+name: Actualizar precios y publicar
+on:
+  schedule:
+    - cron: "17 10 * * *" # todos los días, de madrugada en Cuba
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: publicar
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests
+      - run: python -m cubacomida.recolectar
+        env:
+          ELTOQUE_TOKEN: ${{ secrets.ELTOQUE_TOKEN }}
+      - name: Guardar precios e histórico
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "Precios del $(date +%F)" && git push)
+      - run: python -m cubacomida.construir
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio
+      - id: pages
+        uses: actions/deploy-pages@v4
