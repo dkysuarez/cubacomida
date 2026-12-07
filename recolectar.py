@@ -7,6 +7,7 @@ import csv
 import html
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -17,14 +18,21 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from statistics import median
 
-from .normalizar import TIPOS, cantidad_de, plano, tipo_de
-from .tiendas import PROVINCIAS, TIENDAS
+from .normalizar import TIPOS, cantidad_de, plano, tamano_en, tipo_de
+from .tiendas import ALIAS, FUERA, PROVINCIAS, TIENDAS
 
 DATA = Path(__file__).resolve().parent.parent / "data"
+MAX_PAGINAS = 60
 AGENTE = "CubaComida/2.0 (+https://github.com/dkysuarez/cubacomida)"
 
 
 HOSTS_FOTO = ("i0.wp.com", "i1.wp.com", "i2.wp.com")  # servicio de imágenes de WordPress
+
+
+def hosts(tienda):
+    h = urllib.parse.urlsplit(tienda["base"]).hostname.removeprefix("www.")
+    api = urllib.parse.urlsplit(tienda.get("api", tienda["base"])).hostname
+    return tuple(dict.fromkeys((h, "www." + h, api)))
 
 
 class DatosSospechosos(Exception):
@@ -43,24 +51,54 @@ def descargar(url, cabeceras=None, intentos=3):
             time.sleep(5 * (i + 1))
 
 
-def convertir(crudo, clave):
-    """Producto de la API de WooCommerce a nuestro formato. None si no se puede usar."""
+def madres(categorias, arbol):
+    """Nombres de las categorías de arriba: en algunas tiendas la provincia solo está ahí."""
+    for c in categorias:
+        id_, vistos = arbol.get(c.get("id"), ("", 0))[1], set()
+        while id_ in arbol and id_ not in vistos:
+            vistos.add(id_)
+            yield arbol[id_][0]
+            id_ = arbol[id_][1]
+
+
+def leer_arbol(base):
+    arbol, pagina, total = {}, 1, 1
+    while pagina <= min(total, 10):
+        cuerpo, cab = descargar(f"{base}/wp-json/wc/store/v1/products/categories?per_page=100&page={pagina}")
+        total = int(cab.get("X-WP-TotalPages") or 1)
+        arbol |= {c["id"]: (plano(html.unescape(c["name"])), c.get("parent", 0)) for c in json.loads(cuerpo)}
+        pagina += 1
+    return arbol
+
+
+def convertir(crudo, clave, arbol=None):
+    """Producto de la API de WooCommerce a nuestro formato. None si no se puede usar.
+
+    El campo "eur" guarda el precio en la moneda de la tienda; construir.py lo pasa a euros
+    con la tasa del día. Así un cambio del dólar no parece un cambio de precio.
+    """
     t = TIENDAS[clave]
     precios = crudo.get("prices") or {}
-    if precios.get("currency_code") != "EUR" or not crudo.get("is_in_stock"):
+    if precios.get("currency_code") != t["moneda"] or not crudo.get("is_in_stock"):
         return None
     eur = int(precios.get("price") or 0) / 10 ** int(precios.get("currency_minor_unit", 2))
-    url = crudo.get("permalink", "")
+    url = crudo.get("permalink", "").replace(t.get("api", t["base"]) + "/", t["base"] + "/", 1)
     if eur <= 0 or not url.startswith(t["base"] + "/"):
         return None
     nombre = " ".join(html.unescape(crudo["name"]).split())
+    if t.get("resumen") and not tamano_en(nombre):
+        tam = tamano_en(html.unescape(re.sub(r"<[^>]+>", " ", crudo.get("short_description") or ""))[:80])
+        nombre += f" ({tam})" if tam else ""
+    cats = " | ".join(plano(html.unescape(c["name"])) for c in crudo.get("categories", []))
+    if re.search(FUERA, f"{cats} | {plano(nombre)}") or not re.search(t.get("solo", ""), cats):
+        return None
     if t["provincias"] is None:
-        cats = " | ".join(plano(html.unescape(c["name"])) for c in crudo.get("categories", []))
-        provincias = [p for p in PROVINCIAS if plano(p) in cats]
+        cats += " | " + " | ".join(madres(crudo.get("categories", []), arbol or {}))
+        provincias = [p for p in PROVINCIAS if re.search(rf"\b{ALIAS.get(p, plano(p))}\b", cats)]
     else:
         provincias = t["provincias"]
     foto = ((crudo.get("images") or [{}])[0].get("thumbnail") or "").replace("&amp;", "&")
-    if urllib.parse.urlsplit(foto).scheme != "https" or urllib.parse.urlsplit(foto).hostname not in (urllib.parse.urlsplit(t["base"]).hostname, *HOSTS_FOTO):
+    if urllib.parse.urlsplit(foto).scheme != "https" or urllib.parse.urlsplit(foto).hostname not in (*hosts(t), *HOSTS_FOTO):
         foto = ""
     return armar(clave, str(crudo["id"]), nombre, url, eur, provincias,
                  variable=bool(precios.get("price_range")), foto=foto)
@@ -76,12 +114,13 @@ def armar(tienda, id_, nombre, url, eur, provincias, variable=False, foto=""):
 
 
 def leer_tienda(clave):
-    base, pagina, total, salida = TIENDAS[clave]["base"], 1, 1, {}
-    while pagina <= total:
+    base, pagina, total, salida = TIENDAS[clave].get("api", TIENDAS[clave]["base"]), 1, 1, {}
+    arbol = leer_arbol(base) if TIENDAS[clave]["provincias"] is None else {}
+    while pagina <= min(total, MAX_PAGINAS):
         cuerpo, cab = descargar(f"{base}/wp-json/wc/store/v1/products?per_page=100&page={pagina}&orderby=id")
         total = int(cab.get("X-WP-TotalPages") or 1)
         for crudo in json.loads(cuerpo):
-            p = convertir(crudo, clave)
+            p = convertir(crudo, clave, arbol)
             if p:
                 salida[p["id"]] = p
         pagina += 1
@@ -158,25 +197,31 @@ def anotar_cortes(nuevos, previos, hoy, ruta):
                 w.writerow([hoy, p["tienda"], p["id"]])
 
 
-def clasificar(estado):
+def a_eur(clave, usd):
+    """Por cuánto se multiplica el precio de una tienda para tenerlo en euros."""
+    return 1 / usd if TIENDAS[clave]["moneda"] == "USD" else 1
+
+
+def clasificar(estado, usd):
     """Todos los productos con las reglas actuales. Si el precio por unidad es absurdo frente a los
     parecidos, casi siempre la tienda escribió mal el tamaño ("300 cl" por 300 ml): no se compara."""
-    productos = [reclasificar(p) for t in estado["tiendas"].values() for p in t["productos"]]
+    productos = [reclasificar(p) for c, t in estado["tiendas"].items() if c in TIENDAS for p in t["productos"]]
+    unidad = lambda p: p["eur"] / p["cant"] * a_eur(p["tienda"], usd)
     grupos = {}
     for p in productos:
         if p["tipo"]:
-            grupos.setdefault(p["tipo"], []).append(p["eur"] / p["cant"])
+            grupos.setdefault(p["tipo"], []).append(unidad(p))
     for p in productos:
         v = grupos.get(p["tipo"], [])
-        if len(v) >= 4 and not 0.35 <= p["eur"] / p["cant"] / median(v) <= 3:
+        if len(v) >= 4 and not 0.35 <= unidad(p) / median(v) <= 3:
             p["tipo"] = p["cant"] = None
     return productos
 
 
-def anotar_diario(estado, ruta):
+def anotar_diario(estado, ruta, usd):
     """Resumen por día, tienda y tipo: de aquí salen las gráficas del histórico."""
     hechos = {(f["fecha"], f["tienda"]) for f in leer_csv(ruta)}
-    nuevo, productos = not ruta.exists(), clasificar(estado)
+    nuevo, productos = not ruta.exists(), clasificar(estado, usd)
     with open(ruta, "a", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         if nuevo:
@@ -203,7 +248,8 @@ def principal():
     DATA.mkdir(exist_ok=True)
     ruta = DATA / "catalogo.json"
     estado = json.loads(ruta.read_text("utf-8")) if ruta.exists() else {"tiendas": {}}
-    anotar_diario(estado, DATA / "diario.csv")  # por si faltaba el día anterior
+    tasas = json.loads((DATA / "tasas.json").read_text("utf-8"))
+    anotar_diario(estado, DATA / "diario.csv", tasas["usd_por_eur"])  # por si faltaba el día anterior
     bien = 0
     for clave in TIENDAS:
         previos = estado["tiendas"].get(clave, {}).get("productos", [])
@@ -220,10 +266,9 @@ def principal():
         print(f"{clave}: {len(nuevos)} productos, {sum(bool(p['tipo']) for p in nuevos)} comparables, {n} precios nuevos o cambiados")
     if not bien:
         sys.exit("Ninguna tienda respondió; no se cambió nada.")
-    anotar_diario(estado, DATA / "diario.csv")
-    tasas = DATA / "tasas.json"
-    t = actualizar_tasas(json.loads(tasas.read_text("utf-8")), hoy)
-    tasas.write_text(json.dumps(t, indent=1) + "\n", "utf-8")
+    tasas = actualizar_tasas(tasas, hoy)
+    (DATA / "tasas.json").write_text(json.dumps(tasas, indent=1) + "\n", "utf-8")
+    anotar_diario(estado, DATA / "diario.csv", tasas["usd_por_eur"])
     temporal = ruta.with_suffix(".tmp")  # el servidor nunca lee un archivo a medias
     temporal.write_text(json.dumps(estado, ensure_ascii=False, indent=0) + "\n", "utf-8")
     temporal.replace(ruta)

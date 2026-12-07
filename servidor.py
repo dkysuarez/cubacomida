@@ -20,13 +20,13 @@ from pydantic import BaseModel, Field
 from . import usuarios as U
 from .construir import RAIZ, cargar, hoy_cuba
 from .normalizar import TIPOS
-from .recolectar import DATA, HOSTS_FOTO
+from .recolectar import DATA, HOSTS_FOTO, hosts
 from .recolectar import principal as recolectar
 from .tiendas import PROVINCIAS, TIENDAS
 
 DIAS_GRATIS = 30
 ALERTAS = {False: 1, True: 20}
-FOTOS = " ".join([t["base"] for t in TIENDAS.values()] + ["https://" + h for h in HOSTS_FOTO])
+FOTOS = " ".join("https://" + h for h in [*(h for t in TIENDAS.values() for h in hosts(t)), *HOSTS_FOTO])
 CUENTAS = os.environ.get("CUBACOMIDA_CUENTAS") == "1"  # apagadas hasta que toque cobrar
 PLAN = {"precio": os.environ.get("CUBACOMIDA_PRECIO", "2 USD al mes"), "contacto": os.environ.get("CUBACOMIDA_CONTACTO", ""),
         "dias_gratis": DIAS_GRATIS, "alertas_gratis": ALERTAS[False], "alertas_pro": ALERTAS[True]}
@@ -69,6 +69,8 @@ async def proteger(request: Request, seguir):
     r.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     if request.url.path.startswith("/api/"):
         r.headers["Cache-Control"] = "no-store"
+    else:
+        r.headers.setdefault("Cache-Control", "no-cache")  # pregunta siempre si hay versión nueva
     return r
 
 

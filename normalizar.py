@@ -16,8 +16,8 @@ TIPOS = {
     "pechuga": ("Pechuga de pollo", "lb", 4, r"^pechugas? (de )?pollo", r"empanad|ahumad|lonchead|fiambre"),
     "picadillo_mdm": ("Picadillo MDM", "lb", 2, r"^(bandeja de )?picadillo\b.*\bmdm\b", r"$^"),
     "picadillo_res": ("Picadillo de res", "lb", 2, r"^picadillo\b.*\bres\b|^carne de res molida", r"soya|vegetal|lata|cerdo|pollo"),
-    "picadillo": ("Picadillo de cerdo o mixto", "lb", 2, r"^(bandeja de )?picadillo\b", r"soya|vegetal|lata|\bres 100|paleta de res"),
-    "cerdo": ("Carne de cerdo", "lb", 5, r"\b(carne|masas?|lomo|solomillo|boliche|pierna|paleta|chuletas?|costillas?|bistec|bistet|fajitas|troceado)\b.*\bcerdo|\bcerdo (limpio|troceado)", r"ahumad|embutid|conserva|lata|picadillo|hamburgues|adobad|jamon"),
+    "picadillo": ("Picadillo mixto, de cerdo o de pollo", "lb", 2, r"^(bandeja de )?picadillo\b|^carne de cerdo molida", r"soya|vegetal|lata|\bres 100|paleta de res"),
+    "cerdo": ("Carne de cerdo", "lb", 5, r"\b(carne|masas?|lomo|solomillo|boliche|pierna|paleta|chuletas?|costillas?|bistec|bistet|fajitas|troceado)\b.*\bcerdo|\bcerdo (limpio|troceado)", r"ahumad|embutid|conserva|lata|picadillo|molida|su jugo|hamburgues|adobad|jamon"),
     "res": ("Carne de res", "lb", 3, r"\b(carne|bistec|palomilla|boliche|falda|filete)\b.*\bres\b", r"fiambre|conserva|lata|picadillo|hamburgues|higado|molida|noodle|fideo|sabor|pampeano|beef|beff|caldo"),
     "leche": ("Leche en polvo", "lb", 2, r"^leche (entera )?en polvo", r"formula|sabor|chocolate"),
     "queso": ("Queso gouda", "lb", 1, r"^queso gouda", r"lasquead.*mortad"),
@@ -32,7 +32,7 @@ TIPOS = {
     # Desde aquí no salen en la tablilla de básicos, pero sí se comparan entre sí.
     "garbanzo": ("Garbanzos secos", "lb", 2, r"^garbanzos?\b", r"cocid|diamir|cister|vima|coviran|verdura|chorizo|2[.,]5 kg"),
     "lenteja": ("Lentejas secas", "lb", 2, r"^lentejas?\b", r"cocid|diamir|cister|vima|chorizo|2[.,]5 kg"),
-    "pasta": ("Pastas cortas y otras", "lb", 2, r"^pasta (elbow|penne|fusilli|macarrones|galo|fettuccine|lazana)", r"$^"),
+    "pasta": ("Pastas cortas y otras", "lb", 2, r"^(pasta )?(elbow|penne|fusilli|rigatoni|fettuccine)|^pasta (macarrones|galo|lazana)", r"$^"),
     "pescado": ("Pescado congelado", "lb", 2, r"^(filetes?|rodajas?|tronquitos|lomos premium|sardina congelada)\b", r"aceite|empaniz|apanad|salmon|espada|lata|pota"),
     "atun": ("Atún en lata", "lb", 1, r"^atun\b", r"lomo rojo|rodaja"),
     "salchicha": ("Salchichas", "lb", 1, r"^salchichas?\b", r"$^"),
@@ -43,7 +43,7 @@ TIPOS = {
     "mayonesa": ("Mayonesa", "l", 0.5, r"^mayonesa\b", r"$^"),
     "ketchup": ("Ketchup", "lb", 1, r"^ketchup\b", r"$^"),
     "mostaza": ("Mostaza", "lb", 1, r"^mostaza\b", r"$^"),
-    "vinagre": ("Vinagre", "l", 1, r"^vinagre\b", r"balsamico"),
+    "vinagre": ("Vinagre", "l", 1, r"^vinagre\b", r"balsamic|limpieza"),
     "aceituna": ("Aceitunas", "lb", 1, r"^aceitunas?\b", r"$^"),
     "oliva": ("Aceite de oliva", "l", 1, r"^aceite de oliva", r"$^"),
     "galleta": ("Galletas", "lb", 1, r"^galletas?\b", r"$^"),
@@ -58,7 +58,7 @@ TIPOS = {
     "gel": ("Gel de baño", "l", 0.5, r"^gel de (bano|ducha)", r"$^"),
     "liquido": ("Detergente líquido", "l", 2, r"^detergente liquido", r"$^"),
     "fregar": ("Lavavajillas", "l", 1, r"^(detergente )?lavavajillas\b", r"$^"),
-    "piso": ("Limpiapisos", "l", 1.5, r"^fregasuelos\b", r"$^"),
+    "piso": ("Limpiapisos", "l", 1.5, r"^fri?egasuelos?\b", r"$^"),
     "dental": ("Pasta dental", "l", 0.1, r"^(pasta dental|colgate)\b", r"infantil"),
     "papel": ("Papel higiénico", "rollo", 4, r"^papel higienico", r"$^"),
 }
@@ -70,7 +70,7 @@ COMBO = re.compile(r"\+|\bcombo\b|\bcanasta\b|\bsurtid")
 def plano(texto):
     t = unicodedata.normalize("NFD", texto.lower())
     t = "".join(c for c in t if unicodedata.category(c) != "Mn")
-    return re.sub(r"\s+", " ", t.replace("–", "-").replace("—", "-")).strip()
+    return re.sub(r"\s+", " ", t.replace("×", "x").replace("–", "-").replace("—", "-")).strip()
 
 
 def tipo_de(nombre):
@@ -86,7 +86,7 @@ def tipo_de(nombre):
 _N = r"(\d+(?:[.,]\d+)?)"
 _U = r"(kgs?|kilos?|grs?|gramos?|g|lbs?|libras?|ml|cl|litros?|lts?|l)\b"
 _MEDIDA = re.compile(
-    rf"(?:(?<![\d.,])(\d+)\s*(?:[a-z.]+\s+)?x\s*)?"   # 4 vasitos x
+    rf"(?:(?<![\d.,])(\d+)\s*[a-z.]*\s*(?:x|\bde)\s*)?"   # 4 vasitos x, 3 bolsas de, 24x
     rf"(?<![\d.,]){_N}\s*(?:{_U})?"                   # 120 gr
     rf"(?:\s*-\s*{_N}\s*{_U})?"                       # - 130 gr (rango)
 )
@@ -107,6 +107,12 @@ def _base(valor, u):
     return valor, "l"
 
 
+def tamano_en(texto):
+    """El primer tamaño escrito en un texto, tal cual ("5lb"), o ""."""
+    m = re.search(rf"{_N}\s*(?:{_U}|(?:u|uds?|unidades|rollos|huevos)\b)", plano(texto))
+    return m.group(0) if m else ""
+
+
 def cantidad_de(nombre, unidad):
     """Cuánto trae en la unidad pedida (lb, l, ud), o None si el nombre no lo dice claro.
 
@@ -120,6 +126,8 @@ def cantidad_de(nombre, unidad):
     if unidad == "rollo":
         m = re.search(r"(\d+) rollos", t)
         return int(m.group(1)) if m else None
+    if unidad == "lb" and re.search(r"\((por |x )?(lbs?|libras?)\)", t):  # se vende suelto: "Arroz criollo (lbs)"
+        return 1
     for m in _MEDIDA.finditer(t):
         mult, n1, u1, _n2, u2 = m.groups()
         u = u1 or u2

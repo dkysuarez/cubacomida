@@ -1,31 +1,81 @@
 """Tiendas que se consultan. Agregar una tienda WooCommerce es agregar un bloque aquí.
 
-Para saber si una tienda sirve, abre en el navegador:
-  https://LA-TIENDA/wp-json/wc/store/v1/products?per_page=3
-Si devuelve JSON con productos, funciona con este mismo conector.
+La lista completa de proveedores está en data/proveedores.csv. Para saber cuáles dan su
+catálogo:  python -m cubacomida.sondear
 
-"contacto" lleva solo lo que el propio negocio publica en su web. Los números van con el
-código del país y sin "+" ni espacios (34 España, 53 Cuba).
+moneda      la que cobra la tienda (EUR o USD)
+provincias  lista fija, o None si se lee de las categorías de cada producto
+api         opcional: dirección del catálogo, si no es la misma de la web
+resumen     opcional: True si el tamaño ("5lb") viene en la descripción corta y no en el nombre
+solo        opcional: solo entran productos con alguna categoría que coincida
+envio       lo que la propia tienda dice sobre la entrega
+contacto    solo lo que el negocio publica en su web. Números con código de país, sin "+"
+            ni espacios (34 España, 53 Cuba, 1 EE. UU.). "whatsapp" puede ir vacío.
 """
-TIENDAS = {
-    "tiendahabana": {
-        "nombre": "TiendaHabana",
-        "base": "https://tiendahabana.com",
-        "provincias": ["La Habana"],  # fija: solo entrega en La Habana
-        "contacto": {"whatsapp": ["34677718454", "34699591820"], "telefono": "34677718454",
-                     "correo": "ventas@tiendahabana.com"},
-    },
-    "lafamilyshop": {
-        "nombre": "La Family Shop",
-        "base": "https://lafamilyshop.com",
-        "provincias": None,  # se lee de las categorías de cada producto
-        "contacto": {"whatsapp": ["34691076611"], "telefono": "34691076611",
-                     "horario": "Todos los días, de 10:00 a 20:00"},
-    },
-}
-
 PROVINCIAS = [
     "Pinar del Río", "Artemisa", "La Habana", "Mayabeque", "Matanzas", "Villa Clara",
     "Cienfuegos", "Sancti Spíritus", "Ciego de Ávila", "Camagüey", "Las Tunas", "Holguín",
     "Granma", "Santiago de Cuba", "Guantánamo", "Isla de la Juventud",
 ]
+
+TIENDAS = {
+    "tiendahabana": {
+        "nombre": "TiendaHabana", "base": "https://tiendahabana.com", "moneda": "EUR",
+        "provincias": ["La Habana"],
+        "contacto": {"whatsapp": ["34677718454", "34699591820"], "telefono": "34677718454",
+                     "correo": "ventas@tiendahabana.com"},
+    },
+    "lafamilyshop": {
+        "nombre": "La Family Shop", "base": "https://lafamilyshop.com", "moneda": "EUR",
+        "provincias": None,
+        "envio": "La tienda dice que el precio incluye la entrega.",
+        "contacto": {"whatsapp": ["34691076611"], "telefono": "34691076611",
+                     "horario": "Todos los días, de 10:00 a 20:00"},
+    },
+    "esencialpack": {
+        "nombre": "Esencial Pack", "base": "https://esencialpack.com", "moneda": "EUR",
+        "provincias": None,
+        "envio": "La entrega se paga aparte: entre 10 y 40 € según el lugar.",
+        "contacto": {"whatsapp": ["34722819063"], "telefono": "34722819063", "correo": "info@esencialpack.com",
+                     "horario": "Lunes a sábado, de 8:00 a 20:00, hora de Cuba"},
+    },
+    "mercavana": {
+        "nombre": "Mercavana", "base": "https://www.mercavana.com", "moneda": "EUR",
+        "provincias": ["La Habana"],
+        "envio": "La tienda anuncia entrega gratis en La Habana.",
+        "contacto": {"whatsapp": [], "telefono": "5363434656"},
+    },
+    "superexitus": {
+        "nombre": "Superexitus", "base": "https://superexitus.com", "moneda": "USD",
+        "provincias": ["La Habana"],
+        "envio": "La tienda anuncia entrega gratis en La Habana.",
+        "contacto": {"whatsapp": ["5359863840"], "telefono": "5359863840", "correo": "hola@superexitus.com"},
+    },
+    "alawao": {
+        "nombre": "Alawao", "base": "https://alawao.com", "moneda": "USD",
+        "provincias": PROVINCIAS[:-1],  # todas menos la Isla de la Juventud
+        "solo": r"mercado|carnes|despensa|dulceria|bebidas|frutas|viandas|vegetales",
+        "envio": "Muchos productos llevan envío gratis. Confírmalo para tu provincia.",
+        "contacto": {"whatsapp": ["13056840984"], "telefono": "13056840984", "correo": "info@alawao.com"},
+    },
+    "lajabalina": {
+        "nombre": "La Jabalina", "base": "https://lajabalina.com", "api": "https://wp.lajabalina.com", "moneda": "USD",
+        "provincias": None,
+        "envio": "Lo que llega depende de tu zona. Confirma el envío en la tienda.",
+        "contacto": {"whatsapp": ["17868878125"], "telefono": "442035826273"},
+    },
+    "dimelocubano": {
+        "nombre": "Dímelo Cubano", "base": "https://dimelocubano.com", "moneda": "USD", "resumen": True,
+        "provincias": ["Pinar del Río", "Artemisa", "La Habana", "Mayabeque", "Matanzas", "Villa Clara", "Cienfuegos",
+                       "Las Tunas", "Holguín"],
+        "envio": "La entrega se paga aparte: 5 USD en La Habana y entre 5 y 20 USD en otras provincias.",
+        "contacto": {"whatsapp": ["34611886788"], "telefono": "34611886788", "correo": "dimelocubano@gmail.com"},
+    },
+}
+
+# CubaComida es de comida y aseo. Esto se queda fuera, por la categoría o por el nombre.
+FUERA = (r"electronic|electrodom|\bconstruccion|ferreter|\bmotor|\bmotos?\b|deporte|\btintes?\b|maquillaje|\bperfumes?\b|perfumeria|joyer|\bparfums?\b|toilette|\btenis\b|colchon|canape"
+         r"|calzado|azulejo|bicicleta|mascotas|regalos|juguete|dikson|skullcandy|postal de|bolsa alawao|envio de paquetes"
+         r"|\bapagones|energia solar|estaciones de energia|tarjetas? de regalo")
+# Las tiendas abrevian las provincias en sus categorías.
+ALIAS = {"Pinar del Río": r"pinar", "La Habana": r"habana", "Santiago de Cuba": r"santiago", "Isla de la Juventud": r"isla de la juventud"}
