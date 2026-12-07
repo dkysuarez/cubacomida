@@ -31,3 +31,18 @@ class Supermarket23(unittest.TestCase):
         self.assertEqual(leer_tarjeta(tarjeta(t, "Picadillo de res Tobías (1 kg / 2.2 lb) TOBÍAS"))[0], "Picadillo de res Tobías (1 kg / 2.2 lb)")
         self.assertEqual(leer_tarjeta(tarjeta(t, "Masas Y&D Ricos (1 kg) Y&D RICOS"))[0], "Masas Y&D Ricos (1 kg)")
         self.assertIsNone(leer_tarjeta(tarjeta(t + [("Agotado", False)])))
+
+    def test_carnes(self):
+        t = [("$9.90", False)]
+        for nombre, tipo, cant in [
+            ("Filetes de pechuga de pollo Diversso (1 kg / 2.2 lb)", "pechuga", 2.2),
+            ("Filete de cerdo crudo Avituaia (460 g / 1 lb)", "cerdo", 1),
+            ("Filetes de res La Finca (1.3 kg / 2.87 lb)", "res", 2.9),
+            ("Carne de Res de primera Pida (1. 36 kg / 3 lb)", "res", 3),
+            ("Bistec de pulpa de bola de res La Mulata (1 kg / 2.2 lb)", "res", 2.2),
+            ("Cuartos traseros pollo Country Pride (2 x 4.54 kg / 10 lb)", "pollo", 20),
+        ]:
+            with self.subTest(nombre):
+                p = extraer([tarjeta(t, nombre)])["1"]
+                self.assertEqual((p["tipo"], round(p["cant"] or 0, 1)), (tipo, cant))
+        self.assertEqual(extraer([tarjeta(t, "Alimento para perros Jimm (1 kg / 2.2 lb)")]), {})

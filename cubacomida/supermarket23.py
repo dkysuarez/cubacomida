@@ -5,18 +5,23 @@ Guarda data/supermarket23.json. Al subirlo con git, entra en la app y en el hist
 
 Su web se arma con JavaScript, por eso no va con las demás tiendas. Solo abre páginas que su
 robots.txt permite, despacio y sin esconder que es un navegador automático. Si la web pide una
-verificación, se detiene.
+verificación, se detiene. Si se va la conexión, espera; y si se cierra, al volver a ejecutarlo sigue por donde iba.
 """
 import json
 import re
+import socket
 import sys
 import time
 
 from .construir import hoy_cuba
+from .normalizar import plano
 from .recolectar import DATA, armar, validar
+from .tiendas import FUERA
 
 BASE = "https://www.supermarket23.com"
 CLAVE = "supermarket23"
+PRIVADO = DATA.parent / "privado"
+AVANCE = PRIVADO / "supermarket23-avance.json"
 CATEGORIAS = [1072, 1157, 1155, 1263, 1158, 1159, 1077, 1164, 1162, 1271]
 
 # Por cada enlace a un producto sube hasta la tarjeta: lo más grande que contiene ese producto y ningún otro.
@@ -99,18 +104,58 @@ def extraer(tarjetas):
     salida = {}
     for c in tarjetas:
         x = leer_tarjeta(c)
-        if x:
+        if x and not re.search(FUERA, plano(x[0])):
             salida[c["id"]] = armar(CLAVE, c["id"], x[0], f"{BASE}/es/producto/{c['id']}", x[1], ["La Habana"])
     return salida
 
 
 def abrir(p):
-    for canal in ("msedge", "chrome", None):  # usa el Edge o el Chrome que ya tienes
+    """Abre tu Edge o tu Chrome con un perfil aparte, que recuerda la provincia. Sin fotos, para gastar menos datos."""
+    for canal in ("msedge", "chrome", None):
         try:
-            return p.chromium.launch(headless=False, channel=canal)
+            return p.chromium.launch_persistent_context(str(PRIVADO / f"navegador-{canal or 'chromium'}"), headless=False, channel=canal,
+                                                        locale="es-ES", args=["--blink-settings=imagesEnabled=false"])
         except Exception:
             continue
     sys.exit("No encontré Edge ni Chrome. Ejecuta: python -m playwright install chromium")
+
+
+class Corte(Exception):
+    """Se fue la conexión a mitad de una categoría."""
+
+
+def hay_conexion():
+    try:
+        socket.create_connection(("www.supermarket23.com", 443), timeout=10).close()
+        return True
+    except OSError:
+        return False
+
+
+def esperar_conexion():
+    if not hay_conexion():
+        print("Se fue la conexión. Espero a que vuelva; no cierres nada...", flush=True)
+        while not hay_conexion():
+            time.sleep(10)
+        print("Volvió. Sigo.", flush=True)
+
+
+def cargar_avance():
+    """Lo leído en las últimas 20 horas, para no empezar de cero."""
+    vacio = {"inicio": time.time(), "hechas": [], "productos": {}, "vistos": []}
+    if AVANCE.exists():
+        a = json.loads(AVANCE.read_text("utf-8"))
+        return a if time.time() - a["inicio"] < 20 * 3600 else vacio
+    return vacio
+
+
+def guardar_avance(avance, tarjetas):
+    avance["productos"] |= extraer(tarjetas.values())
+    avance["vistos"] = sorted(set(avance["vistos"]) | set(tarjetas))
+    PRIVADO.mkdir(exist_ok=True)
+    nuevo = AVANCE.with_suffix(".tmp")
+    nuevo.write_text(json.dumps(avance, ensure_ascii=False), "utf-8")
+    nuevo.replace(AVANCE)
 
 
 def abrir_categoria(pagina, url):
@@ -130,13 +175,15 @@ def abrir_categoria(pagina, url):
         return False
 
 
-def bajar(pagina, tarjetas, quietas_max=3, pausa=1.5):
+def bajar(pagina, tarjetas, avance, quietas_max=3, pausa=1.5):
     """Baja por la página guardando tarjetas hasta que dejan de salir nuevas."""
     quietas = 0
-    for _ in range(150):
+    for _ in range(1500):
         antes = len(tarjetas)
         tarjetas |= {c["id"]: c for c in pagina.evaluate(JS)}
         quietas = quietas + 1 if len(tarjetas) == antes else 0
+        if not quietas:
+            guardar_avance(avance, tarjetas)
         if quietas == quietas_max:
             return
         pagina.evaluate("""() => [...document.querySelectorAll('a[href*="/producto/"]')].pop()?.scrollIntoView({block: 'end'})""")
@@ -145,22 +192,63 @@ def bajar(pagina, tarjetas, quietas_max=3, pausa=1.5):
         time.sleep(pausa)
 
 
-def recorrer(pagina, pausa=1.5, maximo=60):
-    """Todas las páginas de la categoría abierta: (tarjetas, páginas)."""
+def recorrer(pagina, avance, pausa=1.5, maximo=150, espera=30):
+    """Todas las páginas de la categoría abierta: (tarjetas, páginas). Guarda el avance en cada una."""
     tarjetas, n = {}, 1
-    bajar(pagina, tarjetas, pausa=pausa)
-    while n < maximo and pagina.evaluate(JS_SIGUIENTE, n + 1):
-        antes = len(tarjetas)
+    bajar(pagina, tarjetas, avance, pausa=pausa)
+    while n < maximo:
+        if not pagina.evaluate(JS_SIGUIENTE, n + 1):
+            antes = len(tarjetas)
+            bajar(pagina, tarjetas, avance, 12, pausa)  # con internet lento, lo que falta puede tardar en salir
+            if len(tarjetas) == antes:
+                break
+            continue
         try:
             pagina.locator('[data-cc="1"]').first.click(timeout=10_000)
         except Exception:
+            if not hay_conexion():
+                raise Corte
             break
-        time.sleep(pausa * 2)
-        bajar(pagina, tarjetas, 4, pausa)
-        if len(tarjetas) == antes:
+        nuevas, limite = {}, time.time() + espera
+        while not nuevas and time.time() < limite:
+            time.sleep(pausa)
+            nuevas = {c["id"]: c for c in pagina.evaluate(JS) if c["id"] not in tarjetas}
+        if not nuevas:
             break
         n += 1
+        if set(nuevas) <= set(avance["vistos"]):  # ya leída antes del corte: sigue de largo
+            tarjetas |= nuevas
+            continue
+        bajar(pagina, tarjetas, avance, pausa=pausa)
+        print(f"  página {n}: {len(tarjetas)} productos", flush=True)
+    if not hay_conexion():
+        raise Corte
     return tarjetas, n
+
+
+def leer_categoria(pagina, c, avance):
+    """Lee una categoría; si se corta la conexión, espera y la retoma."""
+    cortes = []
+    pagina.on("requestfailed", lambda r: cortes.append(1) if re.search("INTERNET_DISCONNECTED|NETWORK_CHANGED", r.failure or "") else None)
+    for _ in range(5):
+        esperar_conexion()
+        cortes.clear()
+        try:
+            if not abrir_categoria(pagina, f"{BASE}/es/categoria/{c}"):
+                if hay_conexion():
+                    return {}, 0
+                continue
+            leidas = recorrer(pagina, avance)
+            if not cortes:
+                return leidas
+        except Corte:
+            pass
+        except Exception as e:
+            if pagina.is_closed():
+                sys.exit("Se cerró la ventana. Lo leído está guardado: ejecuta el mismo comando y sigue por donde iba.")
+            print(f"Categoría {c}: {str(e).splitlines()[0]}", flush=True)
+            time.sleep(5)
+    return {}, 0
 
 
 def principal():
@@ -168,40 +256,48 @@ def principal():
         from playwright.sync_api import sync_playwright
     except ImportError:
         sys.exit("Falta Playwright. Ejecuta: python -m pip install playwright")
-    tarjetas, preguntado = {}, False
+    avance, fallidas = cargar_avance(), []
+    if avance["productos"]:
+        print(f"Sigo por donde iba: {len(avance['productos'])} productos ya leídos.")
     with sync_playwright() as p:
-        navegador = abrir(p)
-        pagina = navegador.new_page(locale="es-ES")
+        contexto = abrir(p)
+        pagina = contexto.pages[0] if contexto.pages else contexto.new_page()
+        esperar_conexion()
+        try:
+            abrir_categoria(pagina, f"{BASE}/es/categoria/{CATEGORIAS[0]}")
+        except Exception:
+            print("La página tarda en abrir. Recárgala en la ventana.")
+        input("En la ventana que se abrió, pon La Habana como lugar de entrega (si ya sale, déjala). Después pulsa Enter aquí... ")
         for c in CATEGORIAS:
-            try:
-                hay = abrir_categoria(pagina, f"{BASE}/es/categoria/{c}")
-                if hay and not preguntado:
-                    preguntado = True
-                    input("En la ventana que se abrió, elige La Habana como lugar de entrega. Después pulsa Enter aquí... ")
-                    hay = abrir_categoria(pagina, f"{BASE}/es/categoria/{c}")
-                nuevas, paginas = recorrer(pagina) if hay else ({}, 0)
-            except Exception as e:
-                print(f"Categoría {c}: {str(e).splitlines()[0]}")
+            if c in avance["hechas"]:
                 continue
-            print(f"Categoría {c}: {len(nuevas)} productos en {paginas} páginas", flush=True)
-            if not nuevas and not tarjetas:
-                guardar_muestra(pagina, [])
-                sys.exit("No vi productos. Si en la ventana salió una verificación, la web no acepta robots y ahí paramos.")
-            tarjetas |= nuevas
+            print(f"Categoría {c}...", flush=True)
+            leidas, paginas = leer_categoria(pagina, c, avance)
+            print(f"Categoría {c}: {len(leidas)} productos en {paginas} páginas", flush=True)
+            if leidas:
+                avance["hechas"].append(c)
+                guardar_avance(avance, leidas)
+            else:
+                fallidas.append(c)
+                if not avance["productos"]:
+                    guardar_muestra(pagina, [])
+                    sys.exit("No vi productos. Si en la ventana salió una verificación, la web no acepta robots y ahí paramos.")
             time.sleep(4)
-        productos = list(extraer(tarjetas.values()).values())
-        guardar_muestra(pagina, list(tarjetas.values())[:30])
-        navegador.close()
+        guardar_muestra(pagina, list(leidas.values())[:30] if "leidas" in locals() else [])
+        contexto.close()
+    productos = list(avance["productos"].values())
     validar(productos, [])
     (DATA / f"{CLAVE}.json").write_text(json.dumps({"fecha": hoy_cuba(), "productos": productos}, ensure_ascii=False, indent=0) + "\n", "utf-8")
-    print(f"Guardados {len(productos)} productos de {len(tarjetas)} tarjetas. Compara estos con la web:")
-    for x in productos[:8]:
-        print(f"  ${x['eur']:.2f}  {x['nombre']}")
+    print(f"Terminado: {len(productos)} productos guardados en data/{CLAVE}.json.")
+    if not fallidas:
+        AVANCE.unlink(missing_ok=True)  # la próxima vez empieza de cero, con precios nuevos
+    else:
+        print(f"Faltaron las categorías {fallidas}. Ejecuta el mismo comando y lee solo esas.")
 
 
 def guardar_muestra(pagina, tarjetas):
     """Para poder corregir la lectura si la web cambia. Va a privado/, que no se sube."""
-    d = DATA.parent / "privado"
+    d = PRIVADO
     d.mkdir(exist_ok=True)
     (d / "supermarket23-muestra.json").write_text(json.dumps(tarjetas, ensure_ascii=False, indent=1), "utf-8")
     (d / "supermarket23-pistas.json").write_text(json.dumps(pagina.evaluate(JS_PISTAS), ensure_ascii=False, indent=1), "utf-8")

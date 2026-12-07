@@ -82,7 +82,7 @@ TIENDAS = {
 
 # CubaComida es de comida y aseo. Esto se queda fuera, por la categoría o por el nombre.
 FUERA = (r"electronic|electrodom|\bconstruccion|ferreter|\bmotor|\bmotos?\b|deporte|\btintes?\b|maquillaje|\bperfumes?\b|perfumeria|joyer|\bparfums?\b|toilette|\btenis\b|colchon|canape"
-         r"|calzado|azulejo|bicicleta|mascotas|regalos|juguete|dikson|skullcandy|postal de|bolsa alawao|envio de paquetes"
+         r"|para (?:perr|gat)[oa]s?|calzado|azulejo|bicicleta|mascotas|regalos|juguete|dikson|skullcandy|postal de|bolsa alawao|envio de paquetes"
          r"|\bapagones|energia solar|estaciones de energia|tarjetas? de regalo")
 # Las tiendas abrevian las provincias en sus categorías.
 ALIAS = {"Pinar del Río": r"pinar", "La Habana": r"habana", "Santiago de Cuba": r"santiago", "Isla de la Juventud": r"isla de la juventud"}
