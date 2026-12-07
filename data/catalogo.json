@@ -13903,27 +13903,6 @@
 },
 {
 "tienda": "esencialpack",
-"id": "263330",
-"nombre": "Cena en Familia",
-"url": "https://esencialpack.com/producto/cena-en-familia/",
-"eur": 59.86,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/3466-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
 "id": "263326",
 "nombre": "El más Top",
 "url": "https://esencialpack.com/producto/el-mas-top/",
@@ -21232,27 +21211,6 @@
 },
 {
 "tienda": "esencialpack",
-"id": "76598",
-"nombre": "Cuartos Traseros de Pollo GOLD LEAF 10Lb",
-"url": "https://esencialpack.com/producto/cuarto-trasero-de-pollo-bolsa-10lb/",
-"eur": 9.0,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": "pollo",
-"cant": 10.0,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/08/2547-2-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
 "id": "76027",
 "nombre": "Boliche de Cerdo 10Lb",
 "url": "https://esencialpack.com/producto/boliche-de-cerdo-10lb/",
@@ -26599,20 +26557,6 @@
 "cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/12/AFV05294-430x430.jpg"
-},
-{
-"tienda": "superexitus",
-"id": "83911",
-"nombre": "Mayonesa 550g – Conchita",
-"url": "https://superexitus.com/producto/mayonesa-550g-conchita/",
-"eur": 3.57,
-"provincias": [
-"La Habana"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://superexitus.com/wp-content/uploads/2026/12/AFV05293-430x430.jpg"
 },
 {
 "tienda": "superexitus",
