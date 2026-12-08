@@ -49,6 +49,11 @@ class Normalizar(unittest.TestCase):
             with self.subTest(n):
                 self.assertIsNone(tipo_de(n))
 
+    def test_no_compiten_con_el_paquete_normal(self):
+        for n in ("Pechuga de Pollo con Hueso (paquete de 1kg)", "Mostaza original monodosis (50 x 6 g)", "Sardina Congelada Bolsa 900 gr"):
+            self.assertIsNone(tipo_de(n), n)
+        self.assertEqual(tipo_de("Picadillo de res condimentado (1 kg)"), "picadillo")
+
 
 def crudo(**k):
     return {"id": 1, "name": "Arroz 5lb", "permalink": "https://lafamilyshop.com/producto/a/", "is_in_stock": True,

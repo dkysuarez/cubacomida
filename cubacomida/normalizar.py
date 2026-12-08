@@ -13,9 +13,9 @@ TIPOS = {
     "aceite": ("Aceite", "l", 1, r"^(botella de )?aceite\b", r"oliva|motor|coco|corporal|bebe|baby|multiusos|esencial|atun"),
     "huevo": ("Huevos", "ud", 30, r"^(carton de |caja de )?huevos?\b", r"chocolate|polvo|sorpresa|codorniz|pascua"),
     "pollo": ("Muslos y cuartos de pollo", "lb", 10, r"\b(muslos?|contramuslos?|cuartos?( traseros?)?) (de )?pollo|^(paquete|caja) de pollo\b|^pollo \(?(paquete|caja)\b", r"empanad|asad|fiambre|deshuesad|ahumad|carbon|condimentad|sazonad"),
-    "pechuga": ("Pechuga de pollo", "lb", 4, r"^(filetes? de )?pechugas? (de )?pollo", r"empanad|ahumad|lonchead|fiambre|condimentad|sazonad|\blatas?\b|en agua"),
+    "pechuga": ("Pechuga de pollo", "lb", 4, r"^(filetes? de )?pechugas? (de )?pollo", r"empanad|ahumad|lonchead|fiambre|condimentad|sazonad|\blatas?\b|en agua|con hueso"),
     "picadillo_mdm": ("Pasta de pollo (MDM)", "lb", 2, r"^(bandeja de )?picadillo\b.*\b(mdm|mecanicamente)\b|^(caja de )?carne\b.*\b(mdm|mecanicamente)\b", r"\bres y|\by cerdo"),
-    "picadillo_res": ("Picadillo de res", "lb", 2, r"^picadillo\b.*\bres\b|^carne (molida de res|de res (magra )?molida)", r"soya|vegetal|\blatas?\b|enlatad|cerdo|pollo"),
+    "picadillo_res": ("Picadillo de res", "lb", 2, r"^picadillo\b.*\bres\b|^carne (molida de res|de res (magra )?molida)", r"soya|vegetal|\blatas?\b|enlatad|cerdo|pollo|condimentad|sazonad"),
     "picadillo_pollo": ("Picadillo de pollo", "lb", 2, r"^(bandeja de )?picadillo (condimentado )?(de )?(pollo|pavo)\b", r"soya|vegetal|\blatas?\b|enlatad|cerdo|\bres\b"),
     "picadillo_cerdo": ("Picadillo de cerdo", "lb", 2, r"^(bandeja de )?picadillo (condimentado )?(de )?cerdo\b|^carne (de cerdo molida|molida de cerdo)", r"soya|vegetal|\blatas?\b|enlatad|pollo|\bres\b"),
     "picadillo": ("Picadillo mixto", "lb", 2, r"^(bandeja de )?picadillo\b", r"soya|vegetal|\blatas?\b|enlatad|\bres 100|paleta de res"),
@@ -35,7 +35,7 @@ TIPOS = {
     "garbanzo": ("Garbanzos secos", "lb", 2, r"^garbanzos?\b", r"cocid|jardinera|madrilena|frasco|salmuera|diamir|cister|vima|coviran|verdura|chorizo|2[.,]5 kg|\bcon |\ba la "),
     "lenteja": ("Lentejas secas", "lb", 2, r"^lentejas?\b", r"cocid|diamir|cister|vima|chorizo|2[.,]5 kg|jardinera|\bcon |\ba la |frasco"),
     "pasta": ("Pastas cortas y otras", "lb", 2, r"^(pasta )?(elbow|penne|fusilli|rigatoni|fettuccine)|^pasta (macarrones|galo|lazana)", r"$^"),
-    "pescado": ("Pescado congelado", "lb", 2, r"^(filetes?|rodajas?|tronquitos|lomos premium|sardina congelada)\b", r"pollo|cerdo|\bres\b|pavo|carnero|aceite|empaniz|apanad|salmon|espada|\blatas?\b|enlatad|pota|\bpina\b|limon|naranja|pepin|deshidrat|almibar|platano|papa|cebolla|manzana|fruta|jalapen|pimiento|remolacha|betabel"),
+    "pescado": ("Pescado congelado", "lb", 2, r"^(filetes?|rodajas?|tronquitos|lomos premium)\b", r"pollo|cerdo|\bres\b|pavo|carnero|aceite|empaniz|apanad|salmon|espada|\blatas?\b|enlatad|pota|\bpina\b|limon|naranja|pepin|deshidrat|almibar|platano|papa|cebolla|manzana|fruta|jalapen|pimiento|remolacha|betabel"),
     "atun": ("Atún en lata", "lb", 1, r"^atun\b", r"lomo rojo|rodaja|ensalada|ahumad|aleta amarilla fresc"),
     "salchicha": ("Salchichas", "lb", 1, r"^salchichas?\b", r"con frijol"),
     "chorizo": ("Chorizo", "lb", 1, r"^chorizos?\b", r"$^"),
@@ -58,8 +58,8 @@ TIPOS = {
     "cerveza": ("Cerveza", "l", 1, r"^cerveza\b", r"caja|pack"),
 }
 BASICOS = list(TIPOS)[:list(TIPOS).index("garbanzo")]
-# Dos cosas en un paquete no tienen un precio por libra que signifique algo.
-COMBO = re.compile(r"\+|\bcombo\b|\bcanasta\b|\bsurtid")
+# Dos cosas en un paquete, o sobrecitos sueltos, no se comparan con un paquete normal.
+COMBO = re.compile(r"\+|\bcombo\b|\bcanasta\b|\bsurtid|monodosis|minidosis|mini dosis|sobrecitos")
 
 
 def plano(texto):

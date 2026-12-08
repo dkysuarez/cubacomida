@@ -1,110 +1,76 @@
 # CubaComida
 
-**¿Dónde está más barata la comida hoy?** CubaComida junta los precios de las tiendas online que entregan en Cuba y los compara por libra, litro o huevo. Abre sin VPN y gasta pocos datos.
+**¿Dónde está más barata la comida hoy?** CubaComida junta precios de tiendas online y de vendedores de Facebook, y te dice quién vende más barato. Es gratis, no pide registro y abre en Cuba sin VPN.
 
-**Sitio:** https://cubacomida.github.io/
+**Entrar:** https://cubacomida.github.io
 
-![Portada de CubaComida con la comida básica y los buenos precios del día](docs/captura.png)
+<img src="docs/captura.png" alt="Portada de CubaComida con el arroz de 1 kg más barato, el promedio y el más caro" width="300">
 
 ## Qué puedes hacer
 
-- Saber si un producto está a buen precio, normal o caro.
-- Comparar entre tiendas y ver si ha subido o bajado.
-- Escribir por WhatsApp, llamar o abrir la publicación de quien vende, con un toque.
-- Seguir productos sin crear una cuenta.
-- Elegir tema claro u oscuro, no cargar fotos y usarla sin conexión.
+- Ver lo más barato de cada cosa, el promedio y lo más caro.
+- Elegir el tamaño que compras: una libra, 1 kg, 10 libras, o sacos y cajas.
+- Escribir, llamar o abrir la publicación de quien vende, con un toque.
+- Ver si un producto subió o bajó, y seguirlo sin crear una cuenta.
+- Ahorrar datos sin fotos y ver lo último que cargaste sin conexión.
 
-CubaComida no vende comida. Cada compra se hace directo en la tienda.
+CubaComida no vende comida ni cobra comisión. El trato es directo con quien vende.
 
-## Tiendas
+## Cómo comparamos
 
-| Tienda | Entrega |
+- **Se comparan paquetes del mismo tamaño**, por lo que pagas. Nunca un saco contra una bolsa.
+- El precio es el del paquete completo, sin el envío.
+- Solo comida, siempre con precio y con una forma de contactar.
+- Un precio con más de 7 días no se muestra.
+
+## De dónde salen los precios
+
+| Fuente | Cómo se actualiza |
 | --- | --- |
-| [TiendaHabana](https://tiendahabana.com) | La Habana |
-| [La Family Shop](https://lafamilyshop.com) | La Habana, Artemisa, Mayabeque y Ciego de Ávila, según el producto |
-| [Esencial Pack](https://esencialpack.com) | 12 provincias, según el producto |
-| [Mercavana](https://www.mercavana.com) | La Habana |
-| [Superexitus](https://superexitus.com) | La Habana |
-| [Alawao](https://alawao.com) | 15 provincias |
-| [La Jabalina](https://lajabalina.com) | Toda Cuba, según el producto |
-| [Dímelo Cubano](https://dimelocubano.com) | 9 provincias |
+| TiendaHabana, La Family Shop, Esencial Pack, Mercavana, Superexitus, Alawao, La Jabalina, Dímelo Cubano y Propersa | Sola, cada día |
+| Mercatoria | Sola, cada 3 días |
+| Supermarket23 (solo La Habana) y Mercazón | A mano, cada semana, desde la PC |
+| Grupos de Facebook y WhatsApp | A mano, cada semana. El teléfono del vendedor solo se publica con su permiso |
 
-La lista de proveedores, conectados y pendientes, está en `data/proveedores.csv`.
+La lista completa, con los pendientes, está en `data/proveedores.csv`.
 
-¿Conoces otra? [Propónla aquí](https://github.com/dkysuarez/cubacomida/issues/new).
-
-## Dos formas de usarlo
-
-**Sitio estático.** GitHub Actions actualiza los precios cada día y publica en GitHub Pages. Sin cuentas ni cobro.
-
-**Servidor.** La misma página con FastAPI. Las cuentas, alertas y el plan Pro están hechos en la API pero apagados, y la página nueva todavía no los muestra. Se encienden con `CUBACOMIDA_CUENTAS=1`.
-
-| Archivo | Para qué sirve |
-| --- | --- |
-| `cubacomida/tiendas.py` | Lista de tiendas |
-| `cubacomida/normalizar.py`, `categorias.py` | Reconocen productos, cantidades y categorías |
-| `cubacomida/recolectar.py` | Descarga, valida y guarda los precios |
-| `cubacomida/construir.py` | Prepara los datos y genera el sitio estático |
-| `cubacomida/servidor.py`, `usuarios.py` | Cuentas, alertas y plan Pro |
-| `cubacomida/admin.py` | Códigos Pro y contraseñas, desde la terminal |
-| `front/` | La página, en Preact |
-| `web/` | La página ya compilada. No se edita a mano |
-
-## Probarlo en tu máquina
+## Probarlo en tu PC
 
 Necesitas Python 3.10 o superior.
 
 ```bash
+git pull
 pip install -r requirements-dev.txt
-python -m unittest discover -s tests
+python -m cubacomida.construir
 python -m uvicorn cubacomida.servidor:app
 ```
 
-Abre http://localhost:8000. Para actualizar los precios: `python -m cubacomida.recolectar`.
+Abre http://localhost:8000.
 
-Ofertas de Facebook, WhatsApp y Telegram: `python -m cubacomida.grupos` abre una página en tu PC para pegar la publicación, revisarla y guardarla.
+| Para | Comando |
+| --- | --- |
+| Actualizar las tiendas web | `python -m cubacomida.recolectar` |
+| Leer Supermarket23 | `python -m cubacomida.supermarket23` |
+| Leer Mercazón | `python -m cubacomida.supermarket23 mercazon` |
+| Agregar ofertas de Facebook o WhatsApp | `python -m cubacomida.grupos` y abrir http://localhost:8001 |
+| Pasar las pruebas | `python -m unittest discover -s tests` |
 
-Para cambiar el diseño necesitas Node. Con el servidor encendido, en otra terminal:
+## Cómo se publica
 
-```bash
-cd front
-npm install
-npm run dev     # ver los cambios al momento
-npm run build   # guardar el resultado en web/
-```
+Este repositorio es privado. Con cada cambio en `main`, y una vez al día, GitHub Actions actualiza los precios y manda solo la página terminada a `cubacomida/cubacomida.github.io`.
 
-## Vender Pro (más adelante)
+## Cómo está hecho
 
-1. La persona te paga por el medio que acuerden.
-2. Creas un código: `python -m cubacomida.admin codigo --dias 30 --nota "Ana, Transfermóvil"`.
-3. Se lo mandas y lo activa en su cuenta.
+| Archivo | Para qué sirve |
+| --- | --- |
+| `cubacomida/tiendas.py` | Lista de tiendas |
+| `cubacomida/recolectar.py`, `mercatoria.py`, `supermarket23.py`, `grupos.py` | Traen los precios |
+| `cubacomida/normalizar.py`, `categorias.py` | Reconocen qué es cada producto y cuánto trae |
+| `cubacomida/construir.py` | Arma la página |
+| `front/` | La página, en Preact. Se compila con `npm run build` |
+| `web/` | La página ya compilada. No se edita a mano |
 
-`python -m cubacomida.admin usuarios` lista las cuentas y `python -m cubacomida.admin clave CORREO` crea una contraseña nueva.
-
-## Ponerlo en un servidor
-
-En un VPS con Docker y un dominio que apunte a él, crea un archivo `.env`:
-
-```
-DOMINIO=tudominio.com
-PRECIO=2 USD al mes
-CONTACTO=https://wa.me/53XXXXXXXX
-```
-
-Y ejecuta `docker compose up -d --build`. Las cuentas viven en el volumen `privado`: haz copias. Los códigos se crean con `docker compose exec app python -m cubacomida.admin codigo`.
-
-## Agregar una tienda
-
-1. Agrégala a `data/proveedores.csv` con el estado `por sondear`.
-2. Ejecuta `python -m cubacomida.sondear`, o la acción "Sondear proveedores" en GitHub.
-3. Si dice `SIRVE: WooCommerce`, agrega un bloque en `cubacomida/tiendas.py`.
-
-## Lo que sigue
-
-- [ ] Más tiendas y más provincias
-- [ ] Negocios locales y mipymes con precios en CUP
-- [ ] Cobro automático
-- [ ] Alertas por Telegram
+Las cuentas, las alertas y el plan Pro existen en `servidor.py`, `usuarios.py` y `admin.py`, pero están apagados.
 
 ## Autor
 

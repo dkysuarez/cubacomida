@@ -33,17 +33,10 @@ export const plano = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '
 const bonito = n => n.replace(/[⭐❤️💛]/gu, '').replace(/[A-ZÁÉÍÓÚÑÜ´]{2,}/g, (w, i) =>
   i && /^(DE|DEL|CON|SIN|EN|Y|LA|EL|LOS|LAS|PARA|POR|KG|GR|ML|LB|LBS|CL|OZ|UND|UNDS|NI|AL)$/.test(w) ? w.toLowerCase() : w === 'MDM' ? w : w[0] + w.slice(1).toLowerCase()).replace(/\s+/g, ' ').trim();
 
-export const UN = { lb: 'libra', l: 'litro', ud: 'huevo', rollo: 'rollo' };
-// La pasta dental se compara por tubo de 100 ml, no por litro.
-const chico = k => D.tipos[k].u === 'l' && D.tipos[k].q <= .1;
-export const un = k => chico(k) ? '100 ml' : UN[D.tipos[k].u];
 export const tasa = () => S.mon === 'CUP' ? D.tasas.cup_por_eur : S.mon === 'USD' ? D.tasas.usd_por_eur : 1;
 export const dinero = e => { const v = e * tasa(); return S.mon === 'CUP' ? Math.round(v).toLocaleString('es-CU') + ' CUP' : S.mon === 'USD' ? '$' + v.toFixed(2) : v.toFixed(2) + ' €' };
 export const fecha = f => new Date(f + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long' });
 export const provincia = () => D.provincias[S.prov];
-export const trae = p => chico(p.k) ? '' : `${+p.c.toFixed(1)} ${{ lb: 'libras', l: 'litros', ud: 'huevos', rollo: 'rollos' }[D.tipos[p.k].u]}`.replace(/^1 (\w+)s$/, '1 $1');
-export const por = p => p.e / p.c * (chico(p.k) ? .1 : 1);
-
 let mem = {};
 const limpiarMemoria = () => { mem = {} };
 const recordar = (k, f) => mem[k] ??= f();
@@ -51,40 +44,54 @@ export const visibles = () => recordar('v', () => D.productos.filter(p => p.p.in
 const grupos = () => recordar('g', () => {
   const g = {};
   for (const p of visibles()) if (p.k) (g[p.k] ??= []).push(p);
-  for (const k in g) g[k].sort((a, b) => por(a) - por(b) || a.e - b.e);
+  for (const k in g) g[k].sort((a, b) => a.e - b.e);
   return g;
 });
 export const ofertas = k => grupos()[k] || [];
 // Los tipos de una categoría: cada tipo va donde está la mayoría de sus productos.
 export const tiposDe = g => Object.keys(D.tipos).filter(k => { const o = ofertas(k); return o.length && o.filter(p => p.g === g).length * 2 > o.length }).sort((a, b) => ofertas(b).length - ofertas(a).length);
-export const resumen = k => recordar('r' + k, () => { // lo más barato, el promedio y lo más caro
-  const o = ofertas(k), prom = o.reduce((s, p) => s + por(p), 0) / o.length;
-  return { o, min: por(o[0]), prom, max: por(o[o.length - 1]), tiendas: new Set(o.map(p => p.t)).size };
-});
-// Lo más barato en un paquete normal de casa, para quien no puede comprar un saco o una caja.
-const POCO = { lb: [5.6, 11.1], l: [2, 3], ud: [30, 30], rollo: [12, 12] };
-export const poco = k => recordar('q' + k, () => POCO[D.tipos[k].u]?.map(m => ofertas(k).find(p => p.c <= m)).find(Boolean));
-const media = k => recordar('m' + k, () => { const v = ofertas(k).map(por), n = v.length >> 1; return v.length < 3 ? null : v.length % 2 ? v[n] : (v[n - 1] + v[n]) / 2 });
 
-// "Buen precio" si está 10% o más por debajo de lo normal entre los parecidos; "Está caro" si 15% o más por encima.
-export function juicio(p) {
-  const m = p.k && media(p.k);
-  if (!m) return null;
-  const x = por(p) / m - 1, pct = Math.round(Math.abs(x) * 100), como = D.tipos[p.k].n.toLowerCase();
-  return x <= -.1 ? { c: 'bien', t: 'Buen precio', i: 'bien', x, d: `Sale ${pct}% más barato que lo normal en ${como}.` }
-    : x >= .15 ? { c: 'caro', t: 'Está caro', i: 'sube', x, d: `Sale ${pct}% más caro que lo normal en ${como}.` }
-      : { c: 'normal', t: 'Normal', i: 'igual', x, d: `Cuesta más o menos lo normal en ${como}.` };
-}
+// Se compara como se compra: paquetes del mismo tamaño, por lo que se paga. Nunca un saco contra una bolsa.
+const CASA = { lb: 11.1, l: 3, ud: 30, rollo: 12 }; // más que esto es un saco o una caja
+const num = x => (+x.toFixed(2)).toLocaleString('es-CU');
+const medida = (c, u) => {
+  if (u === 'ud') return `${c} ${c === 1 ? 'huevo' : 'huevos'}`;
+  if (u === 'rollo') return `${c} rollos`;
+  if (u === 'l') return c < .995 ? `${Math.round(c * 1000)} ml` : `${num(c)} ${num(c) === '1' ? 'litro' : 'litros'}`;
+  const kg = c / 2.20462, lb = Math.round(c), medio = Math.round(kg * 2) / 2;
+  if (medio && Math.abs(kg / medio - 1) < .0015) return medio < 1 ? '500 g' : `${num(medio)} kg`;
+  if (lb && Math.abs(c / lb - 1) < .004 || lb === 1 && Math.abs(c - 1) < .015) return `${lb} ${lb === 1 ? 'libra' : 'libras'}`;
+  return kg < .995 ? `${Math.round(kg * 1000)} g` : `${num(kg)} kg`;
+};
+export const tamanos = k => recordar('t' + k, () => {
+  const u = D.tipos[k].u, o = ofertas(k), veces = new Map(), r = [];
+  for (const p of o) { const m = medida(p.c, u), v = veces.get(m) || { c: p.c, x: 0 }; v.x++; veces.set(m, v) }
+  for (const [n, { c }] of [...veces].sort((a, b) => b[1].x - a[1].x || a[1].c - b[1].c)) if (!r.some(t => Math.abs(c / t.c - 1) <= .06)) r.push({ c, n, o: [], grande: c > CASA[u] });
+  for (const p of o) r.reduce((m, t) => Math.abs(p.c / t.c - 1) < Math.abs(p.c / m.c - 1) ? t : m).o.push(p);
+  for (const t of r) t.v = new Set(t.o.map(p => p.t)).size;
+  return r.filter(t => t.o.length).sort((a, b) => a.c - b.c);
+});
+export const tamano = p => p.k && tamanos(p.k).find(t => t.o.includes(p));
+export const rango = t => { const c = t.o.map(p => p.c), u = D.tipos[t.o[0].k].u, a = medida(Math.min(...c), u), b = medida(Math.max(...c), u); return a === b ? `de ${a}` : `de ${a} a ${b}` };
+export const mide = p => medida(p.c, D.tipos[p.k].u);
+// El tamaño de casa que más vendedores tienen: 1 kg de arroz, 10 libras de pollo, 30 huevos.
+export const usual = k => recordar('u' + k, () => { const t = tamanos(k), casa = t.filter(x => !x.grande), poco = casa.filter(x => k === 'pollo' || x.c <= 5.6 || D.tipos[k].u !== 'lb'); return (poco.length ? poco : casa.length ? casa : t).reduce((m, x) => x.v > m.v || x.v === m.v && x.o.length > m.o.length ? x : m) });
+const media = t => { const v = t.o.map(p => p.e), n = v.length >> 1; return v.length < 3 ? null : v.length % 2 ? v[n] : (v[n - 1] + v[n]) / 2 };
+
+// "Buen precio" si cuesta 10% o más por debajo de lo normal entre los de su mismo tamaño; "Está caro" si 15% o más por encima.
+export const juicio = p => recordar('j' + p.id, () => {
+  const t = tamano(p), m = t && media(t);
+  if (!m) return { j: null };
+  const x = p.e / m - 1, pct = Math.round(Math.abs(x) * 100), como = `${D.tipos[p.k].n.toLowerCase().replace('(mdm)', '(MDM)')} de ${t.n}`;
+  return { j: x <= -.1 ? { c: 'bien', t: 'Buen precio', i: 'bien', x, d: `Cuesta ${pct}% menos que lo normal en ${como}.` }
+    : x >= .15 ? { c: 'caro', t: 'Está caro', i: 'sube', x, d: `Cuesta ${pct}% más que lo normal en ${como}.` }
+      : { c: 'normal', t: 'Normal', i: 'igual', x, d: `Cuesta más o menos lo normal en ${como}.` } };
+}).j;
 export function cambio(p) {
   if (!p.h) return null;
   const [f, a] = p.h[0], x = Math.round((p.e / a - 1) * 100);
   return { x, t: x ? `${x < 0 ? 'Bajó' : 'Subió'} ${Math.abs(x)}% desde el ${fecha(f)}` : `Cuesta lo mismo que el ${fecha(f)}` };
 }
-export const minimos = k => { // el mejor precio de cada día en las tiendas elegidas
-  const t = new Set(ofertas(k).map(p => p.t)), d = {};
-  for (const [f, ti, m] of D.serie[k] || []) if (t.has(ti)) d[f] = Math.min(d[f] ?? Infinity, m * (chico(k) ? .1 : 1));
-  return Object.entries(d).sort();
-};
 // --- Contacto ---
 // La misma regla que enlace() en construir.py.
 const guiones = n => plano(n).replace(/[×–—]/g, c => c === '×' ? 'x' : '-').replace(/[^a-z0-9\s-]/g, '').replace(/[\s-]+/g, '-').replace(/^-|-$/g, '');

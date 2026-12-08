@@ -111,13 +111,9 @@ def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=
     for clave, t in tiendas.items():
         suyos = [p for p in productos if p["t"] == clave]
         t.update(q=len(suyos), l=sorted({x for p in suyos for x in p["p"]}))
-    serie = {}
-    for f in diario:
-        if f["fecha"] >= desde and f["tienda"] in tiendas and f["tipo"] in TIPOS:
-            serie.setdefault(f["tipo"], []).append([f["fecha"], f["tienda"], round(float(f["min"]) * a_eur(f["tienda"], tasas["usd_por_eur"]), 4)])
     return {"tipos": {k: {"n": v[0], "u": v[1], "q": v[2]} for k, v in TIPOS.items()},
             "basicos": BASICOS, "categorias": PUBLICAS, "provincias": PROVINCIAS,
-            "tiendas": tiendas, "tasas": tasas, "serie": serie, "productos": productos, "hoy": hoy}
+            "tiendas": tiendas, "tasas": tasas, "productos": productos, "hoy": hoy}
 
 
 def cargar(dias_historial=None):
