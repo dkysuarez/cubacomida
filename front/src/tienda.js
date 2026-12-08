@@ -59,8 +59,11 @@ export const ofertas = k => grupos()[k] || [];
 export const tiposDe = g => Object.keys(D.tipos).filter(k => { const o = ofertas(k); return o.length && o.filter(p => p.g === g).length * 2 > o.length }).sort((a, b) => ofertas(b).length - ofertas(a).length);
 export const resumen = k => recordar('r' + k, () => { // lo más barato, el promedio y lo más caro
   const o = ofertas(k), prom = o.reduce((s, p) => s + por(p), 0) / o.length;
-  return { o, min: por(o[0]), prom, max: por(o[o.length - 1]), tiendas: new Set(o.map(p => p.t)).size, ahorro: Math.round((1 - por(o[0]) / prom) * 100) };
+  return { o, min: por(o[0]), prom, max: por(o[o.length - 1]), tiendas: new Set(o.map(p => p.t)).size };
 });
+// Lo más barato en un paquete normal de casa, para quien no puede comprar un saco o una caja.
+const POCO = { lb: [5.6, 11.1], l: [2, 3], ud: [30, 30], rollo: [12, 12] };
+export const poco = k => recordar('q' + k, () => POCO[D.tipos[k].u]?.map(m => ofertas(k).find(p => p.c <= m)).find(Boolean));
 const media = k => recordar('m' + k, () => { const v = ofertas(k).map(por), n = v.length >> 1; return v.length < 3 ? null : v.length % 2 ? v[n] : (v[n - 1] + v[n]) / 2 });
 
 // "Buen precio" si está 10% o más por debajo de lo normal entre los parecidos; "Está caro" si 15% o más por encima.

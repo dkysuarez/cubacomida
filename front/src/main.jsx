@@ -3,7 +3,7 @@ import { flushSync } from 'preact/compat';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Dibujo, Icono, tono } from './dibujos.jsx';
 import './estilo.css';
-import { D, S, cambio, cargar, dinero, escribir, fecha, juicio, minimos, ofertas, oir, plano, poner, por, provincia, publicacion, resumen, seguir, tasa, telefono, tiposDe, trae, un, vestir, visibles } from './tienda.js';
+import { D, S, cambio, cargar, dinero, escribir, fecha, juicio, minimos, ofertas, oir, plano, poco, poner, por, provincia, publicacion, resumen, seguir, tasa, telefono, tiposDe, trae, un, vestir, visibles } from './tienda.js';
 
 // --- Piezas ---
 function Foto({ p, grande }) {
@@ -76,14 +76,17 @@ const Vacio = ({ t, children, a = '#/', b = 'Ver los precios de hoy' }) => <div 
 const SinTienda = () => <div class="vacio"><h2>Nada por ahora en {provincia()}</h2><p>Las tiendas que elegiste no entregan esto ahí. Prueba otra provincia o marca más tiendas.</p><button class="boton si" onClick={abrirAjustes}>Cambiar provincia o tiendas</button></div>;
 const Categorias = () => <ul class="cats">{Object.entries(D.categorias).map(([k, n]) => <li key={k}><a href={`#/c/${k}`} style={{ '--tono': tono(k) }}><Dibujo g={k} /><span>{n}</span></a></li>)}</ul>;
 
+function Opcion({ p, k, t }) { // lo que pagas de verdad y a cuánto te sale cada libra
+  return <a class="gana-ya" href={`#/x/${p.id}`}><span><em>{t}</em>{p.v}<small>{D.tiendas[p.t].n}</small></span><b><em>Pagas</em>{dinero(p.e)}{trae(p) !== `1 ${un(k)}` && <small>{un(k) === 'libra' ? 'La' : un(k) === 'huevo' ? 'Cada' : 'El'} {un(k)} sale a {dinero(por(p))}</small>}</b></a>;
+}
 function Comparacion({ k, solo }) { // barato, promedio y caro de una misma cosa
-  const { o, min, prom, max, tiendas, ahorro } = resumen(k), p = o[0], u = un(k), T = D.tipos[k].n;
+  const { o, min, prom, max, tiendas } = resumen(k), p = o[0], u = un(k), T = D.tipos[k].n, q = poco(k), chica = q && q !== p && q.e < p.e ? q : null;
   const filas = o.length > 2 && max > min * 1.02 ? [['Más barato', min, 'barato'], ['Promedio', prom, 'medio'], ['Más caro', max, 'alto']] : [['Más barato', min, 'barato']];
   return <li class="compara">
     {!solo && <a class="cab" href={`#/p/${k}`}><Dibujo g={p.g} /><h3>{T}</h3></a>}
-    <p class="nota"><b>Precio de {u === 'huevo' ? 'cada huevo' : `1 ${u}`}.</b> {o.length === 1 ? 'Una sola oferta' : `${o.length} ofertas`}{tiendas > 1 ? ` en ${tiendas} tiendas` : ` en ${D.tiendas[p.t].n}`}.</p>
+    <p class="nota"><b>A cuánto sale {u === 'huevo' ? 'cada huevo' : u === 'libra' ? 'una libra' : u === 'litro' ? 'un litro' : u}.</b> {o.length === 1 ? 'Una sola oferta' : `${o.length} ofertas`}{tiendas > 1 ? ` en ${tiendas} vendedores` : ` en ${D.tiendas[p.t].n}`}.</p>
     <ul class="tres" style={{ '--pv': S.mon === 'CUP' ? '116px' : '68px' }}>{filas.map(([n, e, c]) => <li key={c} class={c}><span>{n}</span><i><s style={{ '--w': e / max }} /></i><b>{dinero(e)}</b></li>)}</ul>
-    <a class="gana-ya" href={`#/x/${p.id}`}><span>{p.v}<small>{D.tiendas[p.t].n}{filas.length > 1 && ahorro > 0 ? `. ${ahorro}% menos que el promedio` : ''}</small></span><b>{dinero(p.e)}<small>{trae(p)}</small></b></a>
+    {chica && <Opcion p={p} k={k} t="Si compras mucho" />}<Opcion p={chica || p} k={k} t={chica ? 'Si compras poco' : 'El más barato'} />
     {!solo && o.length > 1 && <a class="todos" href={`#/p/${k}`}>Ver los más baratos</a>}
   </li>;
 }
@@ -99,7 +102,7 @@ function Inicio() {
   if (!todo.length) return <SinTienda />;
   const buenos = todo.map(p => [juicio(p), p]).filter(([j]) => j?.c === 'bien').sort((a, b) => a[0].x - b[0].x).filter(([, p]) => !vistos.has(p.k) && vistos.add(p.k)).map(x => x[1]);
   return <>
-    <section class="pizarra"><h1>Lo más barato hoy en {provincia()}</h1><p>Comparamos {todo.length.toLocaleString('es')} ofertas de {new Set(todo.map(p => p.t)).size} tiendas. Elige una categoría o mira lo que más se compra.</p>
+    <section class="pizarra"><h1>Lo más barato hoy en {provincia()}</h1><p>Comparamos {todo.length.toLocaleString('es')} ofertas de {new Set(todo.map(p => p.t)).size} vendedores. Elige una categoría o mira lo que más se compra.</p>
       <ul class="atajos">{Object.entries(D.categorias).filter(([g]) => todo.some(p => p.g === g)).map(([g, n]) => <li key={g}><a href={`#/c/${g}`}><Dibujo g={g} /><span>{n}</span></a></li>)}</ul></section>
     <h2>Lo que más se compra</h2><Comparaciones ks={D.basicos.filter(k => ofertas(k).length)} />
     <p class="nota">Los precios no incluyen el envío.</p>
