@@ -207,3 +207,5 @@ footer{margin-top:44px;padding-top:12px;border-top:1px solid var(--raya);font-si
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .gana-ya em{display:block;font:600 13px/1.4 system-ui,sans-serif;color:var(--tinta)}
 .gana-ya+.gana-ya{margin-top:8px}
+.pago{margin:16px 0}
+@media(min-width:900px){.pago{max-width:420px}}

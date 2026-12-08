@@ -30,6 +30,16 @@ class Grupos(unittest.TestCase):
         r = grupos.ofertas_en("Vendo cartón de huevos a 4200, leche en polvo 1kg 5500\nPollo 10 lb, 7200")
         self.assertEqual([o["precio"] for o in r], [4200, 5500, 7200])
 
+    def test_cada_oferta_guarda_su_moneda(self):
+        d = {"fuentes": {}, "ofertas": []}
+        grupos.anadir(d, {"nombre": "Ana", "donde": "Facebook", "enlace": "https://facebook.com/x", "provincias": ["La Habana"]},
+                      [{"nombre": "Pollo paquete 10 lb", "precio": 9000, "moneda": "CUP"}, {"nombre": "Pollo paquete 10 lb", "precio": 10, "moneda": "USD"}], "", "2026-12-08")
+        estado = {"tiendas": {}}
+        grupos.sumar(estado, TASAS, "2026-12-08", d)
+        cup, usd = preparar(estado, [], [], TASAS, "2026-12-08")["productos"]
+        self.assertEqual((cup.get("m"), round(cup["e"] * 1100)), (None, 9000))
+        self.assertEqual((usd["m"], round(usd["e"] * 1.1, 2)), ("USD", 10))
+
     def test_chat_de_whatsapp(self):
         chat = ("1/11/26, 9:00 a. m. - Ana: Arroz 1 kg 500\n6/12/26, 9:15 a.\u202fm. - +53 5 2345678: Hola\nArroz 1 kg 700\nAceite 1 L 2000 cup\n"
                 "8/12/26, 10:15 p. m. - Luis Pérez: Arroz 1 kg 650\nChampú 900\n[8/12/26, 22:20:01] Eva: Café 250 g 1200")

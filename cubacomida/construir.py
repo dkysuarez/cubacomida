@@ -44,7 +44,7 @@ def sin_paquetes(productos):
             familia, trae = plano(p["n"].split("(")[0]), p["c"]
         else:
             familia, trae = plano(p["n"][:m.start()] + "(" + p["n"][m.end():] if m else p["n"]), int(m[1]) if m else 1
-        familias.setdefault((p["t"], p.get("k"), familia, *p["p"]), []).append((trae, p))
+        familias.setdefault((p["t"], p.get("m"), p.get("k"), familia, *p["p"]), []).append((trae, p))
     quedan = set()
     for f in familias.values():
         chico, mejor = min(f, key=lambda x: (x[0], x[1]["e"])), min(f, key=lambda x: x[1]["e"] / x[0])
@@ -86,6 +86,8 @@ def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=
                 continue
             fila = {"i": p["id"], "t": clave, "n": p["nombre"], "u": p["url"][len(base):], "e": round(p["eur"] * f, 6 if T["moneda"] == "CUP" else 4),
                     "g": g, "p": [PROVINCIAS.index(x) for x in p["provincias"]]}
+            if T.get("monedas", {}).get(p["id"]):
+                fila["m"] = T["monedas"][p["id"]]
             # La misma ficha repetida por provincia, al mismo precio, es un solo producto.
             if fila["u"] == enlace(T, p):  # la página lo arma igual (tienda.js): son miles de direcciones menos que bajar
                 del fila["u"]
@@ -95,7 +97,7 @@ def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=
                 if not fila["p"]:
                     continue
                 cubiertas.update(fila["p"])
-            igual = repetidos.setdefault((p["nombre"], p["eur"]), fila)
+            igual = repetidos.setdefault((p["nombre"], p["eur"], fila.get("m")), fila)
             if igual is not fila:
                 igual["p"] = sorted({*igual["p"], *fila["p"]})
                 continue

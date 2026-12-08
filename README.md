@@ -19,6 +19,7 @@ CubaComida no vende comida ni cobra comisión. El trato es directo con quien ven
 ## Cómo comparamos
 
 - **Se comparan paquetes del mismo tamaño**, por lo que pagas. Nunca un saco contra una bolsa.
+- **Cada precio sale en la moneda que pide el vendedor.** Lo que se paga en CUP nunca compite con lo que se paga en dólares o euros.
 - El precio es el del paquete completo, sin el envío.
 - Solo comida, siempre con precio y con una forma de contactar.
 - Un precio con más de 7 días no se muestra.

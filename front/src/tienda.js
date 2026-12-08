@@ -4,7 +4,7 @@ const oyentes = new Set();
 export const oir = f => { oyentes.add(f); return () => oyentes.delete(f) };
 export let D = null;
 export const S = {
-  prov: leer('prov', 2), mon: leer('mon', 'USD'), fuera: leer('fuera', []), tema: leer('tema', 'auto'), fotos: leer('fotos', true),
+  prov: leer('prov', 2), pago: leer('pago', 'USD'), fuera: leer('fuera', []), tema: leer('tema', 'auto'), fotos: leer('fotos', true),
   sigo: leer('sigo', {}),
 };
 export const poner = async (k, v) => {
@@ -33,14 +33,21 @@ export const plano = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '
 const bonito = n => n.replace(/[⭐❤️💛]/gu, '').replace(/[A-ZÁÉÍÓÚÑÜ´]{2,}/g, (w, i) =>
   i && /^(DE|DEL|CON|SIN|EN|Y|LA|EL|LOS|LAS|PARA|POR|KG|GR|ML|LB|LBS|CL|OZ|UND|UNDS|NI|AL)$/.test(w) ? w.toLowerCase() : w === 'MDM' ? w : w[0] + w.slice(1).toLowerCase()).replace(/\s+/g, ' ').trim();
 
-export const tasa = () => S.mon === 'CUP' ? D.tasas.cup_por_eur : S.mon === 'USD' ? D.tasas.usd_por_eur : 1;
-export const dinero = e => { const v = e * tasa(); return S.mon === 'CUP' ? Math.round(v).toLocaleString('es-CU') + ' CUP' : S.mon === 'USD' ? '$' + v.toFixed(2) : v.toFixed(2) + ' €' };
+// Lo que se paga en CUP y lo que se paga en dólares o euros nunca se comparan entre sí.
+export const mon = p => p.m || D.tiendas[p.t].m;
+export const grupo = p => mon(p) === 'CUP' ? 'CUP' : 'USD';
+export const tasa = m => m === 'CUP' ? D.tasas.cup_por_eur : m === 'USD' ? D.tasas.usd_por_eur : 1;
+export const dinero = (e, m = S.pago) => { const v = e * tasa(m); return m === 'CUP' ? Math.round(v).toLocaleString('es-CU') + ' CUP' : m === 'USD' ? '$' + v.toFixed(2) : v.toFixed(2) + ' €' };
+export const precio = p => dinero(p.e, mon(p)); // lo que pide el vendedor, en su moneda
+export const enDolares = p => mon(p) === 'EUR' ? `Son ${dinero(p.e, 'USD')}` : '';
 export const fecha = f => new Date(f + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long' });
 export const provincia = () => D.provincias[S.prov];
 let mem = {};
 const limpiarMemoria = () => { mem = {} };
 const recordar = (k, f) => mem[k] ??= f();
-export const visibles = () => recordar('v', () => D.productos.filter(p => p.p.includes(S.prov) && !S.fuera.includes(p.t)));
+const aqui = () => recordar('a', () => D.productos.filter(p => p.p.includes(S.prov) && !S.fuera.includes(p.t)));
+export const visibles = () => recordar('v', () => aqui().filter(p => grupo(p) === S.pago));
+export const conOtraMoneda = () => recordar('o', () => aqui().filter(p => grupo(p) !== S.pago));
 const grupos = () => recordar('g', () => {
   const g = {};
   for (const p of visibles()) if (p.k) (g[p.k] ??= []).push(p);
@@ -98,7 +105,7 @@ const guiones = n => plano(n).replace(/[×–—]/g, c => c === '×' ? 'x' : '-'
 export const publicacion = p => p.u?.startsWith('https://') ? p.u : D.tiendas[p.t].m === 'CUP' ? D.tiendas[p.t].b : D.tiendas[p.t].b + (p.u ?? D.tiendas[p.t].a.replace('{s}', () => guiones(p.n)).replace('{i}', p.i));
 export const telefono = n => n.startsWith('53') ? `+53 ${n.slice(2)}` : n.startsWith('34') ? `+34 ${n.slice(2).replace(/(\d{3})(?=\d)/g, '$1 ')}` : n.startsWith('1') ? `+1 ${n.slice(1, 4)} ${n.slice(4, 7)} ${n.slice(7)}` : '+' + n;
 export const escribir = (n, p) => `https://wa.me/${n}?text=` + encodeURIComponent(p
-  ? `Hola, vi en CubaComida: ${p.v}, a ${D.tiendas[p.t].m === 'CUP' ? Math.round(p.e * D.tasas.cup_por_eur) + ' CUP' : D.tiendas[p.t].m === 'USD' ? '$' + (p.e * D.tasas.usd_por_eur).toFixed(2) : p.e.toFixed(2) + ' €'}. ¿Está disponible${p.p.includes(S.prov) ? ` para entregar en ${provincia()}` : ''}?\n${publicacion(p)}`
+  ? `Hola, vi en CubaComida: ${p.v}, a ${precio(p)}. ¿Está disponible${p.p.includes(S.prov) ? ` para entregar en ${provincia()}` : ''}?\n${publicacion(p)}`
   : 'Hola, los encontré en CubaComida y quiero hacer una pregunta.');
 
 export const seguir = p => { const s = { ...S.sigo }; if (s[p.id]) delete s[p.id]; else s[p.id] = [D.tiendas[p.t].f, p.e]; poner('sigo', s) };

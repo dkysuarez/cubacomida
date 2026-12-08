@@ -1,10 +1,10 @@
 import { render } from 'preact';
 import { flushSync } from 'preact/compat';
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Dibujo, Icono, tono } from './dibujos.jsx';
 import './estilo.css';
 import { contarVisitas } from './visitas.js';
-import { D, S, cambio, cargar, dinero, escribir, fecha, juicio, mide, ofertas, oir, plano, poner, provincia, publicacion, rango, seguir, tamano, tamanos, tasa, telefono, tiposDe, usual, vestir, visibles } from './tienda.js';
+import { D, S, cambio, cargar, conOtraMoneda, dinero, enDolares, escribir, fecha, grupo, juicio, mide, mon, ofertas, oir, plano, poner, precio, provincia, publicacion, rango, seguir, tamano, tamanos, tasa, telefono, tiposDe, usual, vestir, visibles } from './tienda.js';
 
 // --- Piezas ---
 function Foto({ p, grande }) {
@@ -23,7 +23,7 @@ const Tarjeta = ({ p, nota }) => <li class="tarjeta">
   <a href={`#/x/${p.t}/${p.i}`}>
     <Foto p={p} />
     <Sello j={juicio(p)} />
-    <span class="precio">{dinero(p.e)}</span>
+    <span class="precio">{precio(p)}</span>{enDolares(p) && <small>{enDolares(p)}</small>}
     <span class="nombre">{p.v}</span>
     {nota && <small>{nota}</small>}
     <small>{D.tiendas[p.t].n}</small>
@@ -60,13 +60,13 @@ function Barras({ filas }) { // [nombre, euros, enlace, nota]
   return <ul class="barras">{filas.map(([n, e, h, nota]) => <li key={n}><a href={h}><span>{n}{nota && <small>{nota}</small>}</span><b>{dinero(e)}</b><i class={filas.length > 1 && e === min ? 'gana' : ''} style={{ '--w': e / max }} /></a></li>)}</ul>;
 }
 
-function Linea({ pts }) {
-  const [i, elegir] = useState(pts.length - 1), W = 340, H = 170, f = tasa(), v = pts.map(p => p[1] * f), top = Math.max(...v) * 1.15;
+function Linea({ pts, m }) {
+  const [i, elegir] = useState(pts.length - 1), W = 340, H = 170, f = tasa(m), v = pts.map(p => p[1] * f), top = Math.max(...v) * 1.15;
   const t = pts.map(p => +new Date(p[0] + 'T12:00')), x = k => 14 + (t[k] - t[0]) / (t[t.length - 1] - t[0] || 1) * (W - 28), y = k => 14 + (1 - v[k] / top) * (H - 44);
   const s = Math.min(i, pts.length - 1), mover = e => { const r = e.currentTarget.getBoundingClientRect(), q = (e.clientX - r.left) / r.width * W; elegir(pts.reduce((m, _, k) => Math.abs(x(k) - q) < Math.abs(x(m) - q) ? k : m, 0)) };
   const d = 'M' + pts.map((_, k) => `${x(k)} ${y(k)}`).join('L');
-  return <figure class="linea"><figcaption><b>{dinero(pts[s][1])}</b> el {fecha(pts[s][0])}</figcaption>
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${dinero(pts[0][1])} el ${fecha(pts[0][0])} y ${dinero(pts[pts.length - 1][1])} el ${fecha(pts[pts.length - 1][0])}`} onPointerMove={mover} onPointerDown={mover}>
+  return <figure class="linea"><figcaption><b>{dinero(pts[s][1], m)}</b> el {fecha(pts[s][0])}</figcaption>
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${dinero(pts[0][1], m)} el ${fecha(pts[0][0])} y ${dinero(pts[pts.length - 1][1], m)} el ${fecha(pts[pts.length - 1][0])}`} onPointerMove={mover} onPointerDown={mover}>
       <path class="relleno" d={`${d}L${x(pts.length - 1)} ${H - 30}L${x(0)} ${H - 30}z`} /><path class="base" d={`M14 ${H - 30}H${W - 14}`} /><path class="traza" d={d} />
       {pts.length < 40 && pts.map((_, k) => <circle key={k} cx={x(k)} cy={y(k)} r="3.5" />)}<circle class="sel" cx={x(s)} cy={y(s)} r="7" />
       <text x="14" y={H - 8}>{fecha(pts[0][0])}</text><text x={W - 14} y={H - 8} text-anchor="end">{fecha(pts[pts.length - 1][0])}</text>
@@ -74,7 +74,9 @@ function Linea({ pts }) {
 }
 
 const Vacio = ({ t, children, a = '#/', b = 'Ver los precios de hoy' }) => <div class="vacio"><h1>{t}</h1><p>{children}</p><a class="boton si" href={a}>{b}</a></div>;
-const SinTienda = () => <div class="vacio"><h2>Nada por ahora en {provincia()}</h2><p>Las tiendas que elegiste no entregan esto ahí. Prueba otra provincia o marca más tiendas.</p><button class="boton si" onClick={abrirAjustes}>Cambiar provincia o tiendas</button></div>;
+const Pago = () => { const id = useId(); return <fieldset class="pago"><legend>¿Con qué vas a pagar?</legend><div class="opciones">{[['USD', 'Dólares o euros'], ['CUP', 'CUP']].map(([k, t]) => <label key={k}><input type="radio" name={id} checked={S.pago === k} onChange={() => poner('pago', k)} /><span>{t}</span></label>)}</div></fieldset> };
+const OtraMoneda = ({ n }) => n > 0 && <button class="boton ancho" onClick={() => poner('pago', S.pago === 'CUP' ? 'USD' : 'CUP')}>{S.pago === 'CUP' ? `Ver ${n} que se pagan en dólares o euros` : `Ver ${n} que se pagan en CUP`}</button>;
+const SinTienda = ({ f = () => true }) => { const n = conOtraMoneda().filter(f).length; return <div class="vacio"><h2>Nada {S.pago === 'CUP' ? 'en CUP' : 'en dólares o euros'} por ahora en {provincia()}</h2>{n > 0 ? <OtraMoneda n={n} /> : <><p>Prueba otra provincia o marca más tiendas.</p><button class="boton si" onClick={abrirAjustes}>Cambiar provincia o tiendas</button></>}</div> };
 const Categorias = () => <ul class="cats">{Object.entries(D.categorias).map(([k, n]) => <li key={k}><a href={`#/c/${k}`} style={{ '--tono': tono(k) }}><Dibujo g={k} /><span>{n}</span></a></li>)}</ul>;
 
 function Comparacion({ k, t = usual(k), solo }) { // barato, promedio y caro de una misma cosa, en el mismo tamaño
@@ -83,8 +85,8 @@ function Comparacion({ k, t = usual(k), solo }) { // barato, promedio y caro de 
   return <li class="compara">
     {!solo && <a class="cab" href={`#/p/${k}`}><Dibujo g={p.g} /><h3>{T}, {t.n}</h3></a>}
     <p class="nota">{o.length === 1 ? 'Una sola oferta' : `${o.length} ofertas`}{t.v > 1 ? ` de ${t.v} vendedores` : ` de ${D.tiendas[p.t].n}`}, {rango(t)}.</p>
-    {filas.length > 0 && <ul class="tres" style={{ '--pv': S.mon === 'CUP' ? '116px' : '68px' }}>{filas.map(([n, e, c]) => <li key={c} class={c}><span>{n}</span><i><s style={{ '--w': e / max }} /></i><b>{dinero(e)}</b></li>)}</ul>}
-    <a class="gana-ya" href={`#/x/${p.id}`}><span><em>El más barato</em>{p.v}<small>{D.tiendas[p.t].n}</small></span><b><em>Pagas</em>{dinero(p.e)}</b></a>
+    {filas.length > 0 && <ul class="tres" style={{ '--pv': S.pago === 'CUP' ? '116px' : '68px' }}>{filas.map(([n, e, c]) => <li key={c} class={c}><span>{n}</span><i><s style={{ '--w': e / max }} /></i><b>{dinero(e)}</b></li>)}</ul>}
+    <a class="gana-ya" href={`#/x/${p.id}`}><span><em>{o.length > 1 ? 'El más barato' : 'La única oferta que tenemos'}</em>{p.v}<small>{D.tiendas[p.t].n}</small></span><b><em>Pagas</em>{precio(p)}{enDolares(p) && <small>{enDolares(p)}</small>}</b></a>
     {!solo && ofertas(k).length > 1 && <a class="todos" href={`#/p/${k}`}>{tamanos(k).length > 1 ? 'Ver más ofertas y otros tamaños' : 'Ver más ofertas'}</a>}
   </li>;
 }
@@ -97,12 +99,12 @@ function Comparaciones({ ks, n = 8 }) {
 // --- Pantallas ---
 function Inicio() {
   const todo = visibles(), vistos = new Set();
-  if (!todo.length) return <SinTienda />;
+  if (!todo.length) return <><Pago /><SinTienda /></>;
   const buenos = todo.map(p => [juicio(p), p]).filter(([j]) => j?.c === 'bien').sort((a, b) => a[0].x - b[0].x).filter(([, p]) => !vistos.has(p.k) && vistos.add(p.k)).map(x => x[1]);
   return <>
     <section class="pizarra"><h1>Lo más barato hoy en {provincia()}</h1><p>Comparamos {todo.length.toLocaleString('es')} ofertas de {new Set(todo.map(p => p.t)).size} vendedores. Elige una categoría o mira lo que más se compra.</p>
       <ul class="atajos">{Object.entries(D.categorias).filter(([g]) => todo.some(p => p.g === g)).map(([g, n]) => <li key={g}><a href={`#/c/${g}`}><Dibujo g={g} /><span>{n}</span></a></li>)}</ul></section>
-    <h2>Lo que más se compra</h2><Comparaciones ks={D.basicos.filter(k => ofertas(k).length)} />
+    <Pago /><h2>Lo que más se compra</h2><Comparaciones ks={D.basicos.filter(k => ofertas(k).length)} />
     <p class="nota">Cada precio es lo que pagas por el paquete completo, sin el envío.</p>
     {buenos.length > 0 && <><h2>Muy por debajo de lo normal</h2><ul class="carril" tabindex="0" aria-label="Muy por debajo de lo normal">{buenos.slice(0, 14).map(p => <Tarjeta key={p.id} p={p} />)}</ul></>}
   </>;
@@ -111,9 +113,9 @@ function Inicio() {
 function Categoria({ g }) {
   const [k, filtrar] = useState(''), [orden, ordenar] = useState(() => tiposDe(g).length ? 'bueno' : 'barato');
   const todo = visibles().filter(p => p.g === g), tipos = Object.keys(D.tipos).filter(t => todo.some(p => p.k === t)), ks = tiposDe(g);
-  if (!todo.length) return <><h1>{D.categorias[g]}</h1><SinTienda /></>;
+  if (!todo.length) return <><h1>{D.categorias[g]}</h1><Pago /><SinTienda f={p => p.g === g} /></>;
   const f = { barato: (a, b) => a.e - b.e, bueno: (a, b) => (juicio(a)?.x ?? 9) - (juicio(b)?.x ?? 9) || a.e - b.e, caro: (a, b) => b.e - a.e };
-  return <><div class="titulo" style={{ '--tono': tono(g) }}><Dibujo g={g} /><div><h1>{D.categorias[g]}</h1><p>{todo.length} productos en {provincia()}</p></div></div>
+  return <><div class="titulo" style={{ '--tono': tono(g) }}><Dibujo g={g} /><div><h1>{D.categorias[g]}</h1><p>{todo.length} productos en {provincia()}</p></div></div><Pago />
     {ks.length > 0 && <><h2>Lo más barato, el promedio y lo más caro</h2><Comparaciones ks={ks} n={6} /></>}
     <h2>Todos los productos</h2>
     {tipos.length > 1 && <div class="chips" role="group" aria-label="Filtrar">{['', ...tipos].map(t => <button key={t} aria-pressed={k === t} onClick={() => filtrar(t)}>{t ? D.tipos[t].n : 'Todo'}</button>)}</div>}
@@ -123,18 +125,18 @@ function Categoria({ g }) {
 
 function Tipo({ k }) {
   const T = D.tipos[k], todos = ofertas(k).length ? tamanos(k) : [], [cual, elegir] = useState(null);
-  if (!todos.length) return <><h1>{T.n}</h1><SinTienda /></>;
+  if (!todos.length) return <><h1>{T.n}</h1><Pago /><SinTienda f={p => p.k === k} /></>;
   // Un botón para los seis tamaños más comunes; los demás van juntos, y los sacos y cajas aparte.
   const u = usual(k), comunes = todos.filter(t => !t.grande && t !== u && t.o.length > 1).sort((a, b) => b.v - a.v || b.o.length - a.o.length).slice(0, 5), sueltos = todos.filter(t => !t.grande && t !== u && !comunes.includes(t)), grandes = todos.filter(t => t.grande && t !== u);
   const juntar = (n, x) => x.length ? [{ n, o: x.flatMap(t => t.o).sort((a, b) => a.c - b.c || a.e - b.e), mezcla: true }] : [];
   const botones = [...todos.filter(t => t === u || comunes.includes(t)), ...juntar('Otros tamaños', sueltos), ...juntar('Sacos y cajas', grandes)];
   const t = botones.find(b => b.n === cual) || u, p = t.o[0], c = !t.mezcla && cambio(p);
   const tiendas = t.mezcla ? [] : t.o.filter((x, i) => t.o.findIndex(y => y.t === x.t) === i);
-  return <><h1>{T.n}</h1>{botones.length > 1 && <><p>¿De qué tamaño lo quieres?</p><div class="chips" role="group" aria-label="Tamaño">{botones.map(b => <button key={b.n} aria-pressed={b === t || b.n === t.n} onClick={() => elegir(b.n)}>{b.n}</button>)}</div></>}
+  return <><h1>{T.n}</h1><Pago />{botones.length > 1 && <><p>¿De qué tamaño lo quieres?</p><div class="chips" role="group" aria-label="Tamaño">{botones.map(b => <button key={b.n} aria-pressed={b === t || b.n === t.n} onClick={() => elegir(b.n)}>{b.n}</button>)}</div></>}
     {t.mezcla ? <><h2>{t.n}</h2><p>Van del más pequeño al más grande. Cada uno trae una cantidad distinta: fíjate en cuánto trae antes de comparar.</p></> : <>
       <h2>{T.n}, {t.n}</h2><ul class="comparas una"><Comparacion k={k} t={t} solo /></ul>
       {tiendas.length > 1 && <><h2>¿Quién lo vende más barato?</h2><Barras filas={tiendas.slice(0, 8).map(x => [D.tiendas[x.t].n, x.e, `#/x/${x.id}`, x.v])} /></>}
-      {c && <><h2>¿Ha subido o bajado el más barato?</h2><p>{c.t}.</p><Linea key={p.id} pts={linea(p)} /></>}
+      {c && <><h2>¿Ha subido o bajado el más barato?</h2><p>{c.t}.</p><Linea key={p.id} pts={linea(p)} m={mon(p)} /></>}
       <h2>Todas las ofertas de {t.n}</h2></>}
     <Rejilla key={t.n} o={t.o} /></>;
 }
@@ -146,12 +148,12 @@ function Producto({ id }) {
   const j = juicio(p), c = cambio(p), f = D.tiendas[p.t].f, pts = linea(p), t = tamano(p);
   const otra = t && t.o.find(x => x.t !== p.t), dif = otra && otra.e - p.e;
   return <><div class="ficha"><Foto key={id} p={p} grande /><div>
-    <h1>{p.v}</h1><p class="gran">{dinero(p.e)}</p>{p.k && <p class="cuenta">Trae <b>{mide(p)}</b>. Ese es el precio completo.</p>}
+    <h1>{p.v}</h1><p class="gran">{precio(p)}</p><p class="nota">{enDolares(p) ? `Se paga en euros. ${enDolares(p)}.` : grupo(p) === 'CUP' ? 'Se paga en pesos cubanos.' : 'Se paga en dólares.'}</p>{p.k && <p class="cuenta">Trae <b>{mide(p)}</b>. Ese es el precio completo.</p>}
     {j && <p class="dictamen"><Sello j={j} /> {j.d}</p>}
-    {otra && Math.abs(dif) * tasa() >= .01 && <p>En {D.tiendas[otra.t].n}, el más barato de {t.n} cuesta <a href={`#/x/${otra.id}`}>{dinero(Math.abs(dif))} {dif > 0 ? 'más' : 'menos'}</a>.</p>}
+    {otra && Math.abs(dif) * tasa(S.pago) >= .01 && <p>En {D.tiendas[otra.t].n}, el más barato de {t.n} cuesta <a href={`#/x/${otra.id}`}>{dinero(Math.abs(dif))} {dif > 0 ? 'más' : 'menos'}</a>.</p>}
     <h2>Contactar a {D.tiendas[p.t].n}</h2><Contacto t={p.t} p={p} />
     <p class="nota">Precio revisado el {fecha(f)}. Llega a {p.p.map(x => D.provincias[x]).join(', ') || 'donde indique la tienda'}.</p></div></div>
-    <h2>¿Ha subido o bajado?</h2>{pts.length > 1 ? <><p>{c.t}.</p><Linea key={id} pts={pts} /></> : <p>No ha cambiado desde que lo anotamos.</p>}
+    <h2>¿Ha subido o bajado?</h2>{pts.length > 1 ? <><p>{c.t}.</p><Linea key={id} pts={pts} m={mon(p)} /></> : <p>No ha cambiado desde que lo anotamos.</p>}
     {t && t.o.length > 1 && <><h2>Otros de {t.n}, del más barato al más caro</h2><ul class="carril" tabindex="0" aria-label={`Otros de ${t.n}`}>{t.o.filter(x => x !== p).slice(0, 12).map(x => <Tarjeta key={x.id} p={x} />)}</ul></>}</>;
 }
 
@@ -171,9 +173,9 @@ function Siguiendo() {
 }
 
 function Buscar({ q }) {
-  const pal = plano(q).split(/\s+/).filter(Boolean), r = pal.length ? visibles().filter(p => pal.every(w => p.b.includes(w))).sort((a, b) => (juicio(a)?.x ?? 9) - (juicio(b)?.x ?? 9) || a.e - b.e) : [];
+  const pal = plano(q).split(/\s+/).filter(Boolean), va = p => pal.every(w => p.b.includes(w)), otras = pal.length ? conOtraMoneda().filter(va).length : 0, r = pal.length ? visibles().filter(va).sort((a, b) => (juicio(a)?.x ?? 9) - (juicio(b)?.x ?? 9) || a.e - b.e) : [];
   if (q.trim().length < 2) return <><h1>¿Qué buscas?</h1><Categorias /></>;
-  return r.length ? <><h1>{r.length} {r.length === 1 ? 'resultado' : 'resultados'} para «{q.trim()}»</h1><Rejilla key={q} o={r} /></> : <div class="vacio"><h1>No hay «{q.trim()}» en {provincia()}</h1><p>Prueba con otra palabra o cambia la provincia.</p><button class="boton si" onClick={abrirAjustes}>Cambiar provincia o tiendas</button></div>;
+  return r.length ? <><h1>{r.length} {r.length === 1 ? 'resultado' : 'resultados'} para «{q.trim()}» {S.pago === 'CUP' ? 'en CUP' : 'en dólares o euros'}</h1><OtraMoneda n={otras} /><Rejilla key={q + S.pago} o={r} /></> : <div class="vacio"><h1>No hay «{q.trim()}» en {provincia()}</h1><p>{otras ? 'Pero sí hay en otra moneda.' : 'Prueba con otra palabra o cambia la provincia.'}</p><OtraMoneda n={otras} /><button class="boton si" onClick={abrirAjustes}>Cambiar provincia o tiendas</button></div>;
 }
 
 // --- Ajustes y avisos ---
@@ -186,7 +188,7 @@ function Ajustes() {
   abrirAjustes = () => r.current.showModal();
   return <dialog ref={r} aria-labelledby="ta" onClick={e => e.target === r.current && r.current.close()}><div>
     <div class="cabeza"><h2 id="ta">Ajustes</h2><button class="redondo" aria-label="Cerrar" onClick={() => r.current.close()}><Icono n="cerrar" /></button></div>
-    <Lugar /><Opciones n="Moneda" v={S.mon} f={v => poner('mon', v)} o={[['USD', 'USD'], ['EUR', 'EUR'], ['CUP', 'CUP']]} /><Tiendas />
+    <Lugar /><Pago /><Tiendas />
     <Opciones n="Tema" v={S.tema} f={v => poner('tema', v)} o={[['auto', 'Automático'], ['claro', 'Claro'], ['oscuro', 'Oscuro']]} />
     <label class="check"><input type="checkbox" checked={!S.fotos} onChange={e => poner('fotos', !e.target.checked)} />Ahorrar datos: no cargar fotos</label>
     <p class="nota">¿Se fue la luz? El tema oscuro gasta menos batería en muchos teléfonos, y lo último que viste sigue aquí sin conexión.</p></div></dialog>;
@@ -223,7 +225,7 @@ function App() {
     {dias >= 2 && <p class="viejo" role="status">Estos precios son de hace {dias} días. Conéctate para ver los de hoy.</p>}
     <div class="marco">
       <aside aria-label="Categorías y filtros"><nav><ul>{Object.entries(D.categorias).map(([k, t]) => <li key={k}><a href={`#/c/${k}`} style={{ '--tono': tono(k) }} aria-current={v === 'c' && a === k ? 'page' : null}><Dibujo g={k} />{t}</a></li>)}</ul></nav><Lugar /><Tiendas /></aside>
-      <main ref={main} tabindex="-1">{pantalla}<footer><p>Unas tiendas cobran en euros y otras en dólares. Para compararlas usamos 1 € = ${D.tasas.usd_por_eur.toFixed(2)} y 1 € = {D.tasas.cup_por_eur} CUP en el mercado informal ({fecha(D.tasas.fecha_cup)}).</p><p>CubaComida reúne y compara precios. El trato es directo entre tú y quien vende. Contamos las visitas sin cookies y sin saber quién eres.</p></footer></main>
+      <main ref={main} tabindex="-1">{pantalla}<footer><p>Cada precio está en la moneda que pide el vendedor. Lo que se paga en CUP se compara aparte. Entre euros y dólares usamos 1 € = ${D.tasas.usd_por_eur.toFixed(2)}.</p><p>CubaComida reúne y compara precios. El trato es directo entre tú y quien vende. Contamos las visitas sin cookies y sin saber quién eres.</p></footer></main>
     </div>
     <nav class="abajo" aria-label="Principal"><ul>{Menu.map(([h, i, t]) => <li key={h}><a href={'#/' + h} aria-current={aqui(h)}><Icono n={i} lleno={aqui(h) && (i === 'inicio' || i === 'seguir')} />{t}</a></li>)}</ul></nav>
     <Aviso /><Ajustes />

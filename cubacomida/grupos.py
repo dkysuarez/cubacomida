@@ -168,28 +168,32 @@ def anadir(d, fuente, ofertas, enlace, hoy):
     for o in ofertas:
         nombre, precio = " ".join(str(o["nombre"]).split())[:120], float(o["precio"])
         if nombre and precio > 0 and o["moneda"] in ("CUP", "USD", "EUR"):
-            nuevas[plano(nombre)] = {"fuente": clave, "nombre": nombre, "precio": precio, "moneda": o["moneda"], "enlace": enlace,
+            nuevas[plano(nombre), o["moneda"]] = {"fuente": clave, "nombre": nombre, "precio": precio, "moneda": o["moneda"], "enlace": enlace,
                                    "fecha": o["fecha"] if re.fullmatch(r"\d{4}-\d\d-\d\d", str(o.get("fecha"))) and o["fecha"] <= hoy else hoy}
     if not nuevas:
         raise ValueError("No hay ninguna oferta marcada.")
     d["fuentes"][clave] = f
-    d["ofertas"] = [o for o in vigentes(d, hoy) if not (o["fuente"] == clave and plano(o["nombre"]) in nuevas)] + list(nuevas.values())
+    d["ofertas"] = [o for o in vigentes(d, hoy) if not (o["fuente"] == clave and (plano(o["nombre"]), o["moneda"]) in nuevas)] + list(nuevas.values())
     return len(nuevas)
 
 
 def sumar(estado, tasas, hoy, d=None):
-    """Mete las ofertas vigentes en el catálogo, cada fuente como una tienda que cobra en CUP."""
+    """Mete las ofertas vigentes en el catálogo, cada fuente como una tienda. "monedas" dice qué ofertas no se cobran en CUP."""
     for clave in [k for k in TIENDAS if k.startswith("g-")]:
         del TIENDAS[clave]
     d = d or leer()
     a_cup = {"CUP": 1, "EUR": tasas["cup_por_eur"], "USD": tasas["cup_por_eur"] / tasas["usd_por_eur"]}
     for o in vigentes(d, hoy):
         f, clave = d["fuentes"][o["fuente"]], o["fuente"]
-        TIENDAS.setdefault(clave, {"nombre": f"{f['nombre']} ({f['donde']})" if f["donde"] != "Otro" else f["nombre"], "base": "", "web": f["enlace"], "moneda": "CUP", "a_eur": 1 / tasas["cup_por_eur"],
+        TIENDAS.setdefault(clave, {"nombre": f"{f['nombre']} ({f['donde']})" if f["donde"] != "Otro" else f["nombre"], "base": "", "web": f["enlace"], "moneda": "CUP", "monedas": {}, "a_eur": 1 / tasas["cup_por_eur"],
                                    "envio": f["envio"], "contacto": {"whatsapp": [f["telefono"]] if f["telefono"] else [], "telefono": f["telefono"]}})
         t = estado["tiendas"].setdefault(clave, {"fecha": "", "productos": []})
         t["fecha"] = max(t["fecha"], o["fecha"])
-        t["productos"].append({"tienda": clave, "id": re.sub(r"[^a-z0-9]+", "-", plano(o["nombre"])).strip("-"), "nombre": o["nombre"],
+        id_ = re.sub(r"[^a-z0-9]+", "-", plano(o["nombre"])).strip("-")
+        if o["moneda"] != "CUP":
+            id_ += "-" + o["moneda"].lower()
+            TIENDAS[clave]["monedas"][id_] = o["moneda"]
+        t["productos"].append({"tienda": clave, "id": id_, "nombre": o["nombre"],
                                "url": o["enlace"] or f["enlace"], "eur": o["precio"] * a_cup[o["moneda"]], "provincias": f["provincias"]})
 
 

@@ -653,6 +653,94 @@
    "moneda": "CUP",
    "enlace": "https://www.facebook.com/groups/1358741501545183/permalink/2425368014882521/",
    "fecha": "2026-12-07"
+  },
+  {
+   "fuente": "g-vendedor-en-centro-habana",
+   "nombre": "Pechuga de pollo deshuesada caja 40 lb",
+   "precio": 95.0,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212939732943327/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-centro-habana",
+   "nombre": "Queso gouda Rücker 3 kg",
+   "precio": 26.0,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212939732943327/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-centro-habana",
+   "nombre": "Pasta de tomate HollandPark 24 x 400 g",
+   "precio": 30.0,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212939732943327/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-centro-habana",
+   "nombre": "Aceite Oro Líquido 12 x 900 ml",
+   "precio": 32.4,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212939732943327/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-centro-habana",
+   "nombre": "Azúcar Magdalena saco 25 kg",
+   "precio": 31.5,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212939732943327/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-centro-habana",
+   "nombre": "Leche entera en polvo Malibú 1 kg",
+   "precio": 5.5,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212939732943327/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-centro-habana",
+   "nombre": "Cerveza Cristal caja de 24 unidades",
+   "precio": 21.5,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212939732943327/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-10-de-octubre",
+   "nombre": "Muslo y contramuslo de pollo caja 40 lb",
+   "precio": 40.0,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212896906280943/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-almacen-guamay",
+   "nombre": "Picadillo de pollo MDM CaseFarms caja 50 lb",
+   "precio": 31.5,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/375478485200043/permalink/1163970446350839/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-arroz-guyanes",
+   "nombre": "Arroz guyanés saco 50 kg",
+   "precio": 53.0,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/677249464488072/permalink/1430941092452235/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-la-habana-vieja",
+   "nombre": "Azúcar blanca Magdalena saco 25 kg",
+   "precio": 32.0,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1337419957513578/permalink/1835987654323470/",
+   "fecha": "2026-12-08"
   }
  ]
 }
