@@ -31,6 +31,8 @@ _PICADILLO = re.compile(r"(?:bandeja de |paquete de |caja de )?(?:picadillo\b|(?
 
 def categoria_de(nombre):
     t = plano(nombre)
+    if re.search(r"\b(?:limpiador\w*|facial\w*|capilar\w*)\b", t):  # "Leche limpiadora facial"
+        return "aseo"
     if re.match(r"(?!mermelada)[a-z ,]+ \+ [a-z]", t) and not _RE["aseo"].search(t):  # "Cerdo + Pollo + Aceite"
         return "combos"
     if _PICADILLO.match(t):
