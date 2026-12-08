@@ -5,6 +5,34 @@
 "productos": [
 {
 "tienda": "tiendahabana",
+"id": "38383",
+"nombre": "CAJA DE PIERNAS DE CERDO SELLADA SIN HUESO Y SIN PIEL 19 KG (3-5 PIERNAS)",
+"url": "https://tiendahabana.com/producto/caja-de-piernas-de-cerdo-sellada-sin-hueso-y-sin-piel-19-kg-3-5-piernas/",
+"eur": 133.9,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/12/grok-image-6fc1186a-367a-4bc3-8621-a379859a831e-e1796763243555.jpg?fit=300%2C307&ssl=1"
+},
+{
+"tienda": "tiendahabana",
+"id": "38380",
+"nombre": "CAJA DE PIERNAS DE CERDO SELLADA SIN HUESO Y SIN PIEL 21 KG (3-5 PIERNAS)",
+"url": "https://tiendahabana.com/producto/caja-de-piernas-de-cerdo-sellada-sin-hueso-y-sin-piel-21-kg-3-5-piernas/",
+"eur": 148.9,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/12/grok-image-6fc1186a-367a-4bc3-8621-a379859a831e-e1796763243555.jpg?fit=300%2C307&ssl=1"
+},
+{
+"tienda": "tiendahabana",
 "id": "38363",
 "nombre": "PIERNA DE CERDO SIN HUESO Y SIN PIEL 3,7 KG – 4,1 KG (PESO MINIMO 8 LB)",
 "url": "https://tiendahabana.com/producto/pierna-de-cerdo-sin-hueso-y-sin-piel-37-kg-41-kg-peso-minimo-8-lb/",
@@ -3782,6 +3810,34 @@
 "cant": 2.2046,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2025/03/arroz-vaporizado-1-kg.webp?fit=300%2C300&ssl=1"
+},
+{
+"tienda": "tiendahabana",
+"id": "28575",
+"nombre": "Leche en Polvo Entera 5 kg VIMA (Uruguay) AMARILLA",
+"url": "https://tiendahabana.com/producto/leche-en-polvo-entera-5-kg-vima-uruguay-amarilla/",
+"eur": 59.9,
+"provincias": [
+"La Habana"
+],
+"tipo": "leche",
+"cant": 11.0231,
+"variable": false,
+"foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2025/03/leche-en-polvo-5-kg.webp?fit=300%2C300&ssl=1"
+},
+{
+"tienda": "tiendahabana",
+"id": "28556",
+"nombre": "Leche en Polvo Entera 1kg VIMA (Uruguay) AMARILLA",
+"url": "https://tiendahabana.com/producto/leche-en-polvo-entera-1kg-vima-uruguay-amarilla/",
+"eur": 12.5,
+"provincias": [
+"La Habana"
+],
+"tipo": "leche",
+"cant": 2.2046,
+"variable": false,
+"foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2025/03/leche-en-polvo-nueva-tienda-habana.webp?fit=300%2C300&ssl=1"
 },
 {
 "tienda": "tiendahabana",
@@ -9174,6 +9230,23 @@
 },
 {
 "tienda": "lafamilyshop",
+"id": "26857",
+"nombre": "Cartón de Huevos (30und)",
+"url": "https://lafamilyshop.com/producto/carton-de-huevos-30und/",
+"eur": 7.2,
+"provincias": [
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Ciego de Ávila"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://lafamilyshop.com/wp-content/uploads/f_huevos-231x231.jpg"
+},
+{
+"tienda": "lafamilyshop",
 "id": "26829",
 "nombre": "Paquetes de Langosta Fresca 4,5-5lb",
 "url": "https://lafamilyshop.com/producto/paquetes-de-langosta-fresca-45-5lb/",
@@ -11069,6 +11142,23 @@
 "cant": null,
 "variable": false,
 "foto": "https://lafamilyshop.com/wp-content/uploads/340-231x231.png"
+},
+{
+"tienda": "lafamilyshop",
+"id": "16315",
+"nombre": "Arroz Premium white 5lb",
+"url": "https://lafamilyshop.com/producto/arroz-premium-white-5lb/",
+"eur": 2.22,
+"provincias": [
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Ciego de Ávila"
+],
+"tipo": "arroz",
+"cant": 5.0,
+"variable": false,
+"foto": "https://lafamilyshop.com/wp-content/uploads/150-1-231x231.png"
 },
 {
 "tienda": "lafamilyshop",
@@ -14023,27 +14113,6 @@
 "cant": 2.2046,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2026/06/Carne-de-res-molida-1Kg-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
-"id": "263563",
-"nombre": "Carne de Res Troceada Columba 1Kg",
-"url": "https://esencialpack.com/producto/carne-de-res-troceada-columba-1kg/",
-"eur": 8.9,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": "res",
-"cant": 2.2046,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/06/Carne-de-res-troceada-Columba-1kg-300x300.jpg"
 },
 {
 "tienda": "esencialpack",
@@ -22072,17 +22141,101 @@
 "productos": [
 {
 "tienda": "mercavana",
-"id": "16126",
-"nombre": "Oferta de cena navideña 1 (para 5 comensales)",
-"url": "https://www.mercavana.com/producto/oferta-de-cena-navidena-1-para-5-comensales/",
-"eur": 60.0,
+"id": "16158",
+"nombre": "Cena navideña (Oferta Especial Personal)",
+"url": "https://www.mercavana.com/producto/cena-navidena-oferta-especial-personal/",
+"eur": 10.37,
 "provincias": [
 "La Habana"
 ],
 "tipo": null,
 "cant": null,
 "variable": false,
-"foto": "https://www.mercavana.com/wp-content/uploads/2026/12/Oferta201-430x532.jpeg"
+"foto": "https://www.mercavana.com/wp-content/uploads/2026/12/Oferta20especial-3-430x537.jpeg"
+},
+{
+"tienda": "mercavana",
+"id": "16151",
+"nombre": "Cena navideña (Oferta 6 para 40 comensales)",
+"url": "https://www.mercavana.com/producto/cena-navidena-oferta-6-para-40-comensales/",
+"eur": 414.78,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://www.mercavana.com/wp-content/uploads/2026/12/Oferta206-4-430x537.jpeg"
+},
+{
+"tienda": "mercavana",
+"id": "16144",
+"nombre": "Cena navideña (Oferta 5 para 25 comensales)",
+"url": "https://www.mercavana.com/producto/cena-navidena-oferta-5-para-25-comensales/",
+"eur": 259.24,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://www.mercavana.com/wp-content/uploads/2026/12/Oferta205-3-430x535.jpeg"
+},
+{
+"tienda": "mercavana",
+"id": "16142",
+"nombre": "Cena navideña (Oferta 4 para 20 comensales)",
+"url": "https://www.mercavana.com/producto/cena-navidena-oferta-4-para-20-comensales/",
+"eur": 207.39,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://www.mercavana.com/wp-content/uploads/2026/12/Oferta204-430x529.jpeg"
+},
+{
+"tienda": "mercavana",
+"id": "16137",
+"nombre": "Cena navideña (Oferta 3 para 15 comensales)",
+"url": "https://www.mercavana.com/producto/cena-navidena-oferta-3-para-15-comensales/",
+"eur": 155.54,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://www.mercavana.com/wp-content/uploads/2026/12/Oferta203-2-430x524.jpeg"
+},
+{
+"tienda": "mercavana",
+"id": "16130",
+"nombre": "Cena navideña (Oferta 2 para 10 comensales)",
+"url": "https://www.mercavana.com/producto/oferta-de-cena-navidena-2-para-10-comensales/",
+"eur": 103.69,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://www.mercavana.com/wp-content/uploads/2026/12/Oferta202-2-430x521.jpeg"
+},
+{
+"tienda": "mercavana",
+"id": "16126",
+"nombre": "Cena navideña (Oferta 1 para 5 comensales)",
+"url": "https://www.mercavana.com/producto/oferta-de-cena-navidena-1-para-5-comensales/",
+"eur": 51.85,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://www.mercavana.com/wp-content/uploads/2026/12/Oferta201-1-430x532.jpeg"
 },
 {
 "tienda": "mercavana",
@@ -27019,34 +27172,6 @@
 },
 {
 "tienda": "superexitus",
-"id": "83896",
-"nombre": "Cazo de Acero Inoxidable 18cm 1700ml – Privilege",
-"url": "https://superexitus.com/producto/cazo-de-acero-inoxidable-18cm-1700ml-privilege/",
-"eur": 6.86,
-"provincias": [
-"La Habana"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://superexitus.com/wp-content/uploads/2026/12/OTF00215-430x430.jpg"
-},
-{
-"tienda": "superexitus",
-"id": "83892",
-"nombre": "Sets 2 Mugs 350ml Brodway – La Mediterranea",
-"url": "https://superexitus.com/producto/sets-2-mugs-350ml-brodway-la-mediterranea/",
-"eur": 2.8,
-"provincias": [
-"La Habana"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://superexitus.com/wp-content/uploads/2026/12/OTF00213-430x430.jpg"
-},
-{
-"tienda": "superexitus",
 "id": "83890",
 "nombre": "Cacerola New Nero Acero Inoxidable 20cm 4L – Quttin",
 "url": "https://superexitus.com/producto/cacerola-new-nero-acero-inoxidable-20cm-4l-quttin/",
@@ -27086,20 +27211,6 @@
 "cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/12/OTF00210-430x430.jpg"
-},
-{
-"tienda": "superexitus",
-"id": "83882",
-"nombre": "Carrito Auxiliar de 3 Niveles con Ruedas – Confortime",
-"url": "https://superexitus.com/producto/carrito-auxiliar-de-3-niveles-con-ruedas-confortime/",
-"eur": 31.97,
-"provincias": [
-"La Habana"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://superexitus.com/wp-content/uploads/2026/12/OTF00209-430x430.jpg"
 },
 {
 "tienda": "superexitus",
@@ -27285,20 +27396,6 @@
 },
 {
 "tienda": "superexitus",
-"id": "83535",
-"nombre": "Yogurt probiótico coágulo sabor coco 1L – Lialy’s",
-"url": "https://superexitus.com/producto/yogurt-probiotico-coagulo-sabor-coco-1l-lialys/",
-"eur": 3.53,
-"provincias": [
-"La Habana"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://superexitus.com/wp-content/uploads/2026/12/AFV05277-430x447.jpeg"
-},
-{
-"tienda": "superexitus",
 "id": "83531",
 "nombre": "Yogurt probiótico coágulo sabor naranja 1L – Lialy’s",
 "url": "https://superexitus.com/producto/yogurt-probiotico-coagulo-sabor-naranja-1l-lialys/",
@@ -27310,20 +27407,6 @@
 "cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/12/AFV05275-430x447.jpeg"
-},
-{
-"tienda": "superexitus",
-"id": "83529",
-"nombre": "Yogurt probiótico coágulo sabor naranja-piña 1L – Lialy’s",
-"url": "https://superexitus.com/producto/yogurt-probiotico-coagulo-sabor-naranja-pina-1l-lialys/",
-"eur": 3.53,
-"provincias": [
-"La Habana"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://superexitus.com/wp-content/uploads/2026/12/AFV05274-430x447.jpeg"
 },
 {
 "tienda": "superexitus",
@@ -27744,6 +27827,20 @@
 "cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/11/AFV05228-430x430.jpg"
+},
+{
+"tienda": "superexitus",
+"id": "80623",
+"nombre": "Galletas sabor Chocolate 36g – Toco",
+"url": "https://superexitus.com/producto/galletas-sabor-chocolate-36g-toco/",
+"eur": 0.4,
+"provincias": [
+"La Habana"
+],
+"tipo": "galleta",
+"cant": 0.0794,
+"variable": false,
+"foto": "https://superexitus.com/wp-content/uploads/2026/11/AFV05223-430x430.jpeg"
 },
 {
 "tienda": "superexitus",
@@ -30558,20 +30655,6 @@
 "cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/04/AFV04719-430x430.jpg"
-},
-{
-"tienda": "superexitus",
-"id": "50853",
-"nombre": "Pañales para Bebé Talla S/1 36u – Fleco",
-"url": "https://superexitus.com/producto/panales-para-bebe-talla-s-1-36u-fleco/",
-"eur": 7.8,
-"provincias": [
-"La Habana"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://superexitus.com/wp-content/uploads/2026/04/AFV04717-430x430.jpg"
 },
 {
 "tienda": "superexitus",
@@ -40296,34 +40379,6 @@
 },
 {
 "tienda": "alawao",
-"id": "829150",
-"nombre": "Extracto de Vainilla 250ml",
-"url": "https://alawao.com/producto/extracto-de-vainilla-250ml/",
-"eur": 1.95,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus",
-"Ciego de Ávila",
-"Camagüey",
-"Las Tunas",
-"Holguín",
-"Granma",
-"Santiago de Cuba",
-"Guantánamo"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://alawao.com/wp-content/uploads/2025/02/cuba-alimentos-restaurantes-viajes-envios-medicina-extracto-vainilla-300x300.png"
-},
-{
-"tienda": "alawao",
 "id": "838052",
 "nombre": "Helado + Jugos + Magdalena + Panetón",
 "url": "https://alawao.com/producto/helado-jugos-magdalena-paneton/",
@@ -42925,6 +42980,34 @@
 "cant": null,
 "variable": false,
 "foto": "https://alawao.com/wp-content/uploads/2025/10/Cuba-alimentos-restaurantes-viajes-envios-medicina-Combo-frutas-selectas-1-300x300.jpg"
+},
+{
+"tienda": "alawao",
+"id": "1146721",
+"nombre": "Ron Havana Club Añejo 3 Años 700ml",
+"url": "https://alawao.com/producto/ron-havana-club-anejo-3-anos-700ml/",
+"eur": 9.95,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus",
+"Ciego de Ávila",
+"Camagüey",
+"Las Tunas",
+"Holguín",
+"Granma",
+"Santiago de Cuba",
+"Guantánamo"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://alawao.com/wp-content/uploads/2025/10/cuba-alimentos-restaurantes-viajes-envios-medicina-anejo-3anos-700ml-300x300.jpg"
 },
 {
 "tienda": "alawao",
