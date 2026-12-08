@@ -35,11 +35,11 @@ jobs:
           git diff --cached --quiet || (git commit -m "Precios del $(date +%F)" && git push)
       - run: python -m cubacomida.construir
       - name: Publicar solo la página terminada en el repositorio público
-        env: # sin estos dos datos, no publica nada
-          DESTINO: ${{ vars.SITIO_REPO }}
+        env: # sin la llave, no publica nada
+          DESTINO: cubacomida/cubacomida.github.io
           LLAVE: ${{ secrets.SITIO_LLAVE }}
         run: |
-          if [ -z "$DESTINO" ] || [ -z "$LLAVE" ]; then echo "Publicación apagada."; exit 0; fi
+          if [ -z "$LLAVE" ]; then echo "Publicación apagada."; exit 0; fi
           umask 077
           printf '%s\n' "$LLAVE" > "$RUNNER_TEMP/llave"
           mkdir -p ~/.ssh && curl -fsS https://api.github.com/meta | jq -r '.ssh_keys[] | "github.com " + .' > ~/.ssh/known_hosts

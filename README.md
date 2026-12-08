@@ -2,7 +2,7 @@
 
 **¿Dónde está más barata la comida hoy?** CubaComida junta los precios de las tiendas online que entregan en Cuba y los compara por libra, litro o huevo. Abre sin VPN y gasta pocos datos.
 
-**Sitio:** https://dkysuarez.github.io/cubacomida/
+**Sitio:** https://cubacomida.github.io/
 
 ![Portada de CubaComida con la comida básica y los buenos precios del día](docs/captura.png)
 
