@@ -84,7 +84,7 @@ TIENDAS = {
     "mercazon": {
         "nombre": "Mercazón", "enlace": "/es/product/{i}", "base": "https://mercazon.com", "moneda": "USD", "manual": True, "barato": True,
         "provincias": PROVINCIAS[:15],
-        "envio": "La entrega se paga aparte: 5 $ en La Habana, 7 $ en Artemisa y Mayabeque, 10 $ en las otras capitales de provincia y 20 $ en los municipios.",
+        "envio": "La entrega se paga aparte: $5 en La Habana, $7 en Artemisa y Mayabeque, $10 en las otras capitales de provincia y $20 en los municipios.",
         "contacto": {"whatsapp": [], "telefono": ""},
     },
     "supermarket23": {

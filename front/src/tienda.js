@@ -34,19 +34,32 @@ const bonito = n => n.replace(/[⭐❤️💛]/gu, '').replace(/[A-ZÁÉÍÓÚÑ
   i && /^(DE|DEL|CON|SIN|EN|Y|LA|EL|LOS|LAS|PARA|POR|KG|GR|ML|LB|LBS|CL|OZ|UND|UNDS|NI|AL)$/.test(w) ? w.toLowerCase() : w === 'MDM' ? w : w[0] + w.slice(1).toLowerCase()).replace(/\s+/g, ' ').trim();
 
 export const UN = { lb: 'libra', l: 'litro', ud: 'huevo', rollo: 'rollo' };
-export const un = k => UN[D.tipos[k].u];
-export const cant = (k, n) => `${+n.toFixed(2)} ${{ lb: 'lb', l: n === 1 ? 'litro' : 'litros', ud: 'huevos', rollo: 'rollos' }[D.tipos[k].u]}`;
+// La pasta dental se compara por tubo de 100 ml, no por litro.
+const chico = k => D.tipos[k].u === 'l' && D.tipos[k].q <= .1;
+export const un = k => chico(k) ? '100 ml' : UN[D.tipos[k].u];
 export const tasa = () => S.mon === 'CUP' ? D.tasas.cup_por_eur : S.mon === 'USD' ? D.tasas.usd_por_eur : 1;
 export const dinero = e => { const v = e * tasa(); return S.mon === 'CUP' ? Math.round(v).toLocaleString('es-CU') + ' CUP' : S.mon === 'USD' ? '$' + v.toFixed(2) : v.toFixed(2) + ' €' };
 export const fecha = f => new Date(f + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long' });
 export const provincia = () => D.provincias[S.prov];
-export const por = p => p.e / p.c;
+export const por = p => p.e / p.c * (chico(p.k) ? .1 : 1);
 
 let mem = {};
 const limpiarMemoria = () => { mem = {} };
 const recordar = (k, f) => mem[k] ??= f();
 export const visibles = () => recordar('v', () => D.productos.filter(p => p.p.includes(S.prov) && !S.fuera.includes(p.t)));
-export const ofertas = k => recordar('o' + k, () => visibles().filter(p => p.k === k).sort((a, b) => por(a) - por(b)));
+const grupos = () => recordar('g', () => {
+  const g = {};
+  for (const p of visibles()) if (p.k) (g[p.k] ??= []).push(p);
+  for (const k in g) g[k].sort((a, b) => por(a) - por(b) || a.e - b.e);
+  return g;
+});
+export const ofertas = k => grupos()[k] || [];
+// Los tipos de una categoría: cada tipo va donde está la mayoría de sus productos.
+export const tiposDe = g => Object.keys(D.tipos).filter(k => { const o = ofertas(k); return o.length && o.filter(p => p.g === g).length * 2 > o.length }).sort((a, b) => ofertas(b).length - ofertas(a).length);
+export const resumen = k => recordar('r' + k, () => { // lo más barato, el promedio y lo más caro
+  const o = ofertas(k), prom = o.reduce((s, p) => s + por(p), 0) / o.length;
+  return { o, min: por(o[0]), prom, max: por(o[o.length - 1]), tiendas: new Set(o.map(p => p.t)).size, ahorro: Math.round((1 - por(o[0]) / prom) * 100) };
+});
 const media = k => recordar('m' + k, () => { const v = ofertas(k).map(por), n = v.length >> 1; return v.length < 3 ? null : v.length % 2 ? v[n] : (v[n - 1] + v[n]) / 2 });
 
 // "Buen precio" si está 10% o más por debajo de lo normal entre los parecidos; "Está caro" si 15% o más por encima.
@@ -65,19 +78,9 @@ export function cambio(p) {
 }
 export const minimos = k => { // el mejor precio de cada día en las tiendas elegidas
   const t = new Set(ofertas(k).map(p => p.t)), d = {};
-  for (const [f, ti, m] of D.serie[k] || []) if (t.has(ti)) d[f] = Math.min(d[f] ?? Infinity, m);
+  for (const [f, ti, m] of D.serie[k] || []) if (t.has(ti)) d[f] = Math.min(d[f] ?? Infinity, m * (chico(k) ? .1 : 1));
   return Object.entries(d).sort();
 };
-const CANASTA = ['arroz', 'frijol', 'azucar', 'aceite', 'huevo', 'pollo', 'espagueti'];
-export const canasta = () => recordar('c', () => {
-  const ks = CANASTA.filter(k => ofertas(k).length), dias = {};
-  ks.forEach(k => minimos(k).forEach(([f, m]) => (dias[f] ??= []).push(m * D.tipos[k].q)));
-  return { ks, falta: CANASTA.filter(k => !ks.includes(k)), total: ks.reduce((s, k) => s + comprar(k, D.tipos[k].q), 0), pts: Object.entries(dias).filter(([, v]) => v.length === ks.length).map(([f, v]) => [f, v.reduce((a, b) => a + b)]).sort() };
-});
-
-// Lo que cuesta de verdad juntar q libras: paquetes enteros. El margen hace que 4 lb y 2 kg cuenten como lo mismo.
-export const comprar = (k, q) => Math.min(...ofertas(k).map(p => Math.max(1, Math.ceil(q / p.c - .03)) * p.e));
-
 // --- Contacto ---
 // La misma regla que enlace() en construir.py.
 const guiones = n => plano(n).replace(/[×–—]/g, c => c === '×' ? 'x' : '-').replace(/[^a-z0-9\s-]/g, '').replace(/[\s-]+/g, '-').replace(/^-|-$/g, '');
