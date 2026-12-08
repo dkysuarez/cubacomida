@@ -1,0 +1,50 @@
+{
+ "fuentes": {
+  "g-vendedor-en-playa": {
+   "nombre": "Vendedor en Playa",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/3326796084214912/permalink/4910201855874319/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Recogida en Playa. Domicilio por un costo adicional. Vende por libras y por piezas completas.",
+   "telefono": ""
+  },
+  "g-vendedor-en-el-cerro": {
+   "nombre": "Vendedor en el Cerro",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/3326796084214912/permalink/4910079395886565/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Recogida en el Cerro. Mensajería por un costo adicional. Sabores: naranja piña, chocolate y fresa.",
+   "telefono": ""
+  }
+ },
+ "ofertas": [
+  {
+   "fuente": "g-vendedor-en-playa",
+   "nombre": "Lomo de cerdo deshuesado (1 lb)",
+   "precio": 2200.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/3326796084214912/permalink/4910201855874319/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-el-cerro",
+   "nombre": "Tina de helado Vida Láctea 3 L",
+   "precio": 6000.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/3326796084214912/permalink/4910079395886565/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-el-cerro",
+   "nombre": "Tina de helado Vida Láctea 4 L",
+   "precio": 6500.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/3326796084214912/permalink/4910079395886565/",
+   "fecha": "2026-12-08"
+  }
+ ]
+}
