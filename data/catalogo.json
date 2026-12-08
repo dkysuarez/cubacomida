@@ -22072,6 +22072,20 @@
 "productos": [
 {
 "tienda": "mercavana",
+"id": "16126",
+"nombre": "Oferta de cena navideña 1 (para 5 comensales)",
+"url": "https://www.mercavana.com/producto/oferta-de-cena-navidena-1-para-5-comensales/",
+"eur": 60.0,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://www.mercavana.com/wp-content/uploads/2026/12/Oferta201-430x532.jpeg"
+},
+{
+"tienda": "mercavana",
 "id": "16121",
 "nombre": "Vino blanco Rioja Tremendus (750 ml)",
 "url": "https://www.mercavana.com/producto/vino-blanco-rioja-tremendus-750-ml/",
