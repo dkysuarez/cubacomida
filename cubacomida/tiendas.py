@@ -55,6 +55,12 @@ TIENDAS = {
         "envio": "La tienda anuncia entrega gratis en La Habana.",
         "contacto": {"whatsapp": ["5359863840"], "telefono": "5359863840", "correo": "hola@superexitus.com"},
     },
+    "propersa": {
+        "nombre": "Propersa", "base": "https://propersa.com", "moneda": "USD",
+        "provincias": ["La Habana"],
+        "envio": "Entrega a domicilio según el municipio: el costo sale antes de confirmar. También puedes recoger en Calle H #555, entre 23 y 25, Plaza.",
+        "contacto": {"whatsapp": [], "telefono": "", "correo": "contact@propersa.com"},
+    },
     "alawao": {
         "nombre": "Alawao", "base": "https://alawao.com", "moneda": "USD",
         "provincias": PROVINCIAS[:-1],  # todas menos la Isla de la Juventud

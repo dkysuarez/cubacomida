@@ -1,4 +1,7 @@
-"""Ofertas de Facebook, WhatsApp y Telegram: tú pegas el texto, revisas y guardas.
+"""Ofertas de Facebook, WhatsApp y Telegram: tú traes el texto, revisas y guardas.
+
+WhatsApp: en el grupo, Más > Exportar chat > Sin archivos, y abres aquí ese .txt. Lee los últimos 7 días.
+Facebook: en el grupo, Ctrl + A y Ctrl + C, y lo pegas aquí. Salen todas las ofertas que se veían.
 
 Uso: python -m cubacomida.grupos     (abre http://localhost:8001, solo en tu PC)
 
@@ -60,6 +63,12 @@ def ofertas_en(texto, moneda="CUP"):
         linea = "".join(" " if unicodedata.category(c) in ("So", "Sk", "Cf", "Mn", "Co") else c for c in unicodedata.normalize("NFC", linea))
         linea = re.sub(r"(?:\+?\s*53[\s-]?)?\b[5-7]\d{3}[\s-]?\d{4}\b|https?://\S+|[*_~]", " ", linea)  # ni teléfonos ni enlaces
         linea = re.sub(r"\s+", " ", linea).strip(" -•·.>→:")
+        trozos = re.split(r"[,;]\s+(?=[^\W\d])", linea)  # "huevos a 4200, leche 1 kg 5500" son dos ofertas
+        if len(trozos) > 1:
+            varias = [ofertas_en(t, moneda) for t in trozos]
+            if all(varias):
+                salida += [o for v in varias for o in v]
+                continue
         hallados = []
         for m in _PRECIO.finditer(linea):
             signo = plano(m[4] or m[1] or "")
@@ -84,6 +93,41 @@ def ofertas_en(texto, moneda="CUP"):
             nombre += " (30 huevos)"
         salida.append({"nombre": nombre[:1].upper() + nombre[1:], "precio": valor, "moneda": mon})
     return salida
+
+
+_MENSAJE = re.compile(r"^\u200e?\[?(\d{1,2})/(\d{1,2})/(\d{2,4}),? (\d{1,2}:\d{2}(?::\d{2})?(?:\s?[ap]\.?\s?m\.?)?)\]?(?: -)? (?:[^:\n]{1,60}: )?(.*)$", re.I)
+
+
+def del_chat(texto, hoy):
+    """Un chat exportado de WhatsApp: {fecha: texto} de los últimos días, sin el nombre de quien escribió.
+    Si no es un chat, todo el texto es de hoy."""
+    texto = texto.replace("\u202f", " ").replace("\xa0", " ")
+    limite, fecha, dias = (date.fromisoformat(hoy) - timedelta(days=DIAS)).isoformat(), None, {}
+    if not any(_MENSAJE.match(x) for x in texto.splitlines()):
+        return {hoy: texto}
+    for linea in texto.splitlines():
+        m = _MENSAJE.match(linea)
+        if m:
+            try:
+                fecha = date(int(m[3]) + (2000 if len(m[3]) == 2 else 0), int(m[2]), int(m[1])).isoformat()
+            except ValueError:  # teléfono en inglés: mes/día
+                fecha = None
+            linea = m[5]
+        if fecha and limite <= fecha <= hoy:
+            dias[fecha] = dias.get(fecha, "") + linea + "\n"
+    return dias
+
+
+def revisar(texto, moneda, hoy):
+    """Las ofertas del texto. Si una se repite, queda la más reciente; el mismo día, la más barata."""
+    mejor = {}
+    for fecha, t in sorted(del_chat(texto, hoy).items()):
+        for o in ofertas_en(t, moneda):
+            k = plano(o["nombre"])
+            antes = mejor.get(k)
+            if not antes or antes["fecha"] < fecha or (antes["moneda"] == o["moneda"] and o["precio"] < antes["precio"]):
+                mejor[k] = {**o, "fecha": fecha, "nota": explicar(o["nombre"], o["precio"])}
+    return sorted(mejor.values(), key=lambda o: ("No parece" in o["nota"], "Sin comparar" in o["nota"], plano(o["nombre"])))
 
 
 def explicar(nombre, precio):
@@ -124,7 +168,8 @@ def anadir(d, fuente, ofertas, enlace, hoy):
     for o in ofertas:
         nombre, precio = " ".join(str(o["nombre"]).split())[:120], float(o["precio"])
         if nombre and precio > 0 and o["moneda"] in ("CUP", "USD", "EUR"):
-            nuevas[plano(nombre)] = {"fuente": clave, "nombre": nombre, "precio": precio, "moneda": o["moneda"], "enlace": enlace, "fecha": hoy}
+            nuevas[plano(nombre)] = {"fuente": clave, "nombre": nombre, "precio": precio, "moneda": o["moneda"], "enlace": enlace,
+                                   "fecha": o["fecha"] if re.fullmatch(r"\d{4}-\d\d-\d\d", str(o.get("fecha"))) and o["fecha"] <= hoy else hoy}
     if not nuevas:
         raise ValueError("No hay ninguna oferta marcada.")
     d["fuentes"][clave] = f
@@ -160,7 +205,7 @@ button{font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:22p
 <label>Enlace del grupo o la página<input id="enlace" placeholder="https://www.facebook.com/groups/..."></label><label>Provincia<select id="prov"></select></label>
 <label>Entrega o recogida<input id="envio" placeholder="Recogida en Centro Habana"></label><label>Teléfono para publicar<input id="telefono" inputmode="tel"></label></div>
 <label class="linea"><input type="checkbox" id="permiso"> El vendedor me dio permiso para publicar su teléfono (sin esto no se guarda)</label>
-<h2>2. Pega la publicación</h2><textarea id="texto" placeholder="Arroz 1 kg 650 cup&#10;Aceite 1 L 1100&#10;Paquete de pollo 10 lb 4500"></textarea>
+<h2>2. Trae las ofertas</h2><p>WhatsApp: en el grupo, Más, Exportar chat, Sin archivos. Abre aquí ese archivo: <input type="file" id="chat" accept=".txt"></p><p>Facebook: en el grupo baja un poco, pulsa Ctrl + A, Ctrl + C, y pégalo aquí.</p><textarea id="texto" placeholder="Arroz 1 kg 650 cup&#10;Aceite 1 L 1100&#10;Paquete de pollo 10 lb 4500"></textarea>
 <div class="dos"><label>Enlace de esta publicación (opcional)<input id="pub"></label><label>Si solo dice $ o nada, es<select id="moneda"><option>CUP<option>USD<option>EUR</select></label></div>
 <button id="revisar">Revisar</button><div id="tabla"></div><h2>Publicadas ahora</h2><div id="lista"></div>
 <script>
@@ -171,11 +216,11 @@ const ver=async()=>{const d=await pedir('/datos');F=d.fuentes;const v=$('ya').va
 if(!$('prov').options.length){$('prov').append(...d.provincias.map(p=>e('option',{selected:p==='La Habana'},p)));$('donde').append(...d.donde.map(p=>e('option',{},p)))}
 $('lista').replaceChildren(...(d.ofertas.length?d.ofertas.map(o=>e('div',{className:'linea'},`${F[o.fuente].nombre}: ${o.nombre}, ${o.precio} ${o.moneda} (${o.fecha})`,e('button',{className:'borrar',onclick:hacer(async()=>{await pedir('/borrar',o);await ver()})},'Quitar'))):['Todavía no hay ninguna.']))};
 $('ya').onchange=()=>{const f=F[$('ya').value]||{nombre:'',donde:'Facebook',enlace:'',provincias:['La Habana'],envio:'',telefono:''};for(const k of['nombre','donde','enlace','envio','telefono'])$(k).value=f[k];$('prov').value=f.provincias[0];$('permiso').checked=!!f.telefono};
-$('revisar').onclick=hacer(async()=>{const o=await pedir('/revisar',{texto:$('texto').value,moneda:$('moneda').value});if(!o.length)throw Error('No encontré precios en ese texto.');
-const filas=o.map(x=>{const a=e('input',{type:'checkbox',checked:!x.nota.startsWith('No parece')}),n=e('input',{value:x.nombre}),p=e('input',{type:'number',step:'any',value:x.precio}),m=e('select',{},...['CUP','USD','EUR'].map(y=>e('option',{selected:y===x.moneda},y))),t=e('td',{},x.nota);
-n.onchange=p.onchange=async()=>{t.textContent=(await pedir('/explicar',{nombre:n.value,precio:+p.value})).nota};return{a,n,p,m,tr:e('tr',{},...[a,n,p,m].map(y=>e('td',{},y)),t)}});
-$('tabla').replaceChildren(e('h2',{},'3. Revisa y guarda'),e('table',{},...filas.map(f=>f.tr)),e('button',{onclick:hacer(async()=>{const r=await pedir('/guardar',{fuente:{nombre:$('nombre').value,donde:$('donde').value,enlace:$('enlace').value,provincias:[$('prov').value],envio:$('envio').value,telefono:$('telefono').value,permiso:$('permiso').checked},enlace:$('pub').value.trim(),
-ofertas:filas.filter(f=>f.a.checked).map(f=>({nombre:f.n.value,precio:+f.p.value,moneda:f.m.value}))});$('tabla').replaceChildren();$('texto').value='';await ver();$('aviso').textContent=`Guardadas ${r.n} ofertas.`;scrollTo(0,0)})},'Guardar las marcadas'))});
+$('revisar').onclick=hacer(async()=>{const o=await pedir('/revisar',{texto:$('chat').files[0]?await $('chat').files[0].text():$('texto').value,moneda:$('moneda').value});if(!o.length)throw Error('No encontré precios en ese texto.');
+const filas=o.map(x=>{const a=e('input',{type:'checkbox',checked:!/^No parece|Sin comparar/.test(x.nota)}),n=e('input',{value:x.nombre}),p=e('input',{type:'number',step:'any',value:x.precio}),m=e('select',{},...['CUP','USD','EUR'].map(y=>e('option',{selected:y===x.moneda},y))),t=e('td',{},x.nota);
+n.onchange=p.onchange=async()=>{t.textContent=(await pedir('/explicar',{nombre:n.value,precio:+p.value})).nota};return{fecha:x.fecha,a,n,p,m,tr:e('tr',{},...[a,n,p,m].map(y=>e('td',{},y)),t)}});
+$('tabla').replaceChildren(e('h2',{},`3. Revisa y guarda (${o.length})`),e('table',{},...filas.map(f=>f.tr)),e('button',{onclick:hacer(async()=>{const r=await pedir('/guardar',{fuente:{nombre:$('nombre').value,donde:$('donde').value,enlace:$('enlace').value,provincias:[$('prov').value],envio:$('envio').value,telefono:$('telefono').value,permiso:$('permiso').checked},enlace:$('pub').value.trim(),
+ofertas:filas.filter(f=>f.a.checked).map(f=>({fecha:f.fecha,nombre:f.n.value,precio:+f.p.value,moneda:f.m.value}))});$('tabla').replaceChildren();$('texto').value=$('chat').value='';await ver();$('aviso').textContent=`Guardadas ${r.n} ofertas.`;scrollTo(0,0)})},'Guardar las marcadas'))});
 hacer(ver)();
 </script></html>"""
 
@@ -205,10 +250,10 @@ class Pagina(BaseHTTPRequestHandler):
         if not self.propia() or self.headers.get("x-cubacomida") != "1":
             return self.responder({"error": "no"}, 403)
         try:
-            x = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length") or 0), 500_000)))
+            x = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length") or 0), 30_000_000)))
             d = leer()
             if self.path == "/revisar":
-                return self.responder([{**o, "nota": explicar(o["nombre"], o["precio"])} for o in ofertas_en(x["texto"], x["moneda"])])
+                return self.responder(revisar(x["texto"], x["moneda"], hoy_cuba()))
             if self.path == "/explicar":
                 return self.responder({"nota": explicar(x["nombre"], x["precio"])})
             if self.path == "/guardar":

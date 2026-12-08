@@ -26,6 +26,18 @@ class Grupos(unittest.TestCase):
                 self.assertEqual(grupos.ofertas_en(linea), [{"nombre": nombre, "precio": precio, "moneda": moneda}])
         self.assertEqual(grupos.ofertas_en("Hola vecinos\nEscribir al 52345678\nAbierto de 9 am a 6 pm\nAceite 5 L"), [])
 
+    def test_dos_ofertas_en_un_renglon(self):
+        r = grupos.ofertas_en("Vendo cartón de huevos a 4200, leche en polvo 1kg 5500\nPollo 10 lb, 7200")
+        self.assertEqual([o["precio"] for o in r], [4200, 5500, 7200])
+
+    def test_chat_de_whatsapp(self):
+        chat = ("1/11/26, 9:00 a. m. - Ana: Arroz 1 kg 500\n6/12/26, 9:15 a.\u202fm. - +53 5 2345678: Hola\nArroz 1 kg 700\nAceite 1 L 2000 cup\n"
+                "8/12/26, 10:15 p. m. - Luis Pérez: Arroz 1 kg 650\nChampú 900\n[8/12/26, 22:20:01] Eva: Café 250 g 1200")
+        r = grupos.revisar(chat, "CUP", "2026-12-08")
+        self.assertEqual({o["nombre"]: (o["precio"], o["fecha"]) for o in r if "No parece" not in o["nota"]},
+                         {"Arroz 1 kg": (650, "2026-12-08"), "Aceite 1 L": (2000, "2026-12-06"), "Café 250 g": (1200, "2026-12-08")})
+        self.assertNotIn("Luis", json.dumps(r, ensure_ascii=False))
+
     def test_telefono_solo_con_permiso(self):
         self.assertEqual(grupos.limpiar_fuente(FUENTE)["telefono"], "")
         self.assertEqual(grupos.limpiar_fuente({**FUENTE, "permiso": True, "telefono": "5555 1234"})["telefono"], "5355551234")
