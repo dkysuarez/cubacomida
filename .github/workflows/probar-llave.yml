@@ -1,0 +1,20 @@
+name: Probar la llave de publicación (no publica nada)
+on: workflow_dispatch
+permissions: {}
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          DESTINO: cubacomida/cubacomida.github.io
+          LLAVE: ${{ secrets.SITIO_LLAVE }}
+        run: |
+          if [ -z "$LLAVE" ]; then echo "RESULTADO: falta SITIO_LLAVE"; exit 0; fi
+          umask 077
+          printf '%s\n' "$LLAVE" > "$RUNNER_TEMP/llave"
+          if ! ssh-keygen -y -P "" -f "$RUNNER_TEMP/llave" > /dev/null 2>&1; then echo "RESULTADO: SITIO_LLAVE no es la llave secreta completa"; exit 0; fi
+          mkdir -p ~/.ssh && curl -fsS https://api.github.com/meta | jq -r '.ssh_keys[] | "github.com " + .' > ~/.ssh/known_hosts
+          git init -q -b main prueba && cd prueba
+          git -c user.name=prueba -c user.email=prueba@example.com commit -q --allow-empty -m prueba
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/llave -o IdentitiesOnly=yes"
+          if git push --dry-run -f "git@github.com:$DESTINO.git" main; then echo "RESULTADO: todo bien, puede publicar"; else echo "RESULTADO: falta la llave pública o el permiso de escritura"; fi
