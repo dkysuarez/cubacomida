@@ -110,8 +110,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "liquido",
-"cant": 5.0,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/12/grok-image-7bf3a9cc-ced0-4d02-9fd5-efdc93aa6119.jpg?fit=300%2C300&ssl=1"
 },
@@ -124,8 +124,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "liquido",
-"cant": 5.0,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/12/grok-image-52a4da81-4a6e-4f00-ad31-41c1e7c847b1.jpg?fit=300%2C300&ssl=1"
 },
@@ -481,6 +481,62 @@
 },
 {
 "tienda": "tiendahabana",
+"id": "38056",
+"nombre": "MEDIO JAMÓN VICKY (peso entre 1,4 y 1,6 lb)",
+"url": "https://tiendahabana.com/producto/medio-jamon-vicky-peso-entre-14-y-16-lb/",
+"eur": 4.2,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/11/grok-image-669845a0-ff3a-43a1-902f-60d22412ed9c.jpg?fit=300%2C300&ssl=1"
+},
+{
+"tienda": "tiendahabana",
+"id": "38053",
+"nombre": "MEDIO SALAMI (peso entre 1,4 y 1,6 lb)",
+"url": "https://tiendahabana.com/producto/medio-salami-peso-entre-14-y-16-lb/",
+"eur": 4.5,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/11/grok-image-9ad5e6ac-0b64-4d4c-b899-dd3c756ebf62.jpg?fit=300%2C300&ssl=1"
+},
+{
+"tienda": "tiendahabana",
+"id": "38052",
+"nombre": "CHORIZO VELA (entre 1,3 LB y 1,5 LB)",
+"url": "https://tiendahabana.com/producto/chorizo-vela-entre-13-lb-y-15-lb/",
+"eur": 5.5,
+"provincias": [
+"La Habana"
+],
+"tipo": "chorizo",
+"cant": 1.3,
+"variable": false,
+"foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/10/grok-image-8c74cada-9960-4816-978d-4e2f7fe28bc3.jpg?fit=300%2C300&ssl=1"
+},
+{
+"tienda": "tiendahabana",
+"id": "38050",
+"nombre": "JAMÓN VICKY BOLA 1,4 – 1,5 lb (sellado al vacío)",
+"url": "https://tiendahabana.com/producto/jamon-vicky-bola-12-14-lb-sellado-al-vacio/",
+"eur": 4.8,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/11/grok-image-339f712e-b1fc-47be-a513-7135c9915330-e1794323949651.jpg?fit=300%2C303&ssl=1"
+},
+{
+"tienda": "tiendahabana",
 "id": "38034",
 "nombre": "Café Tostado y MolidoRAICES 250 g",
 "url": "https://tiendahabana.com/producto/cafe-tostado-y-molidoraices-250-g/",
@@ -492,6 +548,48 @@
 "cant": 0.5512,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/11/cfe0dcb0-9fc5-11f1-aedf-914cb2398c9f-1-e1794247554193.jpg?fit=300%2C300&ssl=1"
+},
+{
+"tienda": "tiendahabana",
+"id": "38011",
+"nombre": "SALAME (peso entre 0.9 y 1 lb)",
+"url": "https://tiendahabana.com/producto/salame-peso-entre-0-9-y-1-lb/",
+"eur": 2.1,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/11/grok-image-a03899fa-99b0-4581-98fb-315810510dc6.jpg?fit=300%2C300&ssl=1"
+},
+{
+"tienda": "tiendahabana",
+"id": "38007",
+"nombre": "MORTADELLA (peso entre 0.9 y 1 lb)",
+"url": "https://tiendahabana.com/producto/mortadella-peso-entre-0-9-y-1-lb/",
+"eur": 2.1,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/11/grok-image-c2a7e5be-6e20-49b0-b755-ea6a6ad20e4c.jpg?fit=300%2C300&ssl=1"
+},
+{
+"tienda": "tiendahabana",
+"id": "38006",
+"nombre": "JAMÓN VICKY (peso entre 0,9 y 1 lb)",
+"url": "https://tiendahabana.com/producto/jamon-vicky-peso-entre-09-y-1-lb/",
+"eur": 2.1,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/11/grok-image-548d640b-b21c-4596-91f3-de5043376a9a.jpg?fit=300%2C300&ssl=1"
 },
 {
 "tienda": "tiendahabana",
@@ -621,8 +719,36 @@
 },
 {
 "tienda": "tiendahabana",
+"id": "37794",
+"nombre": "JAMÓN EMBUCHADO 1,7 – 2 lb (sellado al vacío)",
+"url": "https://tiendahabana.com/producto/jamon-embuchado-18-2-lb-sellado-al-vacio/",
+"eur": 9.2,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/10/grok-image-f05f6965-4adc-42d1-b3fd-2fd2c559a354-e1792709979436.jpg?fit=300%2C279&ssl=1"
+},
+{
+"tienda": "tiendahabana",
+"id": "37792",
+"nombre": "JAMÓN AHUMADO 1,2 – 1,5 LB",
+"url": "https://tiendahabana.com/producto/jamon-ahumado-14-15-lb/",
+"eur": 4.5,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/10/grok-image-8c74cada-9960-4816-978d-4e2f7fe28bc3.jpg?fit=300%2C300&ssl=1"
+},
+{
+"tienda": "tiendahabana",
 "id": "37788",
-"nombre": "MUSLOS DE POLLO AHUMADO sellado al vacío (4 muslos) (aprox 1,7 lb)",
+"nombre": "MUSLOS DE POLLO AHUMADO sellado al vacío (4 muslos) (aprox 1,5 -1,7 lb)",
 "url": "https://tiendahabana.com/producto/muslos-de-pollo-ahumado-4-und-aprox-15-lb/",
 "eur": 3.95,
 "provincias": [
@@ -698,8 +824,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "fregar",
-"cant": 5.0,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/10/grok-image-fdb31519-b27b-4d7d-b03e-06c6502a660d.jpg?fit=300%2C344&ssl=1"
 },
@@ -712,8 +838,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "fregar",
-"cant": 10.0,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/10/grok-image-3a4c8105-e4df-4768-8f33-354ae9ff4287-e1792685455152.jpg?fit=300%2C309&ssl=1"
 },
@@ -768,8 +894,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "fregar",
-"cant": 1.0,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/10/imagefr23.jpg?fit=300%2C300&ssl=1"
 },
@@ -936,8 +1062,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "detergente",
-"cant": 0.2205,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/09/grok-image-b717379b-9340-4c19-b6e8-dbc7f2107494.jpg?fit=300%2C390&ssl=1"
 },
@@ -1174,8 +1300,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "papel",
-"cant": 4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/08/1434-e1787918416449.jpg?fit=300%2C301&ssl=1"
 },
@@ -1972,8 +2098,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "detergente",
-"cant": 1.1023,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2025/12/detergente-washo-e1765477544597.webp?fit=300%2C380&ssl=1"
 },
@@ -1986,8 +2112,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "dental",
-"cant": 0.1,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2025/12/d04ebe0305e5194e521fb28fb7fbbb38.webp?fit=300%2C300&ssl=1"
 },
@@ -2042,8 +2168,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.35,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2025/12/2613H-e1765423810184.webp?fit=300%2C319&ssl=1"
 },
@@ -2056,8 +2182,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.35,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2025/12/oj9qqfedq4ci.webp?fit=300%2C300&ssl=1"
 },
@@ -2070,8 +2196,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.35,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2025/12/Websiteupload_563deafb-148b-4509-953d-1be3339b723a_1200x-e1765421214340.webp?fit=300%2C307&ssl=1"
 },
@@ -2084,8 +2210,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.35,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2025/12/palmolive-shampoo-conditioner-hydra-balance-350ml-champu-y-acondicionador-e1765420856233.webp?fit=300%2C309&ssl=1"
 },
@@ -2098,8 +2224,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.35,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2025/12/bdd39ce4775b85514d05e358937ea80938dd61e7-e1765423472534.webp?fit=300%2C298&ssl=1"
 },
@@ -2532,8 +2658,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "piso",
-"cant": 1.5,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2025/10/fregasuelos-floral-saamix-15l-1111111-e1760641945911.webp?fit=300%2C317&ssl=1"
 },
@@ -2756,8 +2882,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "papel",
-"cant": 12,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2025/06/papel-sanitario-bissu.webp?fit=300%2C248&ssl=1"
 },
@@ -2812,8 +2938,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "liquido",
-"cant": 2.0,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2025/06/detergente-kiriko-2-l.webp?fit=300%2C300&ssl=1"
 },
@@ -2826,8 +2952,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "dental",
-"cant": 0.1,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2025/06/crema-dental-coaliment.webp?fit=300%2C300&ssl=1"
 },
@@ -3232,8 +3358,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.37,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2025/04/shampoo-dove-tienda-habana-envio-a-cuba.webp?fit=300%2C300&ssl=1"
 },
@@ -4590,8 +4716,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2024/07/dicora-champu.webp?fit=300%2C300&ssl=1"
 },
@@ -4842,8 +4968,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "gel",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2024/06/41UP5LnjwyL-e1719066202518.webp?fit=300%2C291&ssl=1"
 },
@@ -4856,8 +4982,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "gel",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2024/06/64bfev5sotsv.webp?fit=300%2C300&ssl=1"
 },
@@ -4884,8 +5010,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "gel",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2024/06/84531OriginalImage-pdpFormat-e1719057660599.webp?fit=300%2C314&ssl=1"
 },
@@ -4954,8 +5080,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://tiendahabana.com/wp-content/uploads/2024/06/uxs8WA303715-0-global-e1719015262897-300x314.avif"
 },
@@ -4968,8 +5094,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.8,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2024/06/dicora-uf-shampoo-2in1-pure-fresh-800ml-e1719015050578.webp?fit=300%2C303&ssl=1"
 },
@@ -4982,8 +5108,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.8,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2024/06/61IZYQmxdsS-e1719014387802.webp?fit=300%2C310&ssl=1"
 },
@@ -5220,8 +5346,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "detergente",
-"cant": 0.2205,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2024/03/floral-100-g.webp?fit=300%2C300&ssl=1"
 },
@@ -6298,8 +6424,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "fregar",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2023/09/ENVIO-ALIMENTOS-CUBA-LAVAVAJILLAS44.webp?fit=300%2C300&ssl=1"
 },
@@ -6536,8 +6662,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "detergente",
-"cant": 19.8416,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2023/05/yamix10.webp?fit=300%2C300&ssl=1"
 },
@@ -6550,8 +6676,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "detergente",
-"cant": 1.9842,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2023/05/detergente-en-polvo-tiendahabana-envios-cuba.webp?fit=300%2C300&ssl=1"
 },
@@ -6676,8 +6802,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "piso",
-"cant": 1.5,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2023/04/fregasuelos_colonia_8x1500_ml_kiriko-envio-alimentos-cuba-tienda-habana-e1681632111469.webp?fit=300%2C298&ssl=1"
 },
@@ -6690,8 +6816,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "piso",
-"cant": 1.5,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2023/04/fregasuelos_lavanda_8x1500_ml__kiriko-e1681631965964.webp?fit=300%2C306&ssl=1"
 },
@@ -6746,8 +6872,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "papel",
-"cant": 4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2023/03/papel-higienico-tienda-habana.webp?fit=300%2C232&ssl=1"
 },
@@ -7124,7 +7250,7 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "picadillo",
+"tipo": "picadillo_cerdo",
 "cant": 2.0,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2022/10/picadillo-cerdo-2-libras-tienda-habana.webp?fit=300%2C300&ssl=1"
@@ -7614,8 +7740,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "piso",
-"cant": 1.5,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2022/03/KIRIKO.webp?fit=300%2C300&ssl=1"
 },
@@ -8566,8 +8692,8 @@
 "La Habana",
 "Mayabeque"
 ],
-"tipo": "liquido",
-"cant": 1.0,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://lafamilyshop.com/wp-content/uploads/73-2-231x231.png"
 },
@@ -9024,8 +9150,8 @@
 "Mayabeque",
 "Ciego de Ávila"
 ],
-"tipo": "papel",
-"cant": 4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://lafamilyshop.com/wp-content/uploads/papel_sanitario-231x231.jpg"
 },
@@ -9203,8 +9329,8 @@
 "Artemisa",
 "Mayabeque"
 ],
-"tipo": "gel",
-"cant": 0.236,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://lafamilyshop.com/wp-content/uploads/GEL-DE-DUCHA-DE-MOANA-236ML-231x231.png"
 },
@@ -9233,8 +9359,8 @@
 "Artemisa",
 "Mayabeque"
 ],
-"tipo": "dental",
-"cant": 0.075,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://lafamilyshop.com/wp-content/uploads/COLGATE-BLANQUEADORA-75ML-231x231.png"
 },
@@ -11160,8 +11286,8 @@
 "Mayabeque",
 "Ciego de Ávila"
 ],
-"tipo": "detergente",
-"cant": 1.1023,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://lafamilyshop.com/wp-content/uploads/70-1-231x231.png"
 },
@@ -12279,27 +12405,6 @@
 },
 {
 "tienda": "esencialpack",
-"id": "286079",
-"nombre": "Malta Old Bohemia 330ml",
-"url": "https://esencialpack.com/producto/malta-old-bohemia-330ml/",
-"eur": 0.97,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": "malta",
-"cant": 0.33,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/11/malta-old-bohemia-330ml-4436-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
 "id": "285639",
 "nombre": "Aceite de Soja Abril 1Lt",
 "url": "https://esencialpack.com/producto/aceite-de-soja-abril-1lt/",
@@ -13171,8 +13276,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.6,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2026/09/3940-300x300.jpg"
 },
@@ -13414,8 +13519,8 @@
 "url": "https://esencialpack.com/producto/lomo-de-cerdo-en-filete-3lb-3/",
 "eur": 10.15,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "cerdo",
@@ -13430,8 +13535,8 @@
 "url": "https://esencialpack.com/producto/lomo-de-cerdo-sin-hueso-y-sin-piel-3lb/",
 "eur": 11.7,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "cerdo",
@@ -13446,8 +13551,8 @@
 "url": "https://esencialpack.com/producto/bola-de-res-5lb-2/",
 "eur": 25.95,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "res",
@@ -13462,8 +13567,8 @@
 "url": "https://esencialpack.com/producto/bola-de-res-3lb-2/",
 "eur": 15.65,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "res",
@@ -13478,8 +13583,8 @@
 "url": "https://esencialpack.com/producto/bistec-de-res-premium-3lb-3/",
 "eur": 16.5,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "res",
@@ -13494,8 +13599,8 @@
 "url": "https://esencialpack.com/producto/boliche-de-cerdo-15lb-2/",
 "eur": 41.25,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "cerdo",
@@ -13510,8 +13615,8 @@
 "url": "https://esencialpack.com/producto/chuleta-de-cerdo-3lb-2/",
 "eur": 9.2,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "cerdo",
@@ -13526,8 +13631,8 @@
 "url": "https://esencialpack.com/producto/carne-de-res-molida-plena-500g-2/",
 "eur": 3.65,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "picadillo_res",
@@ -13542,11 +13647,11 @@
 "url": "https://esencialpack.com/producto/carne-de-cerdo-molida-columba-1kg/",
 "eur": 5.85,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "picadillo",
+"tipo": "picadillo_cerdo",
 "cant": 2.2046,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2026/09/Picadillo-de-Cerdo-1kg-300x300.jpg"
@@ -13558,8 +13663,8 @@
 "url": "https://esencialpack.com/producto/carne-de-res-troceada-3lb-4/",
 "eur": 16.3,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "res",
@@ -13574,8 +13679,8 @@
 "url": "https://esencialpack.com/producto/carne-de-res-troceada-columba-1kg-2/",
 "eur": 8.9,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "res",
@@ -13742,6 +13847,48 @@
 },
 {
 "tienda": "esencialpack",
+"id": "273267",
+"nombre": "Combo Merienda Lista",
+"url": "https://esencialpack.com/producto/merienda-lista/",
+"eur": 72.36,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/12/3956-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
+"id": "273263",
+"nombre": "Combo Amanecer Feliz",
+"url": "https://esencialpack.com/producto/amanecer-feliz/",
+"eur": 77.0,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/12/3954-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
 "id": "272552",
 "nombre": "Papel Higiénico Doble Capa Columba 10 Rollos",
 "url": "https://esencialpack.com/producto/papel-higienico-doble-capa-columba-10-rollos/",
@@ -13756,8 +13903,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "papel",
-"cant": 10,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2026/08/3952-2-300x300.jpg"
 },
@@ -13802,6 +13949,27 @@
 "cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2026/07/3921-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
+"id": "265443",
+"nombre": "Combo Sabor Casero",
+"url": "https://esencialpack.com/producto/pack-sabor-casero/",
+"eur": 61.42,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/12/3528-300x300.jpg"
 },
 {
 "tienda": "esencialpack",
@@ -13868,6 +14036,62 @@
 },
 {
 "tienda": "esencialpack",
+"id": "263483",
+"nombre": "Combo Fiesta Dulce",
+"url": "https://esencialpack.com/producto/combo-fiesta-dulce/",
+"eur": 66.69,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/12/3456-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
+"id": "263339",
+"nombre": "Todo listo en un 2×3",
+"url": "https://esencialpack.com/producto/todo-listo-en-un-2x3/",
+"eur": 58.24,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/12/3465-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
+"id": "263330",
+"nombre": "Cena en Familia",
+"url": "https://esencialpack.com/producto/cena-en-familia/",
+"eur": 60.1,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/12/3466-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
 "id": "263326",
 "nombre": "El más Top",
 "url": "https://esencialpack.com/producto/el-mas-top/",
@@ -13886,6 +14110,27 @@
 "cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2026/12/3457-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
+"id": "263204",
+"nombre": "Combo El Impecable",
+"url": "https://esencialpack.com/producto/el-impecable/",
+"eur": 56.95,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/12/3462-300x300.jpg"
 },
 {
 "tienda": "esencialpack",
@@ -13945,8 +14190,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "papel",
-"cant": 4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2026/05/Papel-sanitario-Columba-4-rollo-300x300.jpg"
 },
@@ -14071,7 +14316,7 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "picadillo",
+"tipo": "picadillo_cerdo",
 "cant": 2.2046,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2026/05/Picadillo-de-Cerdo-1kg-300x300.jpg"
@@ -14242,6 +14487,90 @@
 "cant": 0.4409,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2026/04/galletas-Cracker-200g-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
+"id": "259624",
+"nombre": "Combo Premium Variado",
+"url": "https://esencialpack.com/producto/combo-premium-variado/",
+"eur": 75.31,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/12/3289-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
+"id": "259609",
+"nombre": "Combo Hogar Esencial",
+"url": "https://esencialpack.com/producto/combo-hogar-completo-2/",
+"eur": 45.63,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/12/3290-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
+"id": "259607",
+"nombre": "Combo Mesa Llena",
+"url": "https://esencialpack.com/producto/combo-mesa-llena/",
+"eur": 79.72,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/12/3287-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
+"id": "259598",
+"nombre": "Combo De todo un poco",
+"url": "https://esencialpack.com/producto/combo-de-todo-un-poco/",
+"eur": 54.23,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/12/3286-300x300.jpg"
 },
 {
 "tienda": "esencialpack",
@@ -16170,6 +16499,27 @@
 },
 {
 "tienda": "esencialpack",
+"id": "256104",
+"nombre": "Combo Cuidado Infinito",
+"url": "https://esencialpack.com/producto/combo-cuidado-infinito/",
+"eur": 42.32,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/12/2893-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
 "id": "255839",
 "nombre": "Bombillo LED Recargable Columba 20W",
 "url": "https://esencialpack.com/producto/bombillo-led-recargable-columba-20w/",
@@ -16482,8 +16832,8 @@
 "url": "https://esencialpack.com/producto/ron-havana-club-ritual-700ml/",
 "eur": 9.85,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -16498,8 +16848,8 @@
 "url": "https://esencialpack.com/producto/ron-havana-club-cuban-smoky-700ml/",
 "eur": 19.75,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -16514,8 +16864,8 @@
 "url": "https://esencialpack.com/producto/ron-havana-club-anejo-7-anos-700ml/",
 "eur": 15.42,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -16530,8 +16880,8 @@
 "url": "https://esencialpack.com/producto/ron-havana-club-seleccion-de-maestros-700ml/",
 "eur": 35.5,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -16546,8 +16896,8 @@
 "url": "https://esencialpack.com/producto/ron-havana-club-cuban-spiced-700ml/",
 "eur": 12.25,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -16630,8 +16980,8 @@
 "url": "https://esencialpack.com/producto/flan-de-leche-sabor-vainilla-1kg-2/",
 "eur": 5.7,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -16646,8 +16996,8 @@
 "url": "https://esencialpack.com/producto/chorizo-vela-bravo-500g-2/",
 "eur": 8.85,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "chorizo",
@@ -16667,8 +17017,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/02/Champu-Miel-y-Almendra-Doxa-Life400ml-300x300.jpg"
 },
@@ -16684,8 +17034,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/02/Champu-Menta-Doxa-Life-400ml-1-300x300.jpg"
 },
@@ -16701,8 +17051,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/02/Champu-con-Keratina-Doxa-Life-400ml-300x300.jpg"
 },
@@ -16718,8 +17068,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "champu",
-"cant": 0.6,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-Romero-600ml-300x300.jpg"
 },
@@ -16735,8 +17085,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-romero-400ml-300x300.jpg"
 },
@@ -16752,8 +17102,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/02/Champu-con-Extracto-de-Ortiga-Doxa-Life-400ml-300x300.jpg"
 },
@@ -16769,8 +17119,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "champu",
-"cant": 0.6,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-Keratina-600ml-300x300.jpg"
 },
@@ -16786,8 +17136,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-Keratina-400ml-300x300.jpg"
 },
@@ -16803,8 +17153,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "champu",
-"cant": 0.6,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-Biotina-600ml-300x300.jpg"
 },
@@ -16815,12 +17165,12 @@
 "url": "https://esencialpack.com/producto/champu-con-extracto-de-biotina-doxa-400ml-2/",
 "eur": 2.08,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-Biotina-400ml-300x300.jpg"
 },
@@ -16836,8 +17186,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "champu",
-"cant": 0.6,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-Argan-600ml-300x300.jpg"
 },
@@ -16853,8 +17203,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-Argan-400ml-300x300.jpg"
 },
@@ -16870,8 +17220,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "champu",
-"cant": 0.6,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-Aguacate-600ml-300x300.jpg"
 },
@@ -16887,8 +17237,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-Aguacate-400ml-300x300.jpg"
 },
@@ -16904,8 +17254,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/02/Champu-Aloe-Vera-y-Manzanilla-Doxa-Life-400ml-300x300.jpg"
 },
@@ -16950,8 +17300,8 @@
 "url": "https://esencialpack.com/producto/aceite-de-soja-suavit-900ml/",
 "eur": 2.45,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "aceite",
@@ -17416,8 +17766,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-Argan-400ml-300x300.jpg"
 },
@@ -17437,8 +17787,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-romero-400ml-300x300.jpg"
 },
@@ -17458,8 +17808,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-Aguacate-400ml-300x300.jpg"
 },
@@ -17479,8 +17829,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-Keratina-400ml-300x300.jpg"
 },
@@ -17500,8 +17850,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-Biotina-400ml-300x300.jpg"
 },
@@ -17521,8 +17871,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.6,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-Romero-600ml-300x300.jpg"
 },
@@ -17542,8 +17892,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.6,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-Argan-600ml-300x300.jpg"
 },
@@ -17563,8 +17913,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.6,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-Aguacate-600ml-300x300.jpg"
 },
@@ -17584,8 +17934,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.6,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-Keratina-600ml-300x300.jpg"
 },
@@ -17605,8 +17955,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.6,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/08/Champu-Biotina-600ml-300x300.jpg"
 },
@@ -17697,8 +18047,8 @@
 "url": "https://esencialpack.com/producto/edulcorante-gourmet-650-comprimidos/",
 "eur": 2.14,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -17713,8 +18063,8 @@
 "url": "https://esencialpack.com/producto/vodka-destilada-matrioshka-1lt-2/",
 "eur": 4.85,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -17729,8 +18079,8 @@
 "url": "https://esencialpack.com/producto/vino-blanco-el-sotillo-750ml-3/",
 "eur": 2.85,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -17745,8 +18095,8 @@
 "url": "https://esencialpack.com/producto/vainilla-liquida-150ml-2/",
 "eur": 4.25,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -17812,8 +18162,8 @@
 "url": "https://esencialpack.com/producto/solomillo-de-cerdo-3-a-3-5lb-3/",
 "eur": 9.9,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "cerdo",
@@ -17828,8 +18178,8 @@
 "url": "https://esencialpack.com/producto/picadillo-mdm-de-pollo-800g/",
 "eur": 2.8,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "picadillo_mdm",
@@ -17844,8 +18194,8 @@
 "url": "https://esencialpack.com/producto/jamon-rapido-bravo-2kg-2/",
 "eur": 16.5,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -17860,8 +18210,8 @@
 "url": "https://esencialpack.com/producto/carne-de-cerdo-troceada-3lb-3/",
 "eur": 8.6,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "cerdo",
@@ -17876,8 +18226,8 @@
 "url": "https://esencialpack.com/producto/boliche-de-cerdo-5lb/",
 "eur": 15.5,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "cerdo",
@@ -17892,8 +18242,8 @@
 "url": "https://esencialpack.com/producto/boliche-de-cerdo-10lb-3/",
 "eur": 28.3,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "cerdo",
@@ -17908,8 +18258,8 @@
 "url": "https://esencialpack.com/producto/bistec-de-cerdo-3lb/",
 "eur": 8.9,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "cerdo",
@@ -18009,8 +18359,8 @@
 "url": "https://esencialpack.com/producto/mermelada-gourmet-naranja-ext-410g-3/",
 "eur": 2.6,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "mermelada",
@@ -18025,8 +18375,8 @@
 "url": "https://esencialpack.com/producto/mermelada-gourmet-frambuesa-ext-410g-3/",
 "eur": 4.07,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "mermelada",
@@ -18041,8 +18391,8 @@
 "url": "https://esencialpack.com/producto/mermelada-gourmet-arandanos-ext-410g-3/",
 "eur": 3.71,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "mermelada",
@@ -18096,8 +18446,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "gel",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2024/06/Gel-de-Ducha-Vainilla-Instituto-Espanol-750ml-300x300.jpg"
 },
@@ -18113,8 +18463,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "gel",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/06/GELUREA750ML-300x300.jpg"
 },
@@ -18130,8 +18480,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "gel",
-"cant": 0.5,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2024/06/Gel-Linea-Bebe-Instituto-Espanol-500ml-300x300.jpg"
 },
@@ -18147,8 +18497,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "gel",
-"cant": 1.25,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/06/Sales-300x300.jpg"
 },
@@ -18164,8 +18514,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "gel",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2024/06/Gel-de-Ducha-Rosa-Mosqueta-Instituto-Espanol-750ml-300x300.jpg"
 },
@@ -18181,8 +18531,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "gel",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/06/Natura-300x300.jpg"
 },
@@ -18198,8 +18548,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "gel",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2024/06/Gel-de-Ducha-Lactoadvance-Instituto-Espanol-750ml-1-300x300.jpg"
 },
@@ -18215,8 +18565,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "gel",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2024/06/Gel-de-Ducha-Dermo-Instituto-Espanol-750ml-300x300.jpg"
 },
@@ -18232,8 +18582,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "gel",
-"cant": 1.25,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/06/Coco-Gel-300x300.jpg"
 },
@@ -18249,8 +18599,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "gel",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2024/06/Gel-de-Ducha-Avena-Instituto-Espanol-750ml-300x300.jpg"
 },
@@ -18266,8 +18616,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "gel",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/06/Aromaterapia-300x300.jpg"
 },
@@ -18283,8 +18633,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "gel",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2024/06/Gel-de-Ducha-Argan-Instituto-Espanol-750ml-300x300.jpg"
 },
@@ -18300,8 +18650,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "gel",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2024/06/Gel-de-Ducha-Almendras-Instituto-Espanol-750ml-300x300.jpg"
 },
@@ -18414,8 +18764,8 @@
 "url": "https://esencialpack.com/producto/edulcorante-liquido-gourmet-140-ml-2/",
 "eur": 1.76,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -18481,8 +18831,8 @@
 "url": "https://esencialpack.com/producto/caramelo-liquido-cosami-1-2-lt-3/",
 "eur": 5.82,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -18502,8 +18852,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "champu",
-"cant": 0.225,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2024/09/Champu-Pantene-Rizos-225ml-300x300.jpg"
 },
@@ -18519,8 +18869,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "champu",
-"cant": 0.225,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2024/09/Champu-Pantene-Anticaspa-300x300.jpg"
 },
@@ -18536,8 +18886,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "champu",
-"cant": 0.3,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2024/06/Champu-Extra-Suave-Linea-Bebe-Instituto-Espanol-300-ml-300x300.jpg"
 },
@@ -18565,8 +18915,8 @@
 "url": "https://esencialpack.com/producto/arroz-importado-optima-calidad-5lb-2/",
 "eur": 3.65,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "arroz",
@@ -18581,8 +18931,8 @@
 "url": "https://esencialpack.com/producto/arroz-blanco-grano-largo-virshaan-1kg-2/",
 "eur": 1.85,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "arroz",
@@ -18597,8 +18947,8 @@
 "url": "https://esencialpack.com/producto/arroz-blanco-grano-largo-arbel-1kg-2/",
 "eur": 1.99,
 "provincias": [
+"Holguín",
 "Granma",
-"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "arroz",
@@ -19286,8 +19636,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.6,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/02/Champu-Menta-Doxa-Life-600ml-300x300.jpg"
 },
@@ -19307,8 +19657,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.6,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/02/Champu-con-Keratina-Doxa-Life-600ml-300x300.jpg"
 },
@@ -19328,8 +19678,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.6,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/02/Champu-Aloe-Vera-Doxa-Life-600ml-300x300.jpg"
 },
@@ -19349,8 +19699,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/02/Champu-Aloe-Vera-y-Manzanilla-Doxa-Life-400ml-300x300.jpg"
 },
@@ -19370,8 +19720,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/02/Champu-con-Extracto-de-Ortiga-Doxa-Life-400ml-300x300.jpg"
 },
@@ -19391,8 +19741,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/02/Champu-con-Keratina-Doxa-Life-400ml-300x300.jpg"
 },
@@ -19412,8 +19762,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/02/Champu-Menta-Doxa-Life-400ml-1-300x300.jpg"
 },
@@ -19433,8 +19783,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2025/02/Champu-Miel-y-Almendra-Doxa-Life400ml-300x300.jpg"
 },
@@ -19783,8 +20133,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.225,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2024/09/Champu-Pantene-Rizos-225ml-300x300.jpg"
 },
@@ -20140,8 +20490,8 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2024/06/Champu-Suave-Piel-Sana-Instituto-Espanol-750-ml-300x300.jpg"
 },
@@ -21356,6 +21706,27 @@
 },
 {
 "tienda": "esencialpack",
+"id": "49284",
+"nombre": "Combo Desayuno Completo",
+"url": "https://esencialpack.com/producto/combo-dasayuno10-11/",
+"eur": 54.41,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/12/2702-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
 "id": "49255",
 "nombre": "Combo Paraíso",
 "url": "https://esencialpack.com/producto/combo-paraiso/",
@@ -21398,6 +21769,27 @@
 },
 {
 "tienda": "esencialpack",
+"id": "44280",
+"nombre": "Combo Pescado",
+"url": "https://esencialpack.com/producto/combo-pescado/",
+"eur": 85.71,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/12/2745-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
 "id": "43020",
 "nombre": "Bayetas multiusos 6 ud",
 "url": "https://esencialpack.com/producto/bayetas-multiusos-6-ud/",
@@ -21419,6 +21811,27 @@
 },
 {
 "tienda": "esencialpack",
+"id": "42849",
+"nombre": "Combo El Pollero",
+"url": "https://esencialpack.com/producto/combo-caja-de-pollo-acite-queso/",
+"eur": 78.27,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/12/2750-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
 "id": "37017",
 "nombre": "Combo Motivito",
 "url": "https://esencialpack.com/producto/la-habana-combo-fiesta/",
@@ -21430,6 +21843,27 @@
 "cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2026/12/2777-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
+"id": "36418",
+"nombre": "Combo Super Pluss",
+"url": "https://esencialpack.com/producto/la-habana-combo-super-pluss/",
+"eur": 98.55,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/12/2779-300x300.jpg"
 },
 {
 "tienda": "esencialpack",
@@ -21451,6 +21885,20 @@
 "cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2026/12/2782-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
+"id": "34824",
+"nombre": "Combo Tentaciones",
+"url": "https://esencialpack.com/producto/combo-tentaciones/",
+"eur": 59.91,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/12/2785-300x300.jpg"
 },
 {
 "tienda": "esencialpack",
@@ -22614,8 +23062,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://www.mercavana.com/wp-content/uploads/2026/09/Champu20aloe20vera20nuky-430x376.jpg"
 },
@@ -22628,8 +23076,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "detergente",
-"cant": 0.9921,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://www.mercavana.com/wp-content/uploads/2026/09/Omo-430x376.jpg"
 },
@@ -22698,8 +23146,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "papel",
-"cant": 4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://www.mercavana.com/wp-content/uploads/2026/08/Productos20Laura20-202026-08-26T101908.382-430x376.jpg"
 },
@@ -24154,7 +24602,7 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "picadillo",
+"tipo": "picadillo_pollo",
 "cant": 2.0,
 "variable": false,
 "foto": "https://www.mercavana.com/wp-content/uploads/2026/01/picadillo20de20pollo20sabor20jamon-430x491.jpg"
@@ -25106,8 +25554,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "fregar",
-"cant": 5.0,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://www.mercavana.com/wp-content/uploads/2025/02/Lavavajillas-2-430x491.jpg"
 },
@@ -25134,8 +25582,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "gel",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://www.mercavana.com/wp-content/uploads/2025/02/Gel20de20melocoton-1-430x491.jpg"
 },
@@ -25148,8 +25596,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "gel",
-"cant": 0.6,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://www.mercavana.com/wp-content/uploads/2025/02/Gel20de20Bano20Oliva-1-430x491.jpg"
 },
@@ -26268,7 +26716,7 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "picadillo",
+"tipo": "picadillo_pollo",
 "cant": 4.0,
 "variable": false,
 "foto": "https://www.mercavana.com/wp-content/uploads/2024/06/mercavana-producto-picadillo-de-pollo-condimentado-02-430x491.jpg"
@@ -26282,7 +26730,7 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "picadillo",
+"tipo": "picadillo_pollo",
 "cant": 2.0,
 "variable": false,
 "foto": "https://www.mercavana.com/wp-content/uploads/2024/06/mercavana-producto-picadillo-de-pollo-condimentado-01-430x491.jpg"
@@ -26525,8 +26973,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "gel",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/12/HFV01534-430x430.jpg"
 },
@@ -26539,8 +26987,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "gel",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/12/HFV01533-430x430.jpg"
 },
@@ -26553,8 +27001,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "gel",
-"cant": 1.25,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/12/HFV01532-430x430.jpg"
 },
@@ -27127,8 +27575,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "gel",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/11/HFV01529-430x430.jpg"
 },
@@ -27141,8 +27589,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "piso",
-"cant": 1.5,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/11/HFV01528-430x430.jpg"
 },
@@ -27155,8 +27603,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "piso",
-"cant": 1.5,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/11/HFV01527-430x430.jpg"
 },
@@ -27169,8 +27617,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "piso",
-"cant": 1.5,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/11/HFV01526-430x430.jpg"
 },
@@ -27183,8 +27631,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "piso",
-"cant": 1.5,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/11/HFV01525-430x430.jpg"
 },
@@ -27659,8 +28107,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "papel",
-"cant": 4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/10/HFV01510-430x430.jpg"
 },
@@ -27953,8 +28401,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 1.0,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/10/HFV01477-430x430.jpg"
 },
@@ -27967,8 +28415,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/10/HFV01475-430x430.jpg"
 },
@@ -27981,8 +28429,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/10/HFV01472-430x430.jpg"
 },
@@ -28121,8 +28569,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/10/HFV01461-430x430.jpg"
 },
@@ -28625,8 +29073,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/08/HFV00097-430x430.jpg"
 },
@@ -28639,8 +29087,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/08/HFV00096-430x430.jpg"
 },
@@ -28863,8 +29311,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.473,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/06/HFV01260-430x430.jpg"
 },
@@ -28877,8 +29325,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.473,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/06/HFV01259-430x430.jpg"
 },
@@ -28891,8 +29339,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.443,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/06/HFV01257-430x430.jpg"
 },
@@ -28905,8 +29353,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.443,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/06/HFV01256-430x430.jpg"
 },
@@ -28919,8 +29367,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.443,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/06/HFV01255-430x430.jpg"
 },
@@ -28933,8 +29381,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.443,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/06/HFV01254-430x430.jpg"
 },
@@ -29073,8 +29521,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "piso",
-"cant": 1.0,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/04/HFV01231-430x430.jpg"
 },
@@ -29087,8 +29535,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "piso",
-"cant": 1.0,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/04/HFV01230-430x430.jpg"
 },
@@ -29241,8 +29689,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "piso",
-"cant": 1.0,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/04/HFV01233-430x430.jpg"
 },
@@ -29255,8 +29703,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "piso",
-"cant": 1.0,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/04/HFV01232-430x430.jpg"
 },
@@ -29297,8 +29745,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.25,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/04/HFV01218-430x430.jpg"
 },
@@ -29493,8 +29941,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/04/HFV01176-430x430.jpg"
 },
@@ -29507,8 +29955,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "gel",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/04/HFV01174-430x430.jpg"
 },
@@ -29521,8 +29969,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "gel",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/04/HFV01173-430x430.jpg"
 },
@@ -29535,8 +29983,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "gel",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/04/HFV01172-430x430.jpg"
 },
@@ -30802,20 +31250,6 @@
 },
 {
 "tienda": "superexitus",
-"id": "22926",
-"nombre": "Boliche de Res de 5,0Lb Aprox. – Friboi",
-"url": "https://superexitus.com/producto/boliche-de-res-friboi-de-50-lb-aprox/",
-"eur": 28.05,
-"provincias": [
-"La Habana"
-],
-"tipo": "res",
-"cant": 5.0,
-"variable": false,
-"foto": "https://superexitus.com/wp-content/uploads/2025/06/AFV04033-430x430.jpeg"
-},
-{
-"tienda": "superexitus",
 "id": "22907",
 "nombre": "Riñonada de Res de 12.5 a 13.0Lb Aprox. – Friboi",
 "url": "https://superexitus.com/producto/rinonada-de-res-friboi-de-130-lb-aprox/",
@@ -31145,8 +31579,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "champu",
-"cant": 0.4,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2023/06/HFV00093-CHAMPU-ANTICASPA-400-ML-VCK-1-430x430.webp"
 },
@@ -31430,8 +31864,8 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": null,
-"cant": null,
+"tipo": "pollo",
+"cant": 40.0,
 "variable": false,
 "foto": "https://alawao.com/wp-content/uploads/2022/07/uba-alimentos-restaurantes-viajes-envios-medicina-caja-cuartos-pollo-40lbs-300x300.png"
 },
@@ -41594,7 +42028,7 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "picadillo",
+"tipo": "picadillo_cerdo",
 "cant": 0.8818,
 "variable": false,
 "foto": "https://alawao.com/wp-content/uploads/2025/08/cuba-alimentos-restaurantes-viajes-envios-medicina-picadillo-cerdo-300x300.png"
@@ -49938,7 +50372,7 @@
 "Santiago de Cuba",
 "Guantánamo"
 ],
-"tipo": "picadillo",
+"tipo": "picadillo_pollo",
 "cant": 2.0,
 "variable": false,
 "foto": "https://alawao.com/wp-content/uploads/2026/12/picadillo-pollo-300x300.jpg"
@@ -51780,8 +52214,8 @@
 "provincias": [
 "Matanzas"
 ],
-"tipo": "gel",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://wp.lajabalina.com/wp-content/uploads/2021/10/gel-de-bano-y-ducha-500x500.jpg"
 },
@@ -51836,8 +52270,8 @@
 "provincias": [
 "Matanzas"
 ],
-"tipo": "liquido",
-"cant": 0.75,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://wp.lajabalina.com/wp-content/uploads/2022/08/Detergente-1-500x500.jpg"
 },
@@ -51922,8 +52356,8 @@
 "provincias": [
 "Sancti Spíritus"
 ],
-"tipo": null,
-"cant": null,
+"tipo": "pollo",
+"cant": 33.0693,
 "variable": false,
 "foto": "https://wp.lajabalina.com/wp-content/uploads/2020/11/trasero-de-pollo-500x500.jpg"
 },
@@ -53534,7 +53968,7 @@
 "provincias": [
 "Matanzas"
 ],
-"tipo": "picadillo",
+"tipo": "picadillo_pollo",
 "cant": 0.8818,
 "variable": false,
 "foto": "https://wp.lajabalina.com/wp-content/uploads/2021/02/Picadillo-de-Pavo-500x500.jpg"
@@ -54121,8 +54555,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": null,
-"cant": null,
+"tipo": "pollo",
+"cant": 5.0,
 "variable": false,
 "foto": "https://wp.lajabalina.com/wp-content/uploads/2020/10/trasero-de-pollo-500x500.jpg"
 },
@@ -55085,8 +55519,8 @@
 "provincias": [
 "Matanzas"
 ],
-"tipo": "dental",
-"cant": 0.075,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://wp.lajabalina.com/wp-content/uploads/2020/11/Close-up-500x500.jpg"
 },
@@ -55127,8 +55561,8 @@
 "provincias": [
 "Matanzas"
 ],
-"tipo": "detergente",
-"cant": 1.1023,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://wp.lajabalina.com/wp-content/uploads/2020/11/Detergente-500x500.jpg"
 },
@@ -55446,7 +55880,7 @@
 "Cienfuegos",
 "Sancti Spíritus"
 ],
-"tipo": "picadillo",
+"tipo": "picadillo_pollo",
 "cant": 0.8818,
 "variable": false,
 "foto": "https://wp.lajabalina.com/wp-content/uploads/2021/02/Picadillo-de-Pavo-500x500.jpg"
@@ -55564,8 +55998,8 @@
 "Villa Clara",
 "Sancti Spíritus"
 ],
-"tipo": "champu",
-"cant": 0.325,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://wp.lajabalina.com/wp-content/uploads/2020/11/Shampoo-500x500.jpg"
 },
@@ -56007,8 +56441,8 @@
 "Villa Clara",
 "Sancti Spíritus"
 ],
-"tipo": "detergente",
-"cant": 0.496,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://wp.lajabalina.com/wp-content/uploads/2020/11/Detergente-500x500.jpg"
 },
@@ -56725,8 +57159,8 @@
 "Las Tunas",
 "Holguín"
 ],
-"tipo": "champu",
-"cant": 0.33,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://dimelocubano.com/wp-content/uploads/2025/11/Acondicionador-Sedal-agua-de-coco-300x300.webp"
 },
@@ -58353,8 +58787,8 @@
 "Las Tunas",
 "Holguín"
 ],
-"tipo": "detergente",
-"cant": 0.8818,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": ""
 },
@@ -60531,8 +60965,8 @@
 "Las Tunas",
 "Holguín"
 ],
-"tipo": "champu",
-"cant": 0.3,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://dimelocubano.com/wp-content/uploads/2025/11/shampoo-Sedal-de-agua-de-coco-300x300.webp"
 },
@@ -61125,8 +61559,8 @@
 "Las Tunas",
 "Holguín"
 ],
-"tipo": null,
-"cant": null,
+"tipo": "pollo",
+"cant": 10.0,
 "variable": false,
 "foto": "https://dimelocubano.com/wp-content/uploads/2025/11/paquete-de-pollo-10-libras-300x300.webp"
 },
@@ -61411,8 +61845,8 @@
 "Las Tunas",
 "Holguín"
 ],
-"tipo": null,
-"cant": null,
+"tipo": "pollo",
+"cant": 10.0,
 "variable": false,
 "foto": "https://dimelocubano.com/wp-content/uploads/2025/10/paquete-de-pollo-10-libras-300x300.webp"
 },
@@ -61433,8 +61867,8 @@
 "Las Tunas",
 "Holguín"
 ],
-"tipo": null,
-"cant": null,
+"tipo": "pollo",
+"cant": 5.0,
 "variable": false,
 "foto": "https://dimelocubano.com/wp-content/uploads/2025/10/paquete-de-pollo-5-LB-300x300.webp"
 },
@@ -62709,7 +63143,7 @@
 "Las Tunas",
 "Holguín"
 ],
-"tipo": "picadillo",
+"tipo": "picadillo_pollo",
 "cant": 1.0,
 "variable": false,
 "foto": "https://dimelocubano.com/wp-content/uploads/2025/06/picadillo-de-pollo-1lb-matanzas-300x300.webp"
@@ -62731,8 +63165,8 @@
 "Las Tunas",
 "Holguín"
 ],
-"tipo": null,
-"cant": null,
+"tipo": "pollo",
+"cant": 10.0,
 "variable": false,
 "foto": "https://dimelocubano.com/wp-content/uploads/2025/06/paquete-de-pollo-10-libras-para-matanzas-300x300.webp"
 },
@@ -63765,7 +64199,7 @@
 "Las Tunas",
 "Holguín"
 ],
-"tipo": "picadillo",
+"tipo": "picadillo_pollo",
 "cant": 1.1023,
 "variable": false,
 "foto": "https://dimelocubano.com/wp-content/uploads/2025/01/picadillo-de-pollo-500-g-holguin-300x300.webp"
@@ -63787,8 +64221,8 @@
 "Las Tunas",
 "Holguín"
 ],
-"tipo": null,
-"cant": null,
+"tipo": "pollo",
+"cant": 40.0,
 "variable": false,
 "foto": "https://dimelocubano.com/wp-content/uploads/2025/01/caja-de-pollo-de-40lb-holguin-300x300.webp"
 },
@@ -63875,8 +64309,8 @@
 "Las Tunas",
 "Holguín"
 ],
-"tipo": null,
-"cant": null,
+"tipo": "pollo",
+"cant": 10.0,
 "variable": false,
 "foto": "https://dimelocubano.com/wp-content/uploads/2025/01/caja-de-pollo-de-30lb-muslo-y-contramuslo-holguin-300x300.webp"
 },
@@ -63897,8 +64331,8 @@
 "Las Tunas",
 "Holguín"
 ],
-"tipo": null,
-"cant": null,
+"tipo": "pollo",
+"cant": 30.0,
 "variable": false,
 "foto": "https://dimelocubano.com/wp-content/uploads/2025/01/caja-de-pollo-de-30lb-muslo-y-contramuslo-holguin-300x300.webp"
 },
