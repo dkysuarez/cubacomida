@@ -34,19 +34,15 @@ jobs:
           git add data
           git diff --cached --quiet || (git commit -m "Precios del $(date +%F)" && git push)
       - run: python -m cubacomida.construir
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: sitio
-  pagina: # con el repo privado se salta: GitHub gratis solo publica repos públicos
-    needs: precios
-    if: ${{ !github.event.repository.private }}
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
-    steps:
-      - id: pages
-        uses: actions/deploy-pages@v4
+      - name: Publicar solo la página terminada en el repositorio público
+        env: # sin estos dos datos, no publica nada
+          DESTINO: ${{ vars.SITIO_REPO }}
+          LLAVE: ${{ secrets.SITIO_LLAVE }}
+        run: |
+          if [ -z "$DESTINO" ] || [ -z "$LLAVE" ]; then echo "Publicación apagada."; exit 0; fi
+          umask 077
+          printf '%s\n' "$LLAVE" > "$RUNNER_TEMP/llave"
+          mkdir -p ~/.ssh && curl -fsS https://api.github.com/meta | jq -r '.ssh_keys[] | "github.com " + .' > ~/.ssh/known_hosts
+          cd sitio && touch .nojekyll && git init -q -b main && git add -A
+          git -c user.name="CubaComida" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Precios del $(date +%F)"
+          GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/llave -o IdentitiesOnly=yes" git push -qf "git@github.com:$DESTINO.git" main
