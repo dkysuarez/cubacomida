@@ -3,6 +3,7 @@ import { flushSync } from 'preact/compat';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Dibujo, Icono, tono } from './dibujos.jsx';
 import './estilo.css';
+import { contarVisitas } from './visitas.js';
 import { D, S, cambio, cargar, dinero, escribir, fecha, juicio, mide, ofertas, oir, plano, poner, provincia, publicacion, rango, seguir, tamano, tamanos, tasa, telefono, tiposDe, usual, vestir, visibles } from './tienda.js';
 
 // --- Piezas ---
@@ -222,7 +223,7 @@ function App() {
     {dias >= 2 && <p class="viejo" role="status">Estos precios son de hace {dias} días. Conéctate para ver los de hoy.</p>}
     <div class="marco">
       <aside aria-label="Categorías y filtros"><nav><ul>{Object.entries(D.categorias).map(([k, t]) => <li key={k}><a href={`#/c/${k}`} style={{ '--tono': tono(k) }} aria-current={v === 'c' && a === k ? 'page' : null}><Dibujo g={k} />{t}</a></li>)}</ul></nav><Lugar /><Tiendas /></aside>
-      <main ref={main} tabindex="-1">{pantalla}<footer><p>Unas tiendas cobran en euros y otras en dólares. Para compararlas usamos 1 € = ${D.tasas.usd_por_eur.toFixed(2)} y 1 € = {D.tasas.cup_por_eur} CUP en el mercado informal ({fecha(D.tasas.fecha_cup)}).</p><p>CubaComida reúne y compara precios. El trato es directo entre tú y quien vende.</p></footer></main>
+      <main ref={main} tabindex="-1">{pantalla}<footer><p>Unas tiendas cobran en euros y otras en dólares. Para compararlas usamos 1 € = ${D.tasas.usd_por_eur.toFixed(2)} y 1 € = {D.tasas.cup_por_eur} CUP en el mercado informal ({fecha(D.tasas.fecha_cup)}).</p><p>CubaComida reúne y compara precios. El trato es directo entre tú y quien vende. Contamos las visitas sin cookies y sin saber quién eres.</p></footer></main>
     </div>
     <nav class="abajo" aria-label="Principal"><ul>{Menu.map(([h, i, t]) => <li key={h}><a href={'#/' + h} aria-current={aqui(h)}><Icono n={i} lleno={aqui(h) && (i === 'inicio' || i === 'seguir')} />{t}</a></li>)}</ul></nav>
     <Aviso /><Ajustes />
@@ -231,6 +232,6 @@ function App() {
 
 vestir();
 const raiz = document.getElementById('app');
-cargar().then(() => { raiz.textContent = ''; render(<App />, raiz); if (!document.getElementById('datos') && 'serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(async () => { const u = `datos-${S.prov}.json`; await caches.match(u) || setTimeout(fetch, 1500, u) }).catch(() => {}) }) // guarda los precios para verlos sin conexión
+cargar().then(() => { raiz.textContent = ''; render(<App />, raiz); contarVisitas(() => location.hash.startsWith('#/buscar') ? 'Buscar' : document.querySelector('main h1')?.textContent || 'CubaComida', t => D.tiendas[t]?.n || 'Otro'); if (!document.getElementById('datos') && 'serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(async () => { const u = `datos-${S.prov}.json`; await caches.match(u) || setTimeout(fetch, 1500, u) }).catch(() => {}) }) // guarda los precios para verlos sin conexión
  
   .catch(e => { console.error(e); raiz.innerHTML = '<div class="vacio"><h1>No pudimos cargar los precios</h1><p>Revisa la conexión y recarga la página.</p></div>' });
