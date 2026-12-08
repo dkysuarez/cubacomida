@@ -39,7 +39,8 @@ const bonito = n => n.replace(/[⭐❤️💛]/gu, '').replace(/[A-ZÁÉÍÓÚÑ
 export const mon = p => p.m || D.tiendas[p.t].m;
 export const grupo = p => mon(p) === 'CUP' ? 'CUP' : 'USD';
 export const tasa = m => m === 'CUP' ? D.tasas.cup_por_eur : m === 'USD' ? D.tasas.usd_por_eur : 1;
-export const dinero = (e, m = S.pago) => { const v = e * tasa(m); return m === 'CUP' ? Math.round(v).toLocaleString('es-CU') + ' CUP' : m === 'USD' ? '$' + v.toFixed(2) : v.toFixed(2) + ' €' };
+// Nunca "$": en Cuba también quiere decir pesos.
+export const dinero = (e, m = S.pago) => { const v = e * tasa(m); return m === 'CUP' ? Math.round(v).toLocaleString('es-CU') + ' CUP' : m === 'USD' ? v.toFixed(2) + ' USD' : v.toFixed(2) + ' EUR' };
 export const precio = p => dinero(p.e, mon(p)); // lo que pide el vendedor, en su moneda
 export const enDolares = p => mon(p) === 'EUR' ? `Son ${dinero(p.e, 'USD')}` : '';
 export const fecha = f => new Date(f + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long' });

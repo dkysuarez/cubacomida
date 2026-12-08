@@ -85,7 +85,7 @@ function Comparacion({ k, t = usual(k), solo }) { // barato, promedio y caro de 
   return <li class="compara">
     {!solo && <a class="cab" href={`#/p/${k}`}><Dibujo g={p.g} /><h3>{T}, {t.n}</h3></a>}
     <p class="nota">{o.length === 1 ? 'Una sola oferta' : `${o.length} ofertas`}{t.v > 1 ? ` de ${t.v} vendedores` : ` de ${D.tiendas[p.t].n}`}, {rango(t)}.</p>
-    {filas.length > 0 && <ul class="tres" style={{ '--pv': S.pago === 'CUP' ? '116px' : '68px' }}>{filas.map(([n, e, c]) => <li key={c} class={c}><span>{n}</span><i><s style={{ '--w': e / max }} /></i><b>{dinero(e)}</b></li>)}</ul>}
+    {filas.length > 0 && <ul class="tres" style={{ '--pv': S.pago === 'CUP' ? '116px' : '100px' }}>{filas.map(([n, e, c]) => <li key={c} class={c}><span>{n}</span><i><s style={{ '--w': e / max }} /></i><b>{dinero(e)}</b></li>)}</ul>}
     <a class="gana-ya" href={`#/x/${p.id}`}><span><em>{o.length > 1 ? 'El más barato' : 'La única oferta que tenemos'}</em>{p.v}<small>{D.tiendas[p.t].n}</small></span><b><em>Pagas</em>{precio(p)}{enDolares(p) && <small>{enDolares(p)}</small>}</b></a>
     {!solo && ofertas(k).length > 1 && <a class="todos" href={`#/p/${k}`}>{tamanos(k).length > 1 ? 'Ver más ofertas y otros tamaños' : 'Ver más ofertas'}</a>}
   </li>;
@@ -225,7 +225,7 @@ function App() {
     {dias >= 2 && <p class="viejo" role="status">Estos precios son de hace {dias} días. Conéctate para ver los de hoy.</p>}
     <div class="marco">
       <aside aria-label="Categorías y filtros"><nav><ul>{Object.entries(D.categorias).map(([k, t]) => <li key={k}><a href={`#/c/${k}`} style={{ '--tono': tono(k) }} aria-current={v === 'c' && a === k ? 'page' : null}><Dibujo g={k} />{t}</a></li>)}</ul></nav><Lugar /><Tiendas /></aside>
-      <main ref={main} tabindex="-1">{pantalla}<footer><p>Cada precio está en la moneda que pide el vendedor. Lo que se paga en CUP se compara aparte. Entre euros y dólares usamos 1 € = ${D.tasas.usd_por_eur.toFixed(2)}.</p><p>CubaComida reúne y compara precios. El trato es directo entre tú y quien vende. Contamos las visitas sin cookies y sin saber quién eres.</p></footer></main>
+      <main ref={main} tabindex="-1">{pantalla}<footer><p>Cada precio está en la moneda que pide el vendedor. Lo que se paga en CUP se compara aparte. Entre euros y dólares usamos 1 EUR = {D.tasas.usd_por_eur.toFixed(2)} USD.</p><p>CubaComida reúne y compara precios. El trato es directo entre tú y quien vende. Contamos las visitas sin cookies y sin saber quién eres.</p></footer></main>
     </div>
     <nav class="abajo" aria-label="Principal"><ul>{Menu.map(([h, i, t]) => <li key={h}><a href={'#/' + h} aria-current={aqui(h)}><Icono n={i} lleno={aqui(h) && (i === 'inicio' || i === 'seguir')} />{t}</a></li>)}</ul></nav>
     <Aviso /><Ajustes />
