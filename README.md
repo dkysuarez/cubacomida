@@ -4,7 +4,7 @@
 
 **Entrar:** https://cubacomida.github.io
 
-<img src="docs/captura.png" alt="Portada de CubaComida con el arroz de 1 kg más barato, el promedio y el más caro" width="300">
+<img src="docs/captura.png" alt="Portada de CubaComida, con los precios en CUP primero" width="300">
 
 ## Qué puedes hacer
 

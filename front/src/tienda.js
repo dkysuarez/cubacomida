@@ -4,7 +4,7 @@ const oyentes = new Set();
 export const oir = f => { oyentes.add(f); return () => oyentes.delete(f) };
 export let D = null;
 export const S = {
-  prov: leer('prov', 2), pago: leer('pago', 'USD'), fuera: leer('fuera', []), tema: leer('tema', 'auto'), fotos: leer('fotos', true),
+  prov: leer('prov', 2), pago: leer('pago', null), fuera: leer('fuera', []), tema: leer('tema', 'auto'), fotos: leer('fotos', true),
   sigo: leer('sigo', {}),
 };
 export const poner = async (k, v) => {
@@ -25,6 +25,8 @@ export async function cargar() {
   else { const r = await fetch(`datos-${prov}.json`); if (!r.ok) throw new Error(r.status); d = await r.json() }
   if (prov !== S.prov) return; // mientras bajaba, eligió otra provincia
   D = d;
+  // Primero el CUP, que es la moneda del país. Donde aún no hay ofertas en CUP, dólares o euros.
+  if (!leer('pago', null)) S.pago = D.productos.some(p => grupo(p) === 'CUP' && p.p.includes(prov)) ? 'CUP' : 'USD';
   for (const p of D.productos) { p.id = p.t + '/' + p.i; p.v = bonito(p.n); p.b = plano(p.n); if (p.f?.[0] === '/') p.f = D.tiendas[p.t].b + p.f }
 }
 

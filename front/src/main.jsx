@@ -74,8 +74,8 @@ function Linea({ pts, m }) {
 }
 
 const Vacio = ({ t, children, a = '#/', b = 'Ver los precios de hoy' }) => <div class="vacio"><h1>{t}</h1><p>{children}</p><a class="boton si" href={a}>{b}</a></div>;
-const Pago = () => { const id = useId(); return <fieldset class="pago"><legend>¿Con qué vas a pagar?</legend><div class="opciones">{[['USD', 'Dólares o euros'], ['CUP', 'CUP']].map(([k, t]) => <label key={k}><input type="radio" name={id} checked={S.pago === k} onChange={() => poner('pago', k)} /><span>{t}</span></label>)}</div></fieldset> };
-const OtraMoneda = ({ n }) => n > 0 && <button class="boton ancho" onClick={() => poner('pago', S.pago === 'CUP' ? 'USD' : 'CUP')}>{S.pago === 'CUP' ? `Ver ${n} que se pagan en dólares o euros` : `Ver ${n} que se pagan en CUP`}</button>;
+const Pago = () => { const id = useId(); return <fieldset class="pago"><legend>¿Con qué vas a pagar?</legend><div class="opciones">{[['CUP', 'CUP'], ['USD', 'Dólares o euros']].map(([k, t]) => <label key={k}><input type="radio" name={id} checked={S.pago === k} onChange={() => poner('pago', k)} /><span>{t}</span></label>)}</div></fieldset> };
+const OtraMoneda = ({ n }) => n > 0 && <button class="boton ancho" onClick={() => poner('pago', S.pago === 'CUP' ? 'USD' : 'CUP')}>{S.pago === 'CUP' ? `Ver ${n.toLocaleString('es-CU')} que se pagan en dólares o euros` : `Ver ${n} que se pagan en CUP`}</button>;
 const SinTienda = ({ f = () => true }) => { const n = conOtraMoneda().filter(f).length; return <div class="vacio"><h2>Nada {S.pago === 'CUP' ? 'en CUP' : 'en dólares o euros'} por ahora en {provincia()}</h2>{n > 0 ? <OtraMoneda n={n} /> : <><p>Prueba otra provincia o marca más tiendas.</p><button class="boton si" onClick={abrirAjustes}>Cambiar provincia o tiendas</button></>}</div> };
 const Categorias = () => <ul class="cats">{Object.entries(D.categorias).map(([k, n]) => <li key={k}><a href={`#/c/${k}`} style={{ '--tono': tono(k) }}><Dibujo g={k} /><span>{n}</span></a></li>)}</ul>;
 
@@ -105,7 +105,7 @@ function Inicio() {
     <section class="pizarra"><h1>Lo más barato hoy en {provincia()}</h1><p>Comparamos {todo.length.toLocaleString('es')} ofertas de {new Set(todo.map(p => p.t)).size} vendedores. Elige una categoría o mira lo que más se compra.</p>
       <ul class="atajos">{Object.entries(D.categorias).filter(([g]) => todo.some(p => p.g === g)).map(([g, n]) => <li key={g}><a href={`#/c/${g}`}><Dibujo g={g} /><span>{n}</span></a></li>)}</ul></section>
     <Pago /><h2>Lo que más se compra</h2><Comparaciones ks={D.basicos.filter(k => ofertas(k).length)} />
-    <p class="nota">Cada precio es lo que pagas por el paquete completo, sin el envío.</p>
+    <OtraMoneda n={conOtraMoneda().length} /><p class="nota">Cada precio es lo que pagas por el paquete completo, sin el envío.</p>
     {buenos.length > 0 && <><h2>Muy por debajo de lo normal</h2><ul class="carril" tabindex="0" aria-label="Muy por debajo de lo normal">{buenos.slice(0, 14).map(p => <Tarjeta key={p.id} p={p} />)}</ul></>}
   </>;
 }
@@ -120,7 +120,7 @@ function Categoria({ g }) {
     <h2>Todos los productos</h2>
     {tipos.length > 1 && <div class="chips" role="group" aria-label="Filtrar">{['', ...tipos].map(t => <button key={t} aria-pressed={k === t} onClick={() => filtrar(t)}>{t ? D.tipos[t].n : 'Todo'}</button>)}</div>}
     <label class="orden">Ordenar por <select value={orden} onChange={e => ordenar(e.target.value)}><option value="bueno">Mejor precio para su tamaño</option><option value="barato">Cuesta menos</option><option value="caro">Cuesta más</option></select></label>
-    <Rejilla key={k + orden} o={todo.filter(p => !k || p.k === k).sort(f[orden])} /></>;
+    <Rejilla key={k + orden} o={todo.filter(p => !k || p.k === k).sort(f[orden])} /><OtraMoneda n={conOtraMoneda().filter(p => p.g === g).length} /></>;
 }
 
 function Tipo({ k }) {
@@ -138,7 +138,7 @@ function Tipo({ k }) {
       {tiendas.length > 1 && <><h2>¿Quién lo vende más barato?</h2><Barras filas={tiendas.slice(0, 8).map(x => [D.tiendas[x.t].n, x.e, `#/x/${x.id}`, x.v])} /></>}
       {c && <><h2>¿Ha subido o bajado el más barato?</h2><p>{c.t}.</p><Linea key={p.id} pts={linea(p)} m={mon(p)} /></>}
       <h2>Todas las ofertas de {t.n}</h2></>}
-    <Rejilla key={t.n} o={t.o} /></>;
+    <Rejilla key={t.n} o={t.o} /><OtraMoneda n={conOtraMoneda().filter(p => p.k === k).length} /></>;
 }
 
 const linea = p => { const f = D.tiendas[p.t].f; return p.h ? [...p.h.filter(x => x[0] < f), [f, p.e]] : [] };
@@ -148,7 +148,7 @@ function Producto({ id }) {
   const j = juicio(p), c = cambio(p), f = D.tiendas[p.t].f, pts = linea(p), t = tamano(p);
   const otra = t && t.o.find(x => x.t !== p.t), dif = otra && otra.e - p.e;
   return <><div class="ficha"><Foto key={id} p={p} grande /><div>
-    <h1>{p.v}</h1><p class="gran">{precio(p)}</p><p class="nota">{enDolares(p) ? `Se paga en euros. ${enDolares(p)}.` : grupo(p) === 'CUP' ? 'Se paga en pesos cubanos.' : 'Se paga en dólares.'}</p>{p.k && <p class="cuenta">Trae <b>{mide(p)}</b>. Ese es el precio completo.</p>}
+    <h1>{p.v}</h1><p class="gran">{precio(p)}</p><p class="nota">{enDolares(p) ? `Se paga en euros. ${enDolares(p)}.` : grupo(p) === 'CUP' ? 'Se paga en pesos cubanos.' : 'Se paga en dólares.'}{grupo(p) !== 'CUP' && ' ¿Prefieres CUP o efectivo? Pregúntale al vendedor si lo acepta antes de comprar.'}</p>{p.k && <p class="cuenta">Trae <b>{mide(p)}</b>. Ese es el precio completo.</p>}
     {j && <p class="dictamen"><Sello j={j} /> {j.d}</p>}
     {otra && Math.abs(dif) * tasa(S.pago) >= .01 && <p>En {D.tiendas[otra.t].n}, el más barato de {t.n} cuesta <a href={`#/x/${otra.id}`}>{dinero(Math.abs(dif))} {dif > 0 ? 'más' : 'menos'}</a>.</p>}
     <h2>Contactar a {D.tiendas[p.t].n}</h2><Contacto t={p.t} p={p} />
