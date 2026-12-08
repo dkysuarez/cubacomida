@@ -19,6 +19,206 @@
    ],
    "envio": "Recogida en el Cerro. Mensajería por un costo adicional. Sabores: naranja piña, chocolate y fresa.",
    "telefono": ""
+  },
+  "g-pollo-a-domicilio": {
+   "nombre": "Pollo a domicilio",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/375478485200043/permalink/1163940956353788/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Mensajería incluida en La Habana; más lejos, con un costo adicional.",
+   "telefono": ""
+  },
+  "g-arroz-en-agua-dulce": {
+   "nombre": "Arroz en Agua Dulce",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/677249464488072/permalink/1431036945775983/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Recogida en el almacén de Agua Dulce y San Benigno. Desde 1 saco, con factura.",
+   "telefono": ""
+  },
+  "g-vendedor-en-centro-habana": {
+   "nombre": "Vendedor en Centro Habana",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212939732943327/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Centro Habana. El queso y la leche, sin compra mínima; lo demás, desde una caja, saco o blíster.",
+   "telefono": ""
+  },
+  "g-ofertazo-habana": {
+   "nombre": "Ofertazo Habana",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/359132070243748/permalink/1003408955816053/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Escríbele para acordar la recogida o la entrega en La Habana.",
+   "telefono": ""
+  },
+  "g-vendedor-en-arroyo-naranjo": {
+   "nombre": "Vendedor en Arroyo Naranjo",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212903489613618/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Arroyo Naranjo. Desde 1 caja. Mensajería con un costo adicional.",
+   "telefono": ""
+  },
+  "g-vendedor-en-10-de-octubre": {
+   "nombre": "Vendedor en 10 de Octubre",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212896906280943/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "10 de Octubre. Mensajería disponible.",
+   "telefono": ""
+  },
+  "g-pollo-a-granel": {
+   "nombre": "Pollo a granel",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/964697328208029/permalink/1947101839967568/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Escríbele para acordar la recogida o la entrega en La Habana.",
+   "telefono": ""
+  },
+  "g-cajas-de-pollo-y-picadillo": {
+   "nombre": "Cajas de pollo y picadillo",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/2204839396991496/permalink/2473665150108918/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Escríbele para acordar la recogida o la entrega en La Habana.",
+   "telefono": ""
+  },
+  "g-almacen-de-calle-158": {
+   "nombre": "Almacén de Calle 158",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212949812942319/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Recogida en Calle 158 No. 3321, entre 33 y 33A, Playa.",
+   "telefono": ""
+  },
+  "g-almacen-guamay": {
+   "nombre": "Almacén Guamay",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/375478485200043/permalink/1163970446350839/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Recogida en Ave. 37, entre 264 y 274, Arroyo Arenas, La Lisa. Mensajería disponible.",
+   "telefono": ""
+  },
+  "g-vendedor-de-arroz-en-playa": {
+   "nombre": "Vendedor de arroz en Playa",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/677249464488072/permalink/1431006272445717/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Playa. Desde 1 saco.",
+   "telefono": ""
+  },
+  "g-arroz-indio-de-almacen": {
+   "nombre": "Arroz indio de almacén",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/677249464488072/permalink/1431008142445530/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Sin compra mínima, con factura. Mensajería disponible.",
+   "telefono": ""
+  },
+  "g-arroz-guyanes": {
+   "nombre": "Arroz guyanés",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/677249464488072/permalink/1430941092452235/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Mensajería disponible.",
+   "telefono": ""
+  },
+  "g-vendedor-en-la-habana-vieja": {
+   "nombre": "Vendedor en La Habana Vieja",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/1337419957513578/permalink/1835987654323470/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "La Habana Vieja. Desde 1 saco. Mensajería con un costo adicional.",
+   "telefono": ""
+  },
+  "g-azucar-por-sacos": {
+   "nombre": "Azúcar por sacos",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/370524122590509/permalink/1208580918784821/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Pregunta si tiene compra mínima.",
+   "telefono": ""
+  },
+  "g-arroz-y-azucar-por-pacas": {
+   "nombre": "Arroz y azúcar por pacas",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/1337419957513578/permalink/1836054377650131/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Se vende por pacas.",
+   "telefono": ""
+  },
+  "g-arroz-brasileno-por-pacas": {
+   "nombre": "Arroz brasileño por pacas",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/1337419957513578/permalink/1836039107651658/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Se vende por pacas.",
+   "telefono": ""
+  },
+  "g-dona-magaly": {
+   "nombre": "Doña Magaly",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/909794894003306/permalink/1726404679008986/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Mensajería en toda La Habana con un costo adicional.",
+   "telefono": ""
+  },
+  "g-galletas-en-el-cerro": {
+   "nombre": "Galletas en el Cerro",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/1358741501545183/permalink/2426312171454772/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "El Cerro. Por transferencia cuesta 1,680.",
+   "telefono": ""
+  },
+  "g-galletas-para-meriendas-en-el-cerro": {
+   "nombre": "Galletas para meriendas en el Cerro",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/1358741501545183/permalink/2425368014882521/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "El Cerro. Media libra a 700.",
+   "telefono": ""
   }
  },
  "ofertas": [
@@ -45,6 +245,414 @@
    "moneda": "CUP",
    "enlace": "https://www.facebook.com/groups/3326796084214912/permalink/4910079395886565/",
    "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-pollo-a-domicilio",
+   "nombre": "Caja de muslos de pollo 33 lb",
+   "precio": 29500.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/375478485200043/permalink/1163940956353788/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-pollo-a-domicilio",
+   "nombre": "Lomo de cerdo deshuesado 10 lb (compra mínima)",
+   "precio": 23500.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/375478485200043/permalink/1163940956353788/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-pollo-a-domicilio",
+   "nombre": "Salchichas paquete 1.5 kg",
+   "precio": 6000.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/375478485200043/permalink/1163940956353788/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-pollo-a-domicilio",
+   "nombre": "Aceite vegetal 8 x 900 ml",
+   "precio": 26000.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/375478485200043/permalink/1163940956353788/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-pollo-a-domicilio",
+   "nombre": "Leche en polvo 2 kg",
+   "precio": 12600.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/375478485200043/permalink/1163940956353788/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-arroz-en-agua-dulce",
+   "nombre": "Arroz blanco VitaPro saco 25 kg",
+   "precio": 27500.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/677249464488072/permalink/1431036945775983/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-centro-habana",
+   "nombre": "Pechuga de pollo deshuesada caja 40 lb",
+   "precio": 94525.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212939732943327/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-centro-habana",
+   "nombre": "Queso gouda Rücker 3 kg",
+   "precio": 25870.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212939732943327/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-centro-habana",
+   "nombre": "Pasta de tomate HollandPark 24 x 400 g",
+   "precio": 29856.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212939732943327/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-centro-habana",
+   "nombre": "Aceite Oro Líquido 12 x 900 ml",
+   "precio": 32244.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212939732943327/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-centro-habana",
+   "nombre": "Azúcar Magdalena saco 25 kg",
+   "precio": 31343.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212939732943327/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-centro-habana",
+   "nombre": "Leche entera en polvo Malibú 1 kg",
+   "precio": 5500.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212939732943327/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-centro-habana",
+   "nombre": "Cerveza Cristal caja de 24 unidades",
+   "precio": 21393.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212939732943327/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-ofertazo-habana",
+   "nombre": "Muslos de pollo paquete 10 lb",
+   "precio": 9000.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/359132070243748/permalink/1003408955816053/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-ofertazo-habana",
+   "nombre": "Muslos de pollo caja 40 lb (4 paquetes de 10 lb)",
+   "precio": 35800.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/359132070243748/permalink/1003408955816053/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-ofertazo-habana",
+   "nombre": "Muslos con contramuslo de pollo caja 33 lb",
+   "precio": 28500.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/359132070243748/permalink/1003408955816053/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-ofertazo-habana",
+   "nombre": "Hamburguesas de pollo paquete de 5 unidades",
+   "precio": 850.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/359132070243748/permalink/1003408955816053/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-arroyo-naranjo",
+   "nombre": "Caja de pollo 40 lb",
+   "precio": 35.0,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212903489613618/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-10-de-octubre",
+   "nombre": "Muslo y contramuslo de pollo caja 40 lb",
+   "precio": 39200.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212896906280943/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-pollo-a-granel",
+   "nombre": "Caja de muslos de pollo a granel 15 kg",
+   "precio": 27100.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/964697328208029/permalink/1947101839967568/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-cajas-de-pollo-y-picadillo",
+   "nombre": "Caja de pollo 22 lb",
+   "precio": 20.0,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/2204839396991496/permalink/2473665150108918/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-cajas-de-pollo-y-picadillo",
+   "nombre": "Picadillo de pollo MDM caja 40 lb",
+   "precio": 26.5,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/2204839396991496/permalink/2473665150108918/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-almacen-de-calle-158",
+   "nombre": "Picadillo de pollo MDM caja 44 lb",
+   "precio": 28.0,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212949812942319/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-almacen-guamay",
+   "nombre": "Picadillo de pollo MDM CaseFarms caja 50 lb",
+   "precio": 31500.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/375478485200043/permalink/1163970446350839/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-de-arroz-en-playa",
+   "nombre": "Arroz indio saco 20 kg",
+   "precio": 24.4,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/677249464488072/permalink/1431006272445717/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-arroz-indio-de-almacen",
+   "nombre": "Arroz indio grano largo saco 25 kg",
+   "precio": 27.0,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/677249464488072/permalink/1431008142445530/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-arroz-guyanes",
+   "nombre": "Arroz guyanés saco 50 kg",
+   "precio": 52650.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/677249464488072/permalink/1430941092452235/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-la-habana-vieja",
+   "nombre": "Arroz guyanés saco 50 lb",
+   "precio": 28.0,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1337419957513578/permalink/1835987654323470/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-vendedor-en-la-habana-vieja",
+   "nombre": "Azúcar blanca Magdalena saco 25 kg",
+   "precio": 31000.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1337419957513578/permalink/1835987654323470/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-azucar-por-sacos",
+   "nombre": "Azúcar Magdalena saco 25 kg",
+   "precio": 28.5,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/370524122590509/permalink/1208580918784821/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-arroz-y-azucar-por-pacas",
+   "nombre": "Arroz brasileño paca 30 x 1 kg",
+   "precio": 31800.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1337419957513578/permalink/1836054377650131/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-arroz-y-azucar-por-pacas",
+   "nombre": "Azúcar paca 6 x 5 kg",
+   "precio": 36000.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1337419957513578/permalink/1836054377650131/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-arroz-brasileno-por-pacas",
+   "nombre": "Arroz brasileño paca 30 x 1 kg",
+   "precio": 30.0,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1337419957513578/permalink/1836039107651658/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-dona-magaly",
+   "nombre": "Queso gouda 3 kg",
+   "precio": 46.2,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/909794894003306/permalink/1726396852343102/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-dona-magaly",
+   "nombre": "Queso gouda 1 kg",
+   "precio": 16.5,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/909794894003306/permalink/1726396852343102/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-dona-magaly",
+   "nombre": "Queso cheddar 3 kg",
+   "precio": 46.2,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/909794894003306/permalink/1726396852343102/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-dona-magaly",
+   "nombre": "Queso cheddar 1 kg",
+   "precio": 16.5,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/909794894003306/permalink/1726396852343102/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-dona-magaly",
+   "nombre": "Queso mozzarella 3 kg",
+   "precio": 48.2,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/909794894003306/permalink/1726396852343102/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-dona-magaly",
+   "nombre": "Queso mozzarella 1 kg",
+   "precio": 16.6,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/909794894003306/permalink/1726396852343102/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-dona-magaly",
+   "nombre": "Queso azul de oveja 100 g",
+   "precio": 5.2,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/909794894003306/permalink/1726396852343102/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-dona-magaly",
+   "nombre": "Queso Philadelphia 226 g",
+   "precio": 8.4,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/909794894003306/permalink/1726396852343102/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-dona-magaly",
+   "nombre": "Queso Philadelphia 340 g",
+   "precio": 10.4,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/909794894003306/permalink/1726396852343102/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-dona-magaly",
+   "nombre": "Salsa picante VAL 150 ml",
+   "precio": 1.2,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/909794894003306/permalink/1726404679008986/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-dona-magaly",
+   "nombre": "Salsa picante Badia 155 ml",
+   "precio": 4.4,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/909794894003306/permalink/1726404679008986/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-dona-magaly",
+   "nombre": "Salsa picante Kurtz 355 ml",
+   "precio": 3.3,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/909794894003306/permalink/1726404679008986/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-dona-magaly",
+   "nombre": "Salsa picante habanero Badia 155 ml",
+   "precio": 4.4,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/909794894003306/permalink/1726404679008986/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-dona-magaly",
+   "nombre": "Salsa de chile dulce 260 g",
+   "precio": 2.4,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/909794894003306/permalink/1726404679008986/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-dona-magaly",
+   "nombre": "Salsa arrabbiata 400 g",
+   "precio": 4.4,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/909794894003306/permalink/1726404679008986/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-dona-magaly",
+   "nombre": "Salsa picante Iberia 355 ml",
+   "precio": 8.6,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/909794894003306/permalink/1726404679008986/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-galletas-en-el-cerro",
+   "nombre": "Galletas de chocolate y vainilla 1 lb",
+   "precio": 1500.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1358741501545183/permalink/2426312171454772/",
+   "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-galletas-para-meriendas-en-el-cerro",
+   "nombre": "Galletas para meriendas 1 lb",
+   "precio": 1400.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1358741501545183/permalink/2425368014882521/",
+   "fecha": "2026-12-07"
   }
  ]
 }
