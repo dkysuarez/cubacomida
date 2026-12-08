@@ -62,6 +62,8 @@ python -m uvicorn cubacomida.servidor:app
 
 Abre http://localhost:8000. Para actualizar los precios: `python -m cubacomida.recolectar`.
 
+Ofertas de Facebook, WhatsApp y Telegram: `python -m cubacomida.grupos` abre una página en tu PC para pegar la publicación, revisarla y guardarla.
+
 Para cambiar el diseño necesitas Node. Con el servidor encendido, en otra terminal:
 
 ```bash

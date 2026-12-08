@@ -80,7 +80,7 @@ _cache = {}
 
 def datos(pro, prov):
     marca = (hoy_cuba(), *((DATA / f).stat().st_mtime_ns if (DATA / f).exists() else 0
-                           for f in ("catalogo.json", "historial.csv", "diario.csv", "tasas.json", "cortes.csv", "supermarket23.json", "mercazon.json")))
+                           for f in ("catalogo.json", "historial.csv", "diario.csv", "tasas.json", "cortes.csv", "supermarket23.json", "mercazon.json", "grupos.json")))
     if _cache.get(pro, (None,))[0] != marca:
         todo = {**cargar(DIAS_GRATIS if CUENTAS and not pro else None), **({"plan": PLAN} if CUENTAS else {})}
         _cache[pro] = (marca, [json.dumps(de_provincia(todo, i), ensure_ascii=False, separators=(",", ":")).encode() for i in range(len(PROVINCIAS))])

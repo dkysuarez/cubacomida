@@ -12,11 +12,13 @@ TIPOS = {
     "azucar": ("Azúcar", "lb", 4, r"^azucar\b", r"glas|vainilla|sobre|cacao|bebida|minidosis|mini dosis|coco"),
     "aceite": ("Aceite", "l", 1, r"^(botella de )?aceite\b", r"oliva|motor|coco|corporal|bebe|baby|multiusos|esencial|atun"),
     "huevo": ("Huevos", "ud", 30, r"^(carton de |caja de )?huevos?\b", r"chocolate|polvo|sorpresa|codorniz|pascua"),
-    "pollo": ("Muslos y cuartos de pollo", "lb", 10, r"\b(muslos?|contramuslos?|cuartos?( traseros?)?) (de )?pollo", r"empanad|asad|fiambre|deshuesad|ahumad|carbon|condimentad|sazonad"),
+    "pollo": ("Muslos y cuartos de pollo", "lb", 10, r"\b(muslos?|contramuslos?|cuartos?( traseros?)?) (de )?pollo|^(paquete|caja) de pollo\b|^pollo \(?(paquete|caja)\b", r"empanad|asad|fiambre|deshuesad|ahumad|carbon|condimentad|sazonad"),
     "pechuga": ("Pechuga de pollo", "lb", 4, r"^(filetes? de )?pechugas? (de )?pollo", r"empanad|ahumad|lonchead|fiambre|condimentad|sazonad|\blatas?\b|en agua"),
-    "picadillo_mdm": ("Picadillo MDM", "lb", 2, r"^(bandeja de )?picadillo\b.*\bmdm\b", r"$^"),
+    "picadillo_mdm": ("Pasta de pollo (MDM)", "lb", 2, r"^(bandeja de )?picadillo\b.*\b(mdm|mecanicamente)\b|^(caja de )?carne\b.*\b(mdm|mecanicamente)\b", r"\bres y|\by cerdo"),
     "picadillo_res": ("Picadillo de res", "lb", 2, r"^picadillo\b.*\bres\b|^carne (molida de res|de res (magra )?molida)", r"soya|vegetal|\blatas?\b|enlatad|cerdo|pollo"),
-    "picadillo": ("Picadillo mixto, de cerdo o de pollo", "lb", 2, r"^(bandeja de )?picadillo\b|^carne de cerdo molida", r"soya|vegetal|\blatas?\b|enlatad|\bres 100|paleta de res"),
+    "picadillo_pollo": ("Picadillo de pollo", "lb", 2, r"^(bandeja de )?picadillo (condimentado )?(de )?(pollo|pavo)\b", r"soya|vegetal|\blatas?\b|enlatad|cerdo|\bres\b"),
+    "picadillo_cerdo": ("Picadillo de cerdo", "lb", 2, r"^(bandeja de )?picadillo (condimentado )?(de )?cerdo\b|^carne (de cerdo molida|molida de cerdo)", r"soya|vegetal|\blatas?\b|enlatad|pollo|\bres\b"),
+    "picadillo": ("Picadillo mixto", "lb", 2, r"^(bandeja de )?picadillo\b", r"soya|vegetal|\blatas?\b|enlatad|\bres 100|paleta de res"),
     "cerdo": ("Carne de cerdo", "lb", 5, r"\b(carne|filetes?|masas?|lomo|solomillo|boliche|pierna|paleta|chuletas?|bistec|bistet|fajitas|troceado)\b.*\bcerdo|\bcerdo (limpio|troceado)", r"ahumad|embutid|conserva|\blatas?\b|enlatad|picadillo|molida|su jugo|hamburgues|adobad|jamon|adobo|especias|mezcla|deshebrad|barbecue|bbq|spam|fiambre|condimentad|sazonad|en salsa|carbon|hueso de|grasa|^costilla"),
     "costilla": ("Costillas de cerdo", "lb", 3, r"^costillas?\b.*\bcerdo", r"ahumad|adobad|barbecue|bbq|salsa|condimentad|sazonad|\blatas?\b|cocid"),
     "res": ("Carne de res", "lb", 3, r"\b(carne|bistec|palomilla|boliche|falda|filetes?|paleta|canada|masas?|lomo|pierna|bola|rinonada|aguayon)\b.*\bres\b", r"fiambre|conserva|\blatas?\b|enlatad|picadillo|hamburgues|higado|molida|noodle|fideo|\bsabor\b|pampeano|beef|beff|caldo|spam|\bseca\b|especias|mezcla|adobo|sublime|barbecue|en salsa|condimentad|sazonad"),
@@ -29,7 +31,6 @@ TIPOS = {
     "espagueti": ("Espaguetis", "lb", 2, r"^(pasta )?(espagueti|spaghetti)", r"salsa|\blatas?\b|enlatad|instant|albondiga"),
     "tomate": ("Pasta de tomate", "lb", 1, r"^(pasta|pure|concentrado) (de )?tomate", r"frito|pollo|frasco de"),
     "malanga": ("Malanga", "lb", 5, r"^malanga\b", r"chicharrit|frita|congelad|pure"),
-    "detergente": ("Detergente en polvo", "lb", 2, r"^detergente en polvo", r"lavavajilla"),
     # Desde aquí no salen en la tablilla de básicos, pero sí se comparan entre sí.
     "garbanzo": ("Garbanzos secos", "lb", 2, r"^garbanzos?\b", r"cocid|jardinera|madrilena|frasco|salmuera|diamir|cister|vima|coviran|verdura|chorizo|2[.,]5 kg|\bcon |\ba la "),
     "lenteja": ("Lentejas secas", "lb", 2, r"^lentejas?\b", r"cocid|diamir|cister|vima|chorizo|2[.,]5 kg|jardinera|\bcon |\ba la |frasco"),
@@ -55,13 +56,6 @@ TIPOS = {
     "refresco": ("Refresco", "l", 2, r"^(refresco|mirinda|seven up)\b", r"polvo|zuko|instantaneo|caja"),
     "malta": ("Malta", "l", 1, r"^malta\b", r"caja"),
     "cerveza": ("Cerveza", "l", 1, r"^cerveza\b", r"caja|pack"),
-    "champu": ("Champú", "l", 0.5, r"^(champu|shampoo)\b", r"\+"),
-    "gel": ("Gel de baño", "l", 0.5, r"^gel de (bano|ducha)", r"$^"),
-    "liquido": ("Detergente líquido", "l", 2, r"^detergente liquido", r"$^"),
-    "fregar": ("Lavavajillas", "l", 1, r"^(detergente )?lavavajillas\b", r"$^"),
-    "piso": ("Limpiapisos", "l", 1.5, r"^fri?egasuelos?\b", r"$^"),
-    "dental": ("Pasta dental", "l", 0.1, r"^(pasta dental|colgate)\b", r"infantil"),
-    "papel": ("Papel higiénico", "rollo", 4, r"^papel higienico", r"$^"),
 }
 BASICOS = list(TIPOS)[:list(TIPOS).index("garbanzo")]
 # Dos cosas en un paquete no tienen un precio por libra que signifique algo.

@@ -30,7 +30,6 @@ class Normalizar(unittest.TestCase):
             ("750 kg CHULETAS DE CERDO sin hueso", "cerdo", "lb", None),
             ("Palomilla de RES SWIFT. Sellado USA 6.6 kg – 7 kg (14,5 lb minimo)", "res", "lb", 6.6 * K),
             ("Picadillo 500 gr de RES 100 % , Carne Importada", "picadillo_res", "lb", .5 * K),
-            ("Papel Higiénico BISSÚ 12 ROLLOS", "papel", "rollo", 12),
             ("Café 100 % molido VIMA 250 g.", "cafe", "lb", .25 * K),
             ("Pasta Tomate Vima 400 gr", "tomate", "lb", .4 * K),
         ]:
@@ -110,7 +109,7 @@ class Recolectar(unittest.TestCase):
         c = crudo(permalink="https://esencialpack.com/producto/a/", categories=[{"name": n} for n in ("Mercado Pinar", "Mercado Santiago", "Mercado Sancti Spíritus")])
         self.assertEqual(convertir(c, "esencialpack")["provincias"], ["Pinar del Río", "Sancti Spíritus", "Santiago de Cuba"])
 
-    def test_solo_comida_y_aseo(self):
+    def test_solo_comida(self):
         for cat, nombre, clave in [("Electrodomésticos", "Licuadora", "lafamilyshop"), ("Hogar", "Crema 50ml – Dikson", "lafamilyshop")]:
             self.assertIsNone(convertir(crudo(name=nombre, categories=[{"name": cat}]), clave))
         usd = {"price": "799", "currency_code": "USD", "currency_minor_unit": 2}
@@ -143,7 +142,7 @@ class Recolectar(unittest.TestCase):
 
     def test_categorias(self):
         for n, c in [("Atún en Aceite Vegetal", "pescado"), ("Pasta Dental COLGATE", "aseo"), ("Cerdo + Pollo + Aceite", "combos"),
-                     ("Combo Desayuno", "combos"), ("Friegasuelos Marino", "aseo"), ("FREGASUELOS 1,5 L", "aseo"), ("Shampoo + Acondicionador Almendra", "aseo"), ("Leche en Polvo 1 KG (500 gr + 500 gr)", "lacteos"), ("PASTA PENNE 500 gr", "granos"),
+                     ("Combo Desayuno", "combos"), ("Combo de aseo: champú y jabón", "aseo"), ("Picadillo de Pollo 500 g", "picadillo"), ("Carne de res molida 1 kg", "picadillo"), ("Friegasuelos Marino", "aseo"), ("FREGASUELOS 1,5 L", "aseo"), ("Shampoo + Acondicionador Almendra", "aseo"), ("Leche en Polvo 1 KG (500 gr + 500 gr)", "lacteos"), ("PASTA PENNE 500 gr", "granos"),
                      ("Pasta Tomate Vima", "despensa"), ("Bistec de Lomo de Cerdo", "cerdo"), ("Tomate Fresco (1lb)", "viandas")]:
             with self.subTest(n):
                 self.assertEqual(categoria_de(n), c)

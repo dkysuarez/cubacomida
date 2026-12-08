@@ -41,6 +41,7 @@ export const tasa = () => S.mon === 'CUP' ? D.tasas.cup_por_eur : S.mon === 'USD
 export const dinero = e => { const v = e * tasa(); return S.mon === 'CUP' ? Math.round(v).toLocaleString('es-CU') + ' CUP' : S.mon === 'USD' ? '$' + v.toFixed(2) : v.toFixed(2) + ' €' };
 export const fecha = f => new Date(f + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long' });
 export const provincia = () => D.provincias[S.prov];
+export const trae = p => chico(p.k) ? '' : `${+p.c.toFixed(1)} ${{ lb: 'libras', l: 'litros', ud: 'huevos', rollo: 'rollos' }[D.tipos[p.k].u]}`.replace(/^1 (\w+)s$/, '1 $1');
 export const por = p => p.e / p.c * (chico(p.k) ? .1 : 1);
 
 let mem = {};
@@ -84,10 +85,10 @@ export const minimos = k => { // el mejor precio de cada día en las tiendas ele
 // --- Contacto ---
 // La misma regla que enlace() en construir.py.
 const guiones = n => plano(n).replace(/[×–—]/g, c => c === '×' ? 'x' : '-').replace(/[^a-z0-9\s-]/g, '').replace(/[\s-]+/g, '-').replace(/^-|-$/g, '');
-export const publicacion = p => D.tiendas[p.t].b + (p.u ?? D.tiendas[p.t].a.replace('{s}', () => guiones(p.n)).replace('{i}', p.i));
+export const publicacion = p => p.u?.startsWith('https://') ? p.u : D.tiendas[p.t].m === 'CUP' ? D.tiendas[p.t].b : D.tiendas[p.t].b + (p.u ?? D.tiendas[p.t].a.replace('{s}', () => guiones(p.n)).replace('{i}', p.i));
 export const telefono = n => n.startsWith('53') ? `+53 ${n.slice(2)}` : n.startsWith('34') ? `+34 ${n.slice(2).replace(/(\d{3})(?=\d)/g, '$1 ')}` : n.startsWith('1') ? `+1 ${n.slice(1, 4)} ${n.slice(4, 7)} ${n.slice(7)}` : '+' + n;
 export const escribir = (n, p) => `https://wa.me/${n}?text=` + encodeURIComponent(p
-  ? `Hola, vi en CubaComida: ${p.v}, a ${D.tiendas[p.t].m === 'USD' ? '$' + (p.e * D.tasas.usd_por_eur).toFixed(2) : p.e.toFixed(2) + ' €'}. ¿Está disponible${p.p.includes(S.prov) ? ` para entregar en ${provincia()}` : ''}?\n${publicacion(p)}`
+  ? `Hola, vi en CubaComida: ${p.v}, a ${D.tiendas[p.t].m === 'CUP' ? Math.round(p.e * D.tasas.cup_por_eur) + ' CUP' : D.tiendas[p.t].m === 'USD' ? '$' + (p.e * D.tasas.usd_por_eur).toFixed(2) : p.e.toFixed(2) + ' €'}. ¿Está disponible${p.p.includes(S.prov) ? ` para entregar en ${provincia()}` : ''}?\n${publicacion(p)}`
   : 'Hola, los encontré en CubaComida y quiero hacer una pregunta.');
 
 export const seguir = p => { const s = { ...S.sigo }; if (s[p.id]) delete s[p.id]; else s[p.id] = [D.tiendas[p.t].f, p.e]; poner('sigo', s) };

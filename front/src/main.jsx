@@ -3,7 +3,7 @@ import { flushSync } from 'preact/compat';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Dibujo, Icono, tono } from './dibujos.jsx';
 import './estilo.css';
-import { D, S, cambio, cargar, dinero, escribir, fecha, juicio, minimos, ofertas, oir, plano, poner, por, provincia, publicacion, resumen, seguir, tasa, telefono, tiposDe, un, vestir, visibles } from './tienda.js';
+import { D, S, cambio, cargar, dinero, escribir, fecha, juicio, minimos, ofertas, oir, plano, poner, por, provincia, publicacion, resumen, seguir, tasa, telefono, tiposDe, trae, un, vestir, visibles } from './tienda.js';
 
 // --- Piezas ---
 function Foto({ p, grande }) {
@@ -29,7 +29,7 @@ const Tarjeta = ({ p, nota }) => <li class="tarjeta">
   </a>
   <div class="rapido">{D.tiendas[p.t].c.whatsapp[0] ? <a class="boton si" href={escribir(D.tiendas[p.t].c.whatsapp[0], p)} target="_blank" rel="noopener" aria-label={`Escribir por WhatsApp a ${D.tiendas[p.t].n} sobre ${p.v}`}><Icono n="chat" />Escribir</a>
     : D.tiendas[p.t].c.telefono && <a class="boton si" href={`tel:+${D.tiendas[p.t].c.telefono}`} aria-label={`Llamar a ${D.tiendas[p.t].n}`}><Icono n="tel" />Llamar</a>}
-    <a class={D.tiendas[p.t].c.telefono ? 'boton' : 'boton si'} href={publicacion(p)} target="_blank" rel="noopener" aria-label={`Abrir la publicación de ${p.v}`}><Icono n="enlace" />{!D.tiendas[p.t].c.telefono && 'Ver en su web'}</a></div>
+    {publicacion(p) && <a class={D.tiendas[p.t].c.telefono ? 'boton' : 'boton si'} href={publicacion(p)} target="_blank" rel="noopener" aria-label={`Abrir la publicación de ${p.v}`}><Icono n="enlace" />{!D.tiendas[p.t].c.telefono && 'Ver oferta'}</a>}</div>
   {D.tiendas[p.t].c.telefono && <a class="tel" href={`tel:+${D.tiendas[p.t].c.telefono}`}>{telefono(D.tiendas[p.t].c.telefono)}</a>}
   <Corazon p={p} />
 </li>;
@@ -39,7 +39,7 @@ function Contacto({ t, p }) { // WhatsApp primero: casi todos estos números son
   const copiar = async x => { try { await navigator.clipboard.writeText('+' + x); avisar('Número copiado') } catch { avisar('No se pudo copiar. Mantén pulsado el número.') } };
   return <div class="contacto">
     <div class="acciones">{c.whatsapp[0] ? <a class="boton mango" href={escribir(c.whatsapp[0], p)} target="_blank" rel="noopener"><Icono n="chat" />Escribir por WhatsApp</a> : c.telefono && <a class="boton mango" href={`tel:+${c.telefono}`}><Icono n="tel" />Llamar</a>}
-      <a class="boton si" href={p ? publicacion(p) : b} target="_blank" rel="noopener"><Icono n="enlace" />{p ? 'Ver la publicación' : 'Abrir su página'}</a>{p && <Corazon p={p} />}</div>
+      {(p ? publicacion(p) : b) && <a class="boton si" href={p ? publicacion(p) : b} target="_blank" rel="noopener"><Icono n="enlace" />{p ? 'Ver la publicación' : 'Abrir su página'}</a>}{p && <Corazon p={p} />}</div>
     <ul>{c.telefono && <li><Icono n="tel" /><a href={`tel:+${c.telefono}`}>{telefono(c.telefono)}</a><button onClick={() => copiar(c.telefono)}><Icono n="copiar" />Copiar</button></li>}
       {otros.map(x => <li key={x}><Icono n="chat" /><a href={escribir(x, p)} target="_blank" rel="noopener">{telefono(x)}</a><button onClick={() => copiar(x)}><Icono n="copiar" />Copiar</button></li>)}
       {c.correo && <li><Icono n="correo" /><a href={`mailto:${c.correo}`}>{c.correo}</a></li>}</ul>
@@ -81,9 +81,9 @@ function Comparacion({ k, solo }) { // barato, promedio y caro de una misma cosa
   const filas = o.length > 2 && max > min * 1.02 ? [['Más barato', min, 'barato'], ['Promedio', prom, 'medio'], ['Más caro', max, 'alto']] : [['Más barato', min, 'barato']];
   return <li class="compara">
     {!solo && <a class="cab" href={`#/p/${k}`}><Dibujo g={p.g} /><h3>{T}</h3></a>}
-    <p class="nota">Precio por {u}. {o.length === 1 ? 'Una sola oferta' : `${o.length} ofertas`}{tiendas > 1 ? ` en ${tiendas} tiendas` : ` en ${D.tiendas[p.t].n}`}.</p>
-    <ul class="tres">{filas.map(([n, e, c]) => <li key={c} class={c}><span>{n}</span><i><s style={{ '--w': e / max }} /></i><b>{dinero(e)}</b></li>)}</ul>
-    <a class="gana-ya" href={`#/x/${p.id}`}><span>{p.v}<small>{D.tiendas[p.t].n}{filas.length > 1 && ahorro > 0 ? `. ${ahorro}% menos que el promedio` : ''}</small></span><b>{dinero(p.e)}<small>el paquete</small></b></a>
+    <p class="nota"><b>Precio de {u === 'huevo' ? 'cada huevo' : `1 ${u}`}.</b> {o.length === 1 ? 'Una sola oferta' : `${o.length} ofertas`}{tiendas > 1 ? ` en ${tiendas} tiendas` : ` en ${D.tiendas[p.t].n}`}.</p>
+    <ul class="tres" style={{ '--pv': S.mon === 'CUP' ? '116px' : '68px' }}>{filas.map(([n, e, c]) => <li key={c} class={c}><span>{n}</span><i><s style={{ '--w': e / max }} /></i><b>{dinero(e)}</b></li>)}</ul>
+    <a class="gana-ya" href={`#/x/${p.id}`}><span>{p.v}<small>{D.tiendas[p.t].n}{filas.length > 1 && ahorro > 0 ? `. ${ahorro}% menos que el promedio` : ''}</small></span><b>{dinero(p.e)}<small>{trae(p)}</small></b></a>
     {!solo && o.length > 1 && <a class="todos" href={`#/p/${k}`}>Ver los más baratos</a>}
   </li>;
 }
@@ -128,7 +128,7 @@ function Tipo({ k }) {
   const menos = o.reduce((m, p) => p.e < m.e ? p : m), ya = new Set(); // del mismo producto en varios paquetes, solo el que mejor sale
   const top = o.filter(p => { const n = p.b.split('(')[0].trim(); return !ya.has(n) && ya.add(n) }).slice(0, 8);
   return <><h1>{T.n}</h1><p>Lo más barato hoy en {provincia()}.</p><ul class="comparas una"><Comparacion k={k} solo /></ul>
-    {top.length > 1 && <h2>Los {top.length} más baratos por {un(k)}</h2>}<ol class="ranking">{top.length > 1 && top.map(p => <li key={p.id}><a href={`#/x/${p.id}`}><span>{p.v}<small>{D.tiendas[p.t].n}, {dinero(p.e)} el paquete</small></span><b>{dinero(por(p))}</b></a></li>)}</ol>
+    {top.length > 1 && <h2>Los {top.length} más baratos por {un(k)}</h2>}<ol class="ranking">{top.length > 1 && top.map(p => <li key={p.id}><a href={`#/x/${p.id}`}><span>{p.v}<small>{D.tiendas[p.t].n}. Pagas {dinero(p.e)} por {trae(p)}</small></span><b>{dinero(por(p))}<small>{un(k) === 'libra' ? 'la' : 'el'} {un(k)}</small></b></a></li>)}</ol>
     {menos !== o[0] && <p>¿Quieres gastar menos de una vez? El paquete que menos cuesta es <a href={`#/x/${menos.id}`}>{menos.v}</a>, a {dinero(menos.e)} en {D.tiendas[menos.t].n}.</p>}
     <h2>¿En qué tienda sale mejor?</h2>{tiendas.length > 1 ? <><p>En {D.tiendas[tiendas[0].t].n} te ahorras {dinero(por(tiendas[1]) - por(tiendas[0]))} por {un(k)}.</p><Barras filas={tiendas.map(p => [D.tiendas[p.t].n, por(p), `#/x/${p.id}`, p.v])} /></> : <p>Por ahora solo lo vende {D.tiendas[o[0].t].n}.</p>}
     <h2>¿Ha subido o bajado?</h2>{pts.length > 1 ? <><p>{x ? `${x < 0 ? 'Bajó' : 'Subió'} ${Math.abs(x)}% desde el ${fecha(pts[0][0])}.` : `Cuesta lo mismo que el ${fecha(pts[0][0])}.`}</p><Linea pts={pts} /></> : <p>Empezamos a anotarlo el {fecha(pts[0]?.[0] || D.hoy)}. Vuelve mañana para ver si cambió.</p>}
@@ -141,7 +141,7 @@ function Producto({ id }) {
   const j = juicio(p), c = cambio(p), f = D.tiendas[p.t].f, pts = p.h ? [...p.h.filter(x => x[0] < f), [f, p.e]] : [];
   const otra = p.k && ofertas(p.k).find(x => x.t !== p.t), dif = otra && por(otra) - por(p);
   return <><div class="ficha"><Foto key={id} p={p} grande /><div>
-    <h1>{p.v}</h1><p class="gran">{dinero(p.e)} {p.k && <small>{dinero(por(p))} por {un(p.k)}</small>}</p>
+    <h1>{p.v}</h1><p class="gran">{dinero(p.e)}</p>{p.k && trae(p) !== `1 ${un(p.k)}` && <p class="cuenta">Eso es por <b>{trae(p)}</b>. Cada {un(p.k)} te sale a <b>{dinero(por(p))}</b>.</p>}
     {j && <p class="dictamen"><Sello j={j} /> {j.d}</p>}
     {otra && Math.abs(dif) * tasa() >= .01 && <p>En {D.tiendas[otra.t].n}, lo más barato sale en <a href={`#/x/${otra.id}`}>{dinero(Math.abs(dif))} {dif > 0 ? 'más' : 'menos'} por {un(p.k)}</a>.</p>}
     <h2>Contactar a {D.tiendas[p.t].n}</h2><Contacto t={p.t} p={p} />

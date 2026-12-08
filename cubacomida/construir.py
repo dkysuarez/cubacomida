@@ -9,12 +9,14 @@ import shutil
 import sys
 from datetime import date, datetime, timedelta, timezone
 
-from .categorias import CATEGORIAS, categoria_de
+from . import grupos
+from .categorias import PUBLICAS, categoria_de
 from .normalizar import BASICOS, TIPOS, plano
 from .recolectar import DATA, a_eur, clasificar, leer_csv, sumar_manuales
 from .tiendas import PROVINCIAS, TIENDAS
 
 RAIZ = DATA.parent
+GEMELAS = ("supermarket23", "mercatoria")
 DIAS_VIGENTE = 7  # un precio más viejo que esto no se publica
 
 
@@ -32,6 +34,24 @@ def enlace(T, p):
     return T.get("enlace", "").replace("{s}", s).replace("{i}", p["id"])
 
 
+def sin_paquetes(productos):
+    """"Arroz (12 x 1 kg)" repite "Arroz (1 kg)". Y hay lomos iguales en diez pesos distintos.
+    De cada producto quedan el más chico y, si ahorra un 5% o más, el que sale mejor."""
+    familias = {}
+    for p in productos:
+        m = re.search(r"\( ?(\d+) ?[xX×] ?", p["n"])
+        if p.get("k") and "(" in p["n"]:
+            familia, trae = plano(p["n"].split("(")[0]), p["c"]
+        else:
+            familia, trae = plano(p["n"][:m.start()] + "(" + p["n"][m.end():] if m else p["n"]), int(m[1]) if m else 1
+        familias.setdefault((p["t"], p.get("k"), familia, *p["p"]), []).append((trae, p))
+    quedan = set()
+    for f in familias.values():
+        chico, mejor = min(f, key=lambda x: (x[0], x[1]["e"])), min(f, key=lambda x: x[1]["e"] / x[0])
+        quedan |= {id(chico[1])} | ({id(mejor[1])} if mejor[1]["e"] / mejor[0] <= .95 * chico[1]["e"] / chico[0] else set())
+    return [p for p in productos if id(p) in quedan]
+
+
 def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=()):
     """dias_historial limita cuánto pasado se entrega (None: todo)."""
     desde = restar(hoy, dias_historial) if dias_historial else ""
@@ -42,19 +62,29 @@ def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=
         if f["fecha"] >= corte.get(ficha, ""):
             cambios.setdefault(ficha, []).append([f["fecha"], float(f["eur"])])
     productos, tiendas, todos = [], {}, clasificar(estado, tasas["usd_por_eur"])
+    # Mercatoria revende lo de Supermarket23. El mismo producto sale una vez por provincia, donde cueste menos.
+    mejor = {}
+    for p in todos:
+        if p["tienda"] in GEMELAS and estado["tiendas"][p["tienda"]]["fecha"] >= restar(hoy, DIAS_VIGENTE):
+            for x in p["provincias"]:
+                mejor[p["nombre"].lower(), x] = min(mejor.get((p["nombre"].lower(), x), (9e9, 0)), (p["eur"], GEMELAS.index(p["tienda"])))
     for clave, t in estado["tiendas"].items():
         if clave not in TIENDAS or t["fecha"] < restar(hoy, DIAS_VIGENTE):
             continue
         repetidos = {}
         T, f = TIENDAS[clave], a_eur(clave, tasas["usd_por_eur"])
         base = T["base"]
-        tiendas[clave] = {"n": T["nombre"], "b": base, "f": t["fecha"], "c": T["contacto"], "m": T["moneda"], "v": T.get("envio", ""), "a": T.get("enlace", "")}
+        tiendas[clave] = {"n": T["nombre"], "b": T.get("web", base), "f": t["fecha"], "c": T["contacto"], "m": T["moneda"], "v": T.get("envio", ""), "a": T.get("enlace", "")}
         # "barato": en la tienda venden varios y repiten el mismo producto. En cada provincia queda el más barato.
         for p in sorted((x for x in todos if x["tienda"] == clave), key=lambda x: x["eur"] if T.get("barato") else 0):
             g = categoria_de(p["nombre"])
-            if g == "hogar":
+            if clave in GEMELAS:
+                p["provincias"] = [x for x in p["provincias"] if mejor[p["nombre"].lower(), x][1] == GEMELAS.index(clave)]
+                if not p["provincias"]:
+                    continue
+            if g not in PUBLICAS:
                 continue
-            fila = {"i": p["id"], "t": clave, "n": p["nombre"], "u": p["url"][len(base):], "e": round(p["eur"] * f, 4),
+            fila = {"i": p["id"], "t": clave, "n": p["nombre"], "u": p["url"][len(base):], "e": round(p["eur"] * f, 6 if T["moneda"] == "CUP" else 4),
                     "g": g, "p": [PROVINCIAS.index(x) for x in p["provincias"]]}
             # La misma ficha repetida por provincia, al mismo precio, es un solo producto.
             if fila["u"] == enlace(T, p):  # la página lo arma igual (tienda.js): son miles de direcciones menos que bajar
@@ -77,15 +107,16 @@ def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=
             if p["tipo"]:
                 fila.update(k=p["tipo"], c=p["cant"])
             productos.append(fila)
+    productos = sin_paquetes(productos)
     for clave, t in tiendas.items():
         suyos = [p for p in productos if p["t"] == clave]
         t.update(q=len(suyos), l=sorted({x for p in suyos for x in p["p"]}))
     serie = {}
     for f in diario:
-        if f["fecha"] >= desde and f["tienda"] in tiendas:
+        if f["fecha"] >= desde and f["tienda"] in tiendas and f["tipo"] in TIPOS:
             serie.setdefault(f["tipo"], []).append([f["fecha"], f["tienda"], round(float(f["min"]) * a_eur(f["tienda"], tasas["usd_por_eur"]), 4)])
     return {"tipos": {k: {"n": v[0], "u": v[1], "q": v[2]} for k, v in TIPOS.items()},
-            "basicos": BASICOS, "categorias": {k: v[0] for k, v in CATEGORIAS.items() if k != "hogar"}, "provincias": PROVINCIAS,
+            "basicos": BASICOS, "categorias": PUBLICAS, "provincias": PROVINCIAS,
             "tiendas": tiendas, "tasas": tasas, "serie": serie, "productos": productos, "hoy": hoy}
 
 
@@ -93,6 +124,7 @@ def cargar(dias_historial=None):
     historial = leer_csv(DATA / "historial_inicial.csv") + leer_csv(DATA / "historial.csv")
     estado = json.loads((DATA / "catalogo.json").read_text("utf-8"))
     sumar_manuales(estado)
+    grupos.sumar(estado, json.loads((DATA / "tasas.json").read_text("utf-8")), hoy_cuba())
     return preparar(estado, historial, leer_csv(DATA / "diario.csv"),
                     json.loads((DATA / "tasas.json").read_text("utf-8")), hoy_cuba(), dias_historial, leer_csv(DATA / "cortes.csv"))
 

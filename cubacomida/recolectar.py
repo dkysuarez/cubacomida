@@ -204,6 +204,8 @@ def anotar_cortes(nuevos, previos, hoy, ruta):
 
 def a_eur(clave, usd):
     """Por cuánto se multiplica el precio de una tienda para tenerlo en euros."""
+    if "a_eur" in TIENDAS[clave]:  # las ofertas de grupos, en CUP
+        return TIENDAS[clave]["a_eur"]
     return 1 / usd if TIENDAS[clave]["moneda"] == "USD" else 1
 
 
@@ -212,15 +214,16 @@ def clasificar(estado, usd):
     parecidos, casi siempre la tienda escribió mal el tamaño ("300 cl" por 300 ml): no se compara."""
     productos = [reclasificar(p) for c, t in estado["tiendas"].items() if c in TIENDAS for p in t["productos"]]
     unidad = lambda p: p["eur"] / p["cant"] * a_eur(p["tienda"], usd)
+    de_grupo = lambda p: p["tienda"].startswith("g-")  # los revisa una persona, y en la calle es normal que salga mucho más barato
     grupos = {}
     for p in productos:
-        if p["tipo"]:
+        if p["tipo"] and not de_grupo(p):
             grupos.setdefault(p["tipo"], {}).setdefault(p["tienda"], []).append(unidad(p))
     # Absurdo es estar lejos de los dos: del producto del medio y de la tienda del medio. Así una tienda enorme no decide sola.
     normal = {k: (median(x for v in g.values() for x in v), median(median(v) for v in g.values()))
               for k, g in grupos.items() if sum(map(len, g.values())) >= 4}
     for p in productos:
-        if p["tipo"] in normal and not any(0.35 <= unidad(p) / n <= 3 for n in normal[p["tipo"]]):
+        if p["tipo"] in normal and not de_grupo(p) and not any(0.35 <= unidad(p) / n <= 3 for n in normal[p["tipo"]]):
             p["tipo"] = p["cant"] = None
     return productos
 

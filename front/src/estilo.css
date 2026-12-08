@@ -51,12 +51,12 @@ main{padding:18px 14px calc(96px + env(safe-area-inset-bottom));min-width:0}
 .cab{display:flex;align-items:center;gap:8px;text-decoration:none}
 .cab .dibujo{width:34px;flex:none}
 h3{font:400 25px/1 var(--rotulo);margin:0}
-.tres li{display:grid;grid-template-columns:84px 1fr 4.2em;align-items:center;gap:8px;min-height:32px;font-size:15px}
+.tres li{display:grid;grid-template-columns:84px 1fr var(--pv);align-items:center;gap:8px;min-height:32px;font-size:15px}
 .tres i{display:block}
 .tres s{display:block;height:18px;border-radius:0 4px 4px 0;background:var(--barra);width:calc(var(--w)*100%);min-width:4px}
 .tres b{font:400 21px/1 var(--rotulo);text-align:right;white-space:nowrap}
 .tres .barato{font-weight:600}
-.tres .barato b{font-size:28px;color:var(--bien)}
+.tres .barato b{font-size:26px;color:var(--bien)}
 .tres .barato s{background:var(--gana)}
 .tres .alto s{background:var(--alto)}
 .gana-ya{display:flex;align-items:center;gap:12px;background:var(--bienf);border-radius:14px;padding:10px 14px;margin-top:8px;text-decoration:none;line-height:1.3}
@@ -65,7 +65,9 @@ h3{font:400 25px/1 var(--rotulo);margin:0}
 .gana-ya small{color:var(--tinta)}
 .gana-ya b,.ranking b{font:400 24px/1 var(--rotulo);white-space:nowrap}
 .gana-ya b{text-align:right}
-.gana-ya b small{font:13px system-ui,sans-serif}
+.cuenta{font-size:18px}
+.ranking b{text-align:right}
+.ranking b small,.gana-ya b small{font:13px system-ui,sans-serif}
 .todos{align-self:flex-start;display:flex;align-items:center;min-height:44px;font-weight:600}
 .ranking{margin:0;padding:0;counter-reset:n;list-style:none;max-width:620px}
 .ranking a{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--raya);text-decoration:none;line-height:1.3}

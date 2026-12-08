@@ -12,9 +12,9 @@ from .normalizar import plano
 from .tiendas import FUERA, PROVINCIAS
 
 BUSCAR = ("arroz", "frijol", "azúcar", "aceite", "huevo", "pollo", "picadillo", "cerdo", "carne de res", "leche", "queso",
-          "mantequilla", "harina", "sal", "café", "espagueti", "pasta", "tomate", "malanga", "detergente", "jabón", "papel higiénico",
+          "mantequilla", "harina", "sal", "café", "espagueti", "pasta", "tomate", "malanga",
           "garbanzo", "lenteja", "pescado", "atún", "salchicha", "jamón", "chorizo", "yogur", "mayonesa", "vinagre", "galleta",
-          "refresco", "jugo", "malta", "champú", "pasta dental", "lavavajillas", "cebolla", "ajo", "chícharo")
+          "refresco", "jugo", "malta", "cebolla", "ajo", "chícharo")
 PAGINAS = 8
 # Códigos oficiales de las provincias cubanas.
 CODIGOS = dict(zip([str(x) for x in range(21, 36)] + ["40"], PROVINCIAS))
