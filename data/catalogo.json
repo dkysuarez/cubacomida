@@ -3974,8 +3974,8 @@
 "provincias": [
 "La Habana"
 ],
-"tipo": "pasta",
-"cant": 1.1023,
+"tipo": null,
+"cant": null,
 "variable": false,
 "foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2025/02/lasagna-liscia-pasta-garofalo-durum-wheat-semolina-pasta-585x500-1.webp?fit=300%2C256&ssl=1"
 },
@@ -13693,6 +13693,7 @@
 "url": "https://esencialpack.com/producto/lomo-de-cerdo-en-filete-3lb-3/",
 "eur": 10.15,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -13709,6 +13710,7 @@
 "url": "https://esencialpack.com/producto/lomo-de-cerdo-sin-hueso-y-sin-piel-3lb/",
 "eur": 11.7,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -13725,6 +13727,7 @@
 "url": "https://esencialpack.com/producto/bola-de-res-5lb-2/",
 "eur": 25.95,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -13741,6 +13744,7 @@
 "url": "https://esencialpack.com/producto/bola-de-res-3lb-2/",
 "eur": 15.65,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -13757,6 +13761,7 @@
 "url": "https://esencialpack.com/producto/bistec-de-res-premium-3lb-3/",
 "eur": 16.5,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -13773,6 +13778,7 @@
 "url": "https://esencialpack.com/producto/boliche-de-cerdo-15lb-2/",
 "eur": 41.25,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -13789,6 +13795,7 @@
 "url": "https://esencialpack.com/producto/chuleta-de-cerdo-3lb-2/",
 "eur": 9.2,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -13805,6 +13812,7 @@
 "url": "https://esencialpack.com/producto/carne-de-res-molida-plena-500g-2/",
 "eur": 3.65,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -13821,6 +13829,7 @@
 "url": "https://esencialpack.com/producto/carne-de-cerdo-molida-columba-1kg/",
 "eur": 5.85,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -13837,6 +13846,7 @@
 "url": "https://esencialpack.com/producto/carne-de-res-troceada-3lb-4/",
 "eur": 16.3,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -13853,6 +13863,7 @@
 "url": "https://esencialpack.com/producto/carne-de-res-troceada-columba-1kg-2/",
 "eur": 8.9,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -16880,6 +16891,7 @@
 "url": "https://esencialpack.com/producto/ron-havana-club-ritual-700ml/",
 "eur": 9.85,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -16896,6 +16908,7 @@
 "url": "https://esencialpack.com/producto/ron-havana-club-cuban-smoky-700ml/",
 "eur": 19.75,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -16912,6 +16925,7 @@
 "url": "https://esencialpack.com/producto/ron-havana-club-anejo-7-anos-700ml/",
 "eur": 15.42,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -16928,6 +16942,7 @@
 "url": "https://esencialpack.com/producto/ron-havana-club-seleccion-de-maestros-700ml/",
 "eur": 35.5,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -16944,6 +16959,7 @@
 "url": "https://esencialpack.com/producto/ron-havana-club-cuban-spiced-700ml/",
 "eur": 12.25,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -17028,6 +17044,7 @@
 "url": "https://esencialpack.com/producto/flan-de-leche-sabor-vainilla-1kg-2/",
 "eur": 5.7,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -17044,6 +17061,7 @@
 "url": "https://esencialpack.com/producto/chorizo-vela-bravo-500g-2/",
 "eur": 8.85,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -17213,6 +17231,7 @@
 "url": "https://esencialpack.com/producto/champu-con-extracto-de-biotina-doxa-400ml-2/",
 "eur": 2.08,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -17348,6 +17367,7 @@
 "url": "https://esencialpack.com/producto/aceite-de-soja-suavit-900ml/",
 "eur": 2.45,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18095,6 +18115,7 @@
 "url": "https://esencialpack.com/producto/edulcorante-gourmet-650-comprimidos/",
 "eur": 2.14,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18111,6 +18132,7 @@
 "url": "https://esencialpack.com/producto/vodka-destilada-matrioshka-1lt-2/",
 "eur": 4.85,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18127,6 +18149,7 @@
 "url": "https://esencialpack.com/producto/vino-blanco-el-sotillo-750ml-3/",
 "eur": 2.85,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18143,6 +18166,7 @@
 "url": "https://esencialpack.com/producto/vainilla-liquida-150ml-2/",
 "eur": 4.25,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18210,6 +18234,7 @@
 "url": "https://esencialpack.com/producto/solomillo-de-cerdo-3-a-3-5lb-3/",
 "eur": 9.9,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18226,6 +18251,7 @@
 "url": "https://esencialpack.com/producto/picadillo-mdm-de-pollo-800g/",
 "eur": 2.8,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18242,6 +18268,7 @@
 "url": "https://esencialpack.com/producto/jamon-rapido-bravo-2kg-2/",
 "eur": 16.5,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18258,6 +18285,7 @@
 "url": "https://esencialpack.com/producto/carne-de-cerdo-troceada-3lb-3/",
 "eur": 8.6,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18274,6 +18302,7 @@
 "url": "https://esencialpack.com/producto/boliche-de-cerdo-5lb/",
 "eur": 15.5,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18290,6 +18319,7 @@
 "url": "https://esencialpack.com/producto/boliche-de-cerdo-10lb-3/",
 "eur": 28.3,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18306,6 +18336,7 @@
 "url": "https://esencialpack.com/producto/bistec-de-cerdo-3lb/",
 "eur": 8.9,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18407,6 +18438,7 @@
 "url": "https://esencialpack.com/producto/mermelada-gourmet-naranja-ext-410g-3/",
 "eur": 2.6,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18423,6 +18455,7 @@
 "url": "https://esencialpack.com/producto/mermelada-gourmet-frambuesa-ext-410g-3/",
 "eur": 4.07,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18439,6 +18472,7 @@
 "url": "https://esencialpack.com/producto/mermelada-gourmet-arandanos-ext-410g-3/",
 "eur": 3.71,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18812,6 +18846,7 @@
 "url": "https://esencialpack.com/producto/edulcorante-liquido-gourmet-140-ml-2/",
 "eur": 1.76,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18879,6 +18914,7 @@
 "url": "https://esencialpack.com/producto/caramelo-liquido-cosami-1-2-lt-3/",
 "eur": 5.82,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18963,6 +18999,7 @@
 "url": "https://esencialpack.com/producto/arroz-importado-optima-calidad-5lb-2/",
 "eur": 3.65,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18979,6 +19016,7 @@
 "url": "https://esencialpack.com/producto/arroz-blanco-grano-largo-virshaan-1kg-2/",
 "eur": 1.85,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -18995,6 +19033,7 @@
 "url": "https://esencialpack.com/producto/arroz-blanco-grano-largo-arbel-1kg-2/",
 "eur": 1.99,
 "provincias": [
+"Holguín",
 "Granma",
 "Santiago de Cuba",
 "Guantánamo"
@@ -20836,6 +20875,27 @@
 "cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2024/06/Ron-HC-Ritual-700ml-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
+"id": "137456",
+"nombre": "Ron Havana Club Añejo 3 Años 700ml",
+"url": "https://esencialpack.com/producto/ron-hc-anejo-3-anos-700ml/",
+"eur": 6.85,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2024/06/Ron-HC-Anejo-3-Anos-700ml-300x300.jpg"
 },
 {
 "tienda": "esencialpack",
