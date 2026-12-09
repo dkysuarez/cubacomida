@@ -6966,7 +6966,7 @@
 "id": "10931",
 "nombre": "Papas Prefritas VIMA bolsa 1KG",
 "url": "https://tiendahabana.com/producto/papas-prefritas-vima-bolsa-1kg/",
-"eur": 3.6,
+"eur": 3.9,
 "provincias": [
 "La Habana"
 ],
@@ -7078,7 +7078,7 @@
 "id": "9864",
 "nombre": "PLANCHA TIRAMISU VIMA (CONGELADO)",
 "url": "https://tiendahabana.com/producto/plancha-tiramisu-vima-14-febrero/",
-"eur": 21.9,
+"eur": 20.9,
 "provincias": [
 "La Habana"
 ],
@@ -14926,27 +14926,6 @@
 "cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2026/04/1Juego-de-cubiertos-de-25-piezas-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
-"id": "259140",
-"nombre": "Kit de Costura Básico Multiusos",
-"url": "https://esencialpack.com/producto/kit-de-costura-basico-multiusos/",
-"eur": 1.35,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/04/SET-DE-COSTURA-300x300.jpg"
 },
 {
 "tienda": "esencialpack",
