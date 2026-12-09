@@ -209,3 +209,7 @@ footer{margin-top:44px;padding-top:12px;border-top:1px solid var(--raya);font-si
 .gana-ya+.gana-ya{margin-top:8px}
 .pago{margin:16px 0}
 @media(min-width:900px){.pago{max-width:420px}}
+.al-dia{font-weight:600;margin-top:6px}
+.tarjeta .motivo{color:var(--tinta);font-weight:600}
+.tarjeta .cuando{opacity:.85}.tarjeta .cuando.viejo{color:var(--caro);font-weight:600;opacity:1}
+h3.lista{margin:18px 0 8px;font-size:20px}h3.lista.bien{color:var(--bien)}h3.lista.caro{color:var(--caro)}

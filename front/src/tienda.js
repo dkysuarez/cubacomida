@@ -43,6 +43,11 @@ export const tasa = m => m === 'CUP' ? D.tasas.cup_por_eur : m === 'USD' ? D.tas
 export const dinero = (e, m = S.pago) => { const v = e * tasa(m); return m === 'CUP' ? Math.round(v).toLocaleString('es-CU') + ' CUP' : m === 'USD' ? v.toFixed(2) + ' USD' : v.toFixed(2) + ' EUR' };
 export const precio = p => dinero(p.e, mon(p)); // lo que pide el vendedor, en su moneda
 export const enDolares = p => mon(p) === 'EUR' ? `Son ${dinero(p.e, 'USD')}` : '';
+// Cuándo se revisó el precio, contado en días de Cuba.
+const hoyCuba = () => new Date(Date.now() - 5 * 36e5).toISOString().slice(0, 10);
+export const dias = f => Math.round((new Date(hoyCuba()) - new Date(f)) / 864e5);
+export const hace = f => { const d = dias(f); return d <= 0 ? 'hoy' : d === 1 ? 'ayer' : `hace ${d} días` };
+export const revisado = () => recordar('r', () => visibles().reduce((m, p) => D.tiendas[p.t].f > m ? D.tiendas[p.t].f : m, ''));
 export const fecha = f => new Date(f + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long' });
 export const provincia = () => D.provincias[S.prov];
 let mem = {};

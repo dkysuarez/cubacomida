@@ -4,7 +4,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'preact/hook
 import { Dibujo, Icono, tono } from './dibujos.jsx';
 import './estilo.css';
 import { contarVisitas } from './visitas.js';
-import { D, S, cambio, cargar, conOtraMoneda, dinero, enDolares, escribir, fecha, grupo, juicio, mide, mon, ofertas, oir, plano, poner, precio, provincia, publicacion, rango, seguir, tamano, tamanos, tasa, telefono, tiposDe, usual, vestir, visibles } from './tienda.js';
+import { D, S, cambio, cargar, conOtraMoneda, dinero, enDolares, escribir, fecha, grupo, hace, dias, juicio, revisado, mide, mon, ofertas, oir, plano, poner, precio, provincia, publicacion, rango, seguir, tamano, tamanos, tasa, telefono, tiposDe, usual, vestir, visibles } from './tienda.js';
 
 // --- Piezas ---
 function Foto({ p, grande }) {
@@ -25,8 +25,9 @@ const Tarjeta = ({ p, nota }) => <li class="tarjeta">
     <Sello j={juicio(p)} />
     <span class="precio">{precio(p)}</span>{enDolares(p) && <small>{enDolares(p)}</small>}
     <span class="nombre">{p.v}</span>
-    {nota && <small>{nota}</small>}
+    {nota && <small class="motivo">{nota}</small>}
     <small>{D.tiendas[p.t].n}</small>
+    <small class={dias(D.tiendas[p.t].f) >= 3 ? 'cuando viejo' : 'cuando'}>Precio de {hace(D.tiendas[p.t].f)}</small>
   </a>
   <div class="rapido">{D.tiendas[p.t].c.whatsapp[0] ? <a class="boton si" href={escribir(D.tiendas[p.t].c.whatsapp[0], p)} target="_blank" rel="noopener" aria-label={`Escribir por WhatsApp a ${D.tiendas[p.t].n} sobre ${p.v}`}><Icono n="chat" />Escribir</a>
     : D.tiendas[p.t].c.telefono && <a class="boton si" href={`tel:+${D.tiendas[p.t].c.telefono}`} aria-label={`Llamar a ${D.tiendas[p.t].n}`}><Icono n="tel" />Llamar</a>}
@@ -81,10 +82,11 @@ const Categorias = () => <ul class="cats">{Object.entries(D.categorias).map(([k,
 
 function Comparacion({ k, t = usual(k), solo }) { // barato, promedio y caro de una misma cosa, en el mismo tamaño
   const { o } = t, p = o[0], max = o[o.length - 1].e, T = D.tipos[k].n;
-  const filas = o.length > 2 && max > p.e * 1.02 ? [['Más barato', p.e, 'barato'], ['Promedio', o.reduce((s, x) => s + x.e, 0) / o.length, 'medio'], ['Más caro', max, 'alto']] : [];
+  const filas = o.length > 1 && max > p.e * 1.02 ? [['Más barato', p.e, 'barato'], ...o.length > 2 ? [['Promedio', o.reduce((s, x) => s + x.e, 0) / o.length, 'medio']] : [], ['Más caro', max, 'alto']] : [];
   return <li class="compara">
     {!solo && <a class="cab" href={`#/p/${k}`}><Dibujo g={p.g} /><h3>{T}, {t.n}</h3></a>}
     <p class="nota">{o.length === 1 ? 'Una sola oferta' : `${o.length} ofertas`}{t.v > 1 ? ` de ${t.v} vendedores` : ` de ${D.tiendas[p.t].n}`}, {rango(t)}.</p>
+    {o.length === 1 && <p class="nota">Todavía no tenemos con qué compararlo. Cuando haya más ofertas de {t.n}, verás si está caro o barato.</p>}
     {filas.length > 0 && <ul class="tres" style={{ '--pv': S.pago === 'CUP' ? '116px' : '100px' }}>{filas.map(([n, e, c]) => <li key={c} class={c}><span>{n}</span><i><s style={{ '--w': e / max }} /></i><b>{dinero(e)}</b></li>)}</ul>}
     <a class="gana-ya" href={`#/x/${p.id}`}><span><em>{o.length > 1 ? 'El más barato' : 'La única oferta que tenemos'}</em>{p.v}<small>{D.tiendas[p.t].n}</small></span><b><em>Pagas</em>{precio(p)}{enDolares(p) && <small>{enDolares(p)}</small>}</b></a>
     {!solo && ofertas(k).length > 1 && <a class="todos" href={`#/p/${k}`}>{tamanos(k).length > 1 ? 'Ver más ofertas y otros tamaños' : 'Ver más ofertas'}</a>}
@@ -100,13 +102,16 @@ function Comparaciones({ ks, n = 8 }) {
 function Inicio() {
   const todo = visibles(), vistos = new Set();
   if (!todo.length) return <><Pago /><SinTienda /></>;
-  const buenos = todo.map(p => [juicio(p), p]).filter(([j]) => j?.c === 'bien').sort((a, b) => a[0].x - b[0].x).filter(([, p]) => !vistos.has(p.k) && vistos.add(p.k)).map(x => x[1]);
+  const marcados = c => todo.map(p => [juicio(p), p]).filter(([j]) => j?.c === c).sort((a, b) => c === 'bien' ? a[0].x - b[0].x : b[0].x - a[0].x).filter(([, p]) => !vistos.has(p.k + c) && vistos.add(p.k + c)), buenos = marcados('bien'), caros = marcados('caro'), f = revisado();
   return <>
-    <section class="pizarra"><h1>Lo más barato hoy en {provincia()}</h1><p>Comparamos {todo.length.toLocaleString('es')} ofertas de {new Set(todo.map(p => p.t)).size} vendedores. Elige una categoría o mira lo que más se compra.</p>
+    <section class="pizarra"><h1>Lo más barato hoy en {provincia()}</h1><p>Comparamos {todo.length.toLocaleString('es')} ofertas de {new Set(todo.map(p => p.t)).size} vendedores. Elige una categoría o mira lo que más se compra.</p><p class="al-dia">Precios revisados {hace(f)}, {fecha(f)}.</p>
       <ul class="atajos">{Object.entries(D.categorias).filter(([g]) => todo.some(p => p.g === g)).map(([g, n]) => <li key={g}><a href={`#/c/${g}`}><Dibujo g={g} /><span>{n}</span></a></li>)}</ul></section>
     <Pago /><h2>Lo que más se compra</h2><Comparaciones ks={D.basicos.filter(k => ofertas(k).length)} />
     <OtraMoneda n={conOtraMoneda().length} /><p class="nota">Cada precio es lo que pagas por el paquete completo, sin el envío.</p>
-    {buenos.length > 0 && <><h2>Muy por debajo de lo normal</h2><ul class="carril" tabindex="0" aria-label="Muy por debajo de lo normal">{buenos.slice(0, 14).map(p => <Tarjeta key={p.id} p={p} />)}</ul></>}
+    {(buenos.length > 0 || caros.length > 0) && <><h2>¿Está caro o barato?</h2><p>Comparamos cada producto con lo normal entre las ofertas del mismo tipo y del mismo tamaño.</p></>}
+    {buenos.length > 0 && <><h3 class="lista bien">Por debajo de lo normal</h3><ul class="carril" tabindex="0" aria-label="Por debajo de lo normal">{buenos.slice(0, 14).map(([j, p]) => <Tarjeta key={p.id} p={p} nota={j.d} />)}</ul></>}
+    {caros.length > 0 && <><h3 class="lista caro">Por encima de lo normal</h3><ul class="carril" tabindex="0" aria-label="Por encima de lo normal">{caros.slice(0, 14).map(([j, p]) => <Tarjeta key={p.id} p={p} nota={j.d} />)}</ul></>}
+    {!buenos.length && !caros.length && <p class="nota">Cuando tengamos más ofertas {S.pago === 'CUP' ? 'en CUP' : ''} del mismo producto, aquí verás lo que está caro y lo que está barato.</p>}
   </>;
 }
 
