@@ -19,6 +19,19 @@ function Foto({ p, grande }) {
 const Sello = ({ j }) => j && <span class={'sello ' + j.c}><Icono n={j.i} />{j.t}</span>;
 const Corazon = ({ p }) => <button class="corazon" aria-pressed={!!S.sigo[p.id]} aria-label={`Seguir ${p.v}`} onClick={() => seguir(p)}><Icono n="seguir" lleno={!!S.sigo[p.id]} /></button>;
 
+// Fila que se desliza. En la computadora lleva flechas, porque con el ratón no se ve que se mueve.
+function Carril({ n, children }) {
+  const r = useRef(), [lado, poner] = useState([false, true]);
+  const ver = () => { const e = r.current; e && poner([e.scrollLeft > 4, e.scrollLeft + e.clientWidth < e.scrollWidth - 4]) };
+  useEffect(() => { ver(); addEventListener('resize', ver); return () => removeEventListener('resize', ver) }, []);
+  const ir = d => r.current.scrollBy({ left: d * r.current.clientWidth * .85, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  return <div class="carril-con">
+    <ul class="carril" ref={r} tabindex="0" aria-label={n} onScroll={ver}>{children}</ul>
+    {lado[0] && <button class="flecha izq" onClick={() => ir(-1)} aria-label={`Ver anteriores de ${n}`}><Icono n="atras" /></button>}
+    {lado[1] && <button class="flecha der" onClick={() => ir(1)} aria-label={`Ver más de ${n}`}><Icono n="sigue" /></button>}
+  </div>;
+}
+
 const Tarjeta = ({ p, nota }) => <li class="tarjeta">
   <a href={`#/x/${p.t}/${p.i}`}>
     <Foto p={p} />
@@ -86,7 +99,7 @@ function Comparacion({ k, t = usual(k), solo }) { // barato, promedio y caro de 
   return <li class="compara">
     {!solo && <a class="cab" href={`#/p/${k}`}><Dibujo g={p.g} /><h3>{T}, {t.n}</h3></a>}
     <p class="nota">{o.length === 1 ? 'Una sola oferta' : `${o.length} ofertas`}{t.v > 1 ? ` de ${t.v} vendedores` : ` de ${D.tiendas[p.t].n}`}, {rango(t)}.</p>
-    {o.length === 1 && <p class="nota">Todavía no tenemos con qué compararlo. Cuando haya más ofertas de {t.n}, verás si está caro o barato.</p>}
+    {o.length === 1 && solo && <p class="nota">Todavía no tenemos con qué compararlo. Cuando haya más ofertas de {t.n}, verás si está caro o barato.</p>}
     {filas.length > 0 && <ul class="tres" style={{ '--pv': S.pago === 'CUP' ? '116px' : '100px' }}>{filas.map(([n, e, c]) => <li key={c} class={c}><span>{n}</span><i><s style={{ '--w': e / max }} /></i><b>{dinero(e)}</b></li>)}</ul>}
     <a class="gana-ya" href={`#/x/${p.id}`}><span><em>{o.length > 1 ? 'El más barato' : 'La única oferta que tenemos'}</em>{p.v}<small>{D.tiendas[p.t].n}</small></span><b><em>Pagas</em>{precio(p)}{enDolares(p) && <small>{enDolares(p)}</small>}</b></a>
     {!solo && ofertas(k).length > 1 && <a class="todos" href={`#/p/${k}`}>{tamanos(k).length > 1 ? 'Ver más ofertas y otros tamaños' : 'Ver más ofertas'}</a>}
@@ -99,19 +112,26 @@ function Comparaciones({ ks, n = 8 }) {
 }
 
 // --- Pantallas ---
+// Una línea por producto: qué es, quién lo vende más barato y cuánto cuesta. Los gráficos, al tocarla.
+function Fila({ k }) {
+  const t = usual(k), p = t.o[0], j = juicio(p);
+  return <li><a href={`#/p/${k}`}><Dibujo g={p.g} /><span class="que"><b>{D.tipos[k].n}, {t.n}</b><small>{t.v > 1 ? `El más barato de ${t.v} vendedores: ` : ''}{D.tiendas[p.t].n}</small></span>
+    <span class="cuanto"><b>{precio(p)}</b>{j?.c === 'bien' && <small class="bien">Buen precio</small>}</span><Icono n="sigue" /></a></li>;
+}
+
 function Inicio() {
   const todo = visibles(), vistos = new Set();
   if (!todo.length) return <><Pago /><SinTienda /></>;
   const marcados = c => todo.map(p => [juicio(p), p]).filter(([j]) => j?.c === c).sort((a, b) => c === 'bien' ? a[0].x - b[0].x : b[0].x - a[0].x).filter(([, p]) => !vistos.has(p.k + c) && vistos.add(p.k + c)), buenos = marcados('bien'), caros = marcados('caro'), f = revisado();
+  const ks = D.basicos.filter(k => ofertas(k).length);
   return <>
-    <section class="pizarra"><h1>Lo más barato hoy en {provincia()}</h1><p>Comparamos {todo.length.toLocaleString('es')} ofertas de {new Set(todo.map(p => p.t)).size} vendedores. Elige una categoría o mira lo que más se compra.</p><p class="al-dia">Precios revisados {hace(f)}, {fecha(f)}.</p>
+    <section class="pizarra"><h1>¿Dónde está más barata la comida hoy?</h1><p>Precios de tiendas online y de grupos de Facebook de {provincia()}, en un solo lugar. Tocas, comparas y le escribes a quien vende.</p><p class="al-dia">Precios revisados {hace(f)}, {fecha(f)}.</p>
       <ul class="atajos">{Object.entries(D.categorias).filter(([g]) => todo.some(p => p.g === g)).map(([g, n]) => <li key={g}><a href={`#/c/${g}`}><Dibujo g={g} /><span>{n}</span></a></li>)}</ul></section>
-    <Pago /><h2>Lo que más se compra</h2><Comparaciones ks={D.basicos.filter(k => ofertas(k).length)} />
-    <OtraMoneda n={conOtraMoneda().length} /><p class="nota">Cada precio es lo que pagas por el paquete completo, sin el envío.</p>
-    {(buenos.length > 0 || caros.length > 0) && <><h2>¿Está caro o barato?</h2><p>Comparamos cada producto con lo normal entre las ofertas del mismo tipo y del mismo tamaño.</p></>}
-    {buenos.length > 0 && <><h3 class="lista bien">Por debajo de lo normal</h3><ul class="carril" tabindex="0" aria-label="Por debajo de lo normal">{buenos.slice(0, 14).map(([j, p]) => <Tarjeta key={p.id} p={p} nota={j.d} />)}</ul></>}
-    {caros.length > 0 && <><h3 class="lista caro">Por encima de lo normal</h3><ul class="carril" tabindex="0" aria-label="Por encima de lo normal">{caros.slice(0, 14).map(([j, p]) => <Tarjeta key={p.id} p={p} nota={j.d} />)}</ul></>}
-    {!buenos.length && !caros.length && <p class="nota">Cuando tengamos más ofertas {S.pago === 'CUP' ? 'en CUP' : ''} del mismo producto, aquí verás lo que está caro y lo que está barato.</p>}
+    <Pago />
+    <h2>Lo más barato hoy</h2><ul class="filas">{ks.map(k => <Fila key={k} k={k} />)}</ul>
+    <OtraMoneda n={conOtraMoneda().length} />
+    {buenos.length > 0 && <><h2>Buenos precios</h2><p>Cuestan menos que lo normal para su tamaño.</p><Carril n="Buenos precios">{buenos.slice(0, 14).map(([j, p]) => <Tarjeta key={p.id} p={p} nota={j.d} />)}</Carril></>}
+    {caros.length > 0 && <><h2>Cuidado, están caros</h2><p>Cuestan más que lo normal para su tamaño. Busca otro vendedor.</p><Carril n="Están caros">{caros.slice(0, 14).map(([j, p]) => <Tarjeta key={p.id} p={p} nota={j.d} />)}</Carril></>}
   </>;
 }
 
@@ -159,7 +179,7 @@ function Producto({ id }) {
     <h2>Contactar a {D.tiendas[p.t].n}</h2><Contacto t={p.t} p={p} />
     <p class="nota">Precio revisado el {fecha(f)}. Llega a {p.p.map(x => D.provincias[x]).join(', ') || 'donde indique la tienda'}.</p></div></div>
     <h2>¿Ha subido o bajado?</h2>{pts.length > 1 ? <><p>{c.t}.</p><Linea key={id} pts={pts} m={mon(p)} /></> : <p>No ha cambiado desde que lo anotamos.</p>}
-    {t && t.o.length > 1 && <><h2>Otros de {t.n}, del más barato al más caro</h2><ul class="carril" tabindex="0" aria-label={`Otros de ${t.n}`}>{t.o.filter(x => x !== p).slice(0, 12).map(x => <Tarjeta key={x.id} p={x} />)}</ul></>}</>;
+    {t && t.o.length > 1 && <><h2>Otros de {t.n}, del más barato al más caro</h2><Carril n={`Otros de ${t.n}`}>{t.o.filter(x => x !== p).slice(0, 12).map(x => <Tarjeta key={x.id} p={x} />)}</Carril></>}</>;
 }
 
 function Vendedores() {
@@ -230,7 +250,7 @@ function App() {
     {dias >= 2 && <p class="viejo" role="status">Estos precios son de hace {dias} días. Conéctate para ver los de hoy.</p>}
     <div class="marco">
       <aside aria-label="Categorías y filtros"><nav><ul>{Object.entries(D.categorias).map(([k, t]) => <li key={k}><a href={`#/c/${k}`} style={{ '--tono': tono(k) }} aria-current={v === 'c' && a === k ? 'page' : null}><Dibujo g={k} />{t}</a></li>)}</ul></nav><Lugar /><Tiendas /></aside>
-      <main ref={main} tabindex="-1">{pantalla}<footer><p>Cada precio está en la moneda que pide el vendedor. Lo que se paga en CUP se compara aparte. Entre euros y dólares usamos 1 EUR = {D.tasas.usd_por_eur.toFixed(2)} USD.</p><p>CubaComida reúne y compara precios. El trato es directo entre tú y quien vende. Contamos las visitas sin cookies y sin saber quién eres.</p></footer></main>
+      <main ref={main} tabindex="-1">{pantalla}<footer><p>Cada precio es lo que pagas por el paquete completo, sin el envío, y en la moneda que pide el vendedor. Lo que se paga en CUP se compara aparte. Entre euros y dólares usamos 1 EUR = {D.tasas.usd_por_eur.toFixed(2)} USD.</p><p>CubaComida reúne y compara precios. El trato es directo entre tú y quien vende. Contamos las visitas sin cookies y sin saber quién eres.</p></footer></main>
     </div>
     <nav class="abajo" aria-label="Principal"><ul>{Menu.map(([h, i, t]) => <li key={h}><a href={'#/' + h} aria-current={aqui(h)}><Icono n={i} lleno={aqui(h) && (i === 'inicio' || i === 'seguir')} />{t}</a></li>)}</ul></nav>
     <Aviso /><Ajustes />
