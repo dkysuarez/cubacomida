@@ -34,7 +34,7 @@ TIPOS = {
     # Desde aquí no salen en la tablilla de básicos, pero sí se comparan entre sí.
     "garbanzo": ("Garbanzos secos", "lb", 2, r"^garbanzos?\b", r"cocid|jardinera|madrilena|frasco|salmuera|diamir|cister|vima|coviran|verdura|chorizo|2[.,]5 kg|\bcon |\ba la "),
     "lenteja": ("Lentejas secas", "lb", 2, r"^lentejas?\b", r"cocid|diamir|cister|vima|chorizo|2[.,]5 kg|jardinera|\bcon |\ba la |frasco"),
-    "pasta": ("Pastas cortas y otras", "lb", 2, r"^(pasta )?(elbow|penne|fusilli|rigatoni|fettuccine)|^pasta (macarrones|galo|lazana)", r"$^"),
+    "pasta": ("Pastas cortas y otras", "lb", 2, r"^(pasta )?(elbow|penne|fusilli|rigatoni|fettuccine)|^pasta (macarrones|galo)", r"lasa|laza"),
     "pescado": ("Pescado congelado", "lb", 2, r"^(filetes?|rodajas?|tronquitos|lomos premium)\b", r"pollo|cerdo|\bres\b|pavo|carnero|aceite|empaniz|apanad|salmon|espada|\blatas?\b|enlatad|pota|\bpina\b|limon|naranja|pepin|deshidrat|almibar|platano|papa|cebolla|manzana|fruta|jalapen|pimiento|remolacha|betabel"),
     "atun": ("Atún en lata", "lb", 1, r"^atun\b", r"lomo rojo|rodaja|ensalada|ahumad|aleta amarilla fresc"),
     "salchicha": ("Salchichas", "lb", 1, r"^salchichas?\b", r"con frijol"),
