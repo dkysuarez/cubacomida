@@ -5,6 +5,20 @@
 "productos": [
 {
 "tienda": "tiendahabana",
+"id": "38394",
+"nombre": "Papas Prefritas 7/7 GOYA bolsa 794 Gr",
+"url": "https://tiendahabana.com/producto/papas-prefritas-7-7-goya-bolsa-794-gr/",
+"eur": 3.5,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2026/12/grok-image-4c44361c-e8a1-454b-bb95-87a19acae30f.jpg?fit=300%2C300&ssl=1"
+},
+{
+"tienda": "tiendahabana",
 "id": "38391",
 "nombre": "Queso Azul VIMA 3 kg APROX",
 "url": "https://tiendahabana.com/producto/queso-azul-vima-3-kg-aprox/",
@@ -6515,20 +6529,6 @@
 },
 {
 "tienda": "tiendahabana",
-"id": "15222",
-"nombre": "Chocolate Sandwich LU MILKA (suizo) Tableta 87 gr",
-"url": "https://tiendahabana.com/producto/chocolate-sandwich-lu-milka-suizo-tableta-87-gr/",
-"eur": 2.21,
-"provincias": [
-"La Habana"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://i0.wp.com/tiendahabana.com/wp-content/uploads/2023/09/mil4.webp?fit=300%2C300&ssl=1"
-},
-{
-"tienda": "tiendahabana",
 "id": "15102",
 "nombre": "Whisky Chanceler 1 L",
 "url": "https://tiendahabana.com/producto/whisky-chanceler-1-l/",
@@ -12299,20 +12299,6 @@
 },
 {
 "tienda": "esencialpack",
-"id": "288018",
-"nombre": "Helado Gustatini Sabor Mantecado 500ml",
-"url": "https://esencialpack.com/producto/helado-gustatini-sabor-mantecado-500ml/",
-"eur": 2.25,
-"provincias": [
-"La Habana"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/11/helado-gustatini-sabor-mantecado-500ml-4504-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
 "id": "288016",
 "nombre": "Helado Gustatini Sabor Frutos del Bosque 500ml",
 "url": "https://esencialpack.com/producto/helado-gustatini-sabor-frutos-del-bosque-500ml/",
@@ -12876,27 +12862,6 @@
 },
 {
 "tienda": "esencialpack",
-"id": "283568",
-"nombre": "Queso Crema Gustatini 300g",
-"url": "https://esencialpack.com/producto/queso-crema-gustatini-300g/",
-"eur": 3.99,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/10/queso-crema-gustatini-300g-4385-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
 "id": "283510",
 "nombre": "Cuartos Traseros de Pollo Mar Jac 10Lb",
 "url": "https://esencialpack.com/producto/cuartos-y-traseros-de-pollo-mar-jac-10lb/",
@@ -12919,7 +12884,7 @@
 {
 "tienda": "esencialpack",
 "id": "283506",
-"nombre": "Caja Cuartos y Traseros de Pollo MAR JAC 10Lb",
+"nombre": "Caja Cuartos y Traseros de Pollo MAR JAC 4 bolsas de 10Lb",
 "url": "https://esencialpack.com/producto/caja-cuartos-y-traseros-de-pollo-mar-jac-10lb/",
 "eur": 36.0,
 "provincias": [
@@ -13441,6 +13406,66 @@
 },
 {
 "tienda": "esencialpack",
+"id": "279668",
+"nombre": "Yogur Saborizado Guanábana Gustatini 4Lt",
+"url": "https://esencialpack.com/producto/yogur-saborizado-guanabana-gustatini-4lt/",
+"eur": 15.83,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/09/4076-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
+"id": "279664",
+"nombre": "Yogur Fresa Gustatini 4Lt",
+"url": "https://esencialpack.com/producto/yogur-fresa-gustatini-4lt/",
+"eur": 15.83,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/09/4074-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
+"id": "279660",
+"nombre": "Yogur Natural Gustatini 4Lt",
+"url": "https://esencialpack.com/producto/yogur-natural-gustatini-4lt/",
+"eur": 15.83,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/09/4073-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
 "id": "279270",
 "nombre": "Jabón en Crema Rosa Mosqueta Amalfi 500ml",
 "url": "https://esencialpack.com/producto/jabon-en-crema-rosa-mosqueta-amalfi-500-ml/",
@@ -13742,6 +13767,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "cerdo",
@@ -13758,6 +13784,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "cerdo",
@@ -13774,6 +13801,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "res",
@@ -13790,6 +13818,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "res",
@@ -13806,6 +13835,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "res",
@@ -13822,6 +13852,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "cerdo",
@@ -13838,6 +13869,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "cerdo",
@@ -13854,6 +13886,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "picadillo_res",
@@ -13870,6 +13903,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "picadillo_cerdo",
@@ -13886,6 +13920,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "res",
@@ -13902,6 +13937,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "res",
@@ -13946,6 +13982,24 @@
 "cant": 2.2046,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2026/09/4007-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
+"id": "277651",
+"nombre": "Yogur Sabor Naranja Piña Gustatini 1Lt",
+"url": "https://esencialpack.com/producto/yogur-sabor-naranja-pina-gustatini-1lt/",
+"eur": 4.17,
+"provincias": [
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Cienfuegos"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/09/4003-300x300.jpg"
 },
 {
 "tienda": "esencialpack",
@@ -14236,6 +14290,27 @@
 },
 {
 "tienda": "esencialpack",
+"id": "263555",
+"nombre": "Bistec de Res Premium Columba 1Kg",
+"url": "https://esencialpack.com/producto/bistec-de-res-premium-columba-1kg/",
+"eur": 8.95,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus"
+],
+"tipo": "res",
+"cant": 2.2046,
+"variable": false,
+"foto": "https://esencialpack.com/wp-content/uploads/2026/06/Bistec-de-res-Columba-1kg-300x300.jpg"
+},
+{
+"tienda": "esencialpack",
 "id": "263483",
 "nombre": "Combo Fiesta Dulce",
 "url": "https://esencialpack.com/producto/combo-fiesta-dulce/",
@@ -14247,69 +14322,6 @@
 "cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2026/12/3456-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
-"id": "263339",
-"nombre": "Todo listo en un 2×3",
-"url": "https://esencialpack.com/producto/todo-listo-en-un-2x3/",
-"eur": 58.24,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/3465-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
-"id": "263330",
-"nombre": "Cena en Familia",
-"url": "https://esencialpack.com/producto/cena-en-familia/",
-"eur": 60.1,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/3466-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
-"id": "263326",
-"nombre": "El más Top",
-"url": "https://esencialpack.com/producto/el-mas-top/",
-"eur": 78.39,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/3457-300x300.jpg"
 },
 {
 "tienda": "esencialpack",
@@ -14690,27 +14702,6 @@
 },
 {
 "tienda": "esencialpack",
-"id": "259624",
-"nombre": "Combo Premium Variado",
-"url": "https://esencialpack.com/producto/combo-premium-variado/",
-"eur": 68.37,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/combo-premium-variado-3289-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
 "id": "259609",
 "nombre": "Combo Hogar Esencial",
 "url": "https://esencialpack.com/producto/combo-hogar-completo-2/",
@@ -14729,27 +14720,6 @@
 "cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2026/12/3290-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
-"id": "259607",
-"nombre": "Combo Mesa Llena",
-"url": "https://esencialpack.com/producto/combo-mesa-llena/",
-"eur": 72.78,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/combo-mesa-llena-3287-300x300.jpg"
 },
 {
 "tienda": "esencialpack",
@@ -16517,90 +16487,6 @@
 },
 {
 "tienda": "esencialpack",
-"id": "256229",
-"nombre": "Combo La Despensa",
-"url": "https://esencialpack.com/producto/combo-la-despensa/",
-"eur": 111.9,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/2909-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
-"id": "256228",
-"nombre": "Combo Resolviendo",
-"url": "https://esencialpack.com/producto/combo-resolviendo/",
-"eur": 95.99,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/2908-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
-"id": "256226",
-"nombre": "Combo Hogar Completo Familiar",
-"url": "https://esencialpack.com/producto/combo-hogar-completo/",
-"eur": 94.93,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/2906-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
-"id": "256225",
-"nombre": "Combo Proteína Variada Familiar",
-"url": "https://esencialpack.com/producto/combo-proteina-variada/",
-"eur": 93.4,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/combo-proteina-variada-familiar-2905-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
 "id": "256180",
 "nombre": "Lámpara Led recargable 20W/800MA/15cm",
 "url": "https://esencialpack.com/producto/lampara-led-recargable-20w/",
@@ -16783,27 +16669,6 @@
 },
 {
 "tienda": "esencialpack",
-"id": "255693",
-"nombre": "Frijol Negro Sebraz 1Kg",
-"url": "https://esencialpack.com/producto/frijol-negro-sebraz-1kg/",
-"eur": 1.65,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": "frijol",
-"cant": 2.2046,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/02/Frijol-Negro-Sebraz-1Kg-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
 "id": "255539",
 "nombre": "Jabón de Lavar Jumbo Color Crema 170g",
 "url": "https://esencialpack.com/producto/jabon-de-lavar-jumbo-color-crema-170g/",
@@ -16843,27 +16708,6 @@
 "cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2026/02/Toallita-Humeda-Elegance-120-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
-"id": "255500",
-"nombre": "Hamburguesas de Res Plena 2ud de 90g",
-"url": "https://esencialpack.com/producto/hamburguesas-de-res-plena-2ud-de-90g/",
-"eur": 1.15,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/02/Hambuerguesas-de-Res-2x90g-300x300.jpg"
 },
 {
 "tienda": "esencialpack",
@@ -17055,6 +16899,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -17071,6 +16916,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -17087,6 +16933,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -17103,6 +16950,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -17119,6 +16967,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -17203,6 +17052,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -17219,6 +17069,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "chorizo",
@@ -17388,6 +17239,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -17523,6 +17375,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "aceite",
@@ -18270,6 +18123,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -18286,6 +18140,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -18302,6 +18157,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -18318,6 +18174,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -18385,6 +18242,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "cerdo",
@@ -18401,6 +18259,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "picadillo_mdm",
@@ -18417,6 +18276,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -18433,6 +18293,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "cerdo",
@@ -18449,6 +18310,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "cerdo",
@@ -18465,6 +18327,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "cerdo",
@@ -18481,6 +18344,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "cerdo",
@@ -18582,6 +18446,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "mermelada",
@@ -18598,6 +18463,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "mermelada",
@@ -18614,6 +18480,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "mermelada",
@@ -18987,6 +18854,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -19054,6 +18922,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": null,
@@ -19138,6 +19007,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "arroz",
@@ -19154,6 +19024,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "arroz",
@@ -19170,6 +19041,7 @@
 "provincias": [
 "Holguín",
 "Granma",
+"Santiago de Cuba",
 "Guantánamo"
 ],
 "tipo": "arroz",
@@ -20211,27 +20083,6 @@
 "cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2024/11/Estropajo-10-uds-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
-"id": "160037",
-"nombre": "Lentejas Pardas Arbel 1kg",
-"url": "https://esencialpack.com/producto/lentejas-pardas-arbel-1kg/",
-"eur": 2.41,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": "lenteja",
-"cant": 2.2046,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2025/04/Lenteja-Arbel-1kg-300x300.jpg"
 },
 {
 "tienda": "esencialpack",
@@ -21747,48 +21598,6 @@
 },
 {
 "tienda": "esencialpack",
-"id": "75713",
-"nombre": "Combo Relámpago",
-"url": "https://esencialpack.com/producto/combo-relampago/",
-"eur": 70.75,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/2553-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
-"id": "75665",
-"nombre": "Combo Cárnico 100% Proteína",
-"url": "https://esencialpack.com/producto/la-habana-combo-carnico/",
-"eur": 108.75,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/combo-carnico-100-proteina-2556-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
 "id": "64184",
 "nombre": "1 Tina de Helado 4 lts (Habana)",
 "url": "https://esencialpack.com/producto/1-tina-de-helado-4-lts/",
@@ -21871,27 +21680,6 @@
 },
 {
 "tienda": "esencialpack",
-"id": "54412",
-"nombre": "Combo El Rápidito",
-"url": "https://esencialpack.com/producto/combo-el-rapidito/",
-"eur": 89.38,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/2695-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
 "id": "53489",
 "nombre": "Frazada de Piso",
 "url": "https://esencialpack.com/producto/frazada-de-piso/",
@@ -21969,48 +21757,6 @@
 },
 {
 "tienda": "esencialpack",
-"id": "49237",
-"nombre": "Combo Familión",
-"url": "https://esencialpack.com/producto/combo-familion/",
-"eur": 125.08,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/2704-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
-"id": "44280",
-"nombre": "Combo Pescado",
-"url": "https://esencialpack.com/producto/combo-pescado/",
-"eur": 85.71,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/2745-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
 "id": "43020",
 "nombre": "Bayetas multiusos 6 ud",
 "url": "https://esencialpack.com/producto/bayetas-multiusos-6-ud/",
@@ -22032,27 +21778,6 @@
 },
 {
 "tienda": "esencialpack",
-"id": "42849",
-"nombre": "Combo El Pollero",
-"url": "https://esencialpack.com/producto/combo-caja-de-pollo-acite-queso/",
-"eur": 78.27,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/2750-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
 "id": "37017",
 "nombre": "Combo Motivito",
 "url": "https://esencialpack.com/producto/la-habana-combo-fiesta/",
@@ -22064,27 +21789,6 @@
 "cant": null,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2026/12/2777-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
-"id": "36418",
-"nombre": "Combo Super Pluss",
-"url": "https://esencialpack.com/producto/la-habana-combo-super-pluss/",
-"eur": 98.55,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/2779-300x300.jpg"
 },
 {
 "tienda": "esencialpack",
@@ -22204,48 +21908,6 @@
 "cant": 3.0,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2021/08/Bistec-de-cerdo-3Lb-2-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
-"id": "13277",
-"nombre": "Combo Mixto",
-"url": "https://esencialpack.com/producto/la-habana-combo-mixto/",
-"eur": 97.45,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/combo-mixto-2840-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
-"id": "13231",
-"nombre": "Combo Básico",
-"url": "https://esencialpack.com/producto/la-habana-combo-basico/",
-"eur": 98.94,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/12/2911-300x300.jpg"
 }
 ]
 },
@@ -27201,6 +26863,76 @@
 "productos": [
 {
 "tienda": "superexitus",
+"id": "84669",
+"nombre": "Detergente en polvo 500g – Aldaketa",
+"url": "https://superexitus.com/producto/detergente-en-polvo-500g-aldaketa/",
+"eur": 1.95,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://superexitus.com/wp-content/uploads/2026/12/HFV01535-430x430.jpeg"
+},
+{
+"tienda": "superexitus",
+"id": "84667",
+"nombre": "Chicle Tattoo 9g – Roly",
+"url": "https://superexitus.com/producto/chicle-tattoo-9g-roly/",
+"eur": 0.25,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://superexitus.com/wp-content/uploads/2026/12/AFV05303-430x430.jpg"
+},
+{
+"tienda": "superexitus",
+"id": "84665",
+"nombre": "Galleta con malvavisco y cobertura sabor chocolate Minipaye 12gr – Las Delicias",
+"url": "https://superexitus.com/producto/galleta-con-malvavisco-y-cobertura-sabor-chocolate-minipaye-12gr-las-delicias/",
+"eur": 0.2,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://superexitus.com/wp-content/uploads/2026/12/AFV05302-430x430.jpg"
+},
+{
+"tienda": "superexitus",
+"id": "84663",
+"nombre": "Paquete de pastillitas 50u – Las Delicias",
+"url": "https://superexitus.com/producto/paquete-de-pastillitas-50u-las-delicias/",
+"eur": 2.99,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://superexitus.com/wp-content/uploads/2026/12/AFV05301-430x430.jpg"
+},
+{
+"tienda": "superexitus",
+"id": "84661",
+"nombre": "Galleta salada con sabor a queso ZIPS 34gr – Las Delicias",
+"url": "https://superexitus.com/producto/galleta-salada-con-sabor-a-queso-zips-34gr-las-delicias/",
+"eur": 0.35,
+"provincias": [
+"La Habana"
+],
+"tipo": "galleta",
+"cant": 0.075,
+"variable": false,
+"foto": "https://superexitus.com/wp-content/uploads/2026/12/AFV05300-430x430.jpg"
+},
+{
+"tienda": "superexitus",
 "id": "83909",
 "nombre": "Dulce de Coco 3160g – Conchita",
 "url": "https://superexitus.com/producto/dulce-de-coco-3160g-conchita/",
@@ -27453,34 +27185,6 @@
 },
 {
 "tienda": "superexitus",
-"id": "83544",
-"nombre": "Yogurt probiótico coágulo sabor naranja-piña 4L – Lialy’s",
-"url": "https://superexitus.com/producto/yogurt-probiotico-coagulo-sabor-naranja-pina-4l-lialys/",
-"eur": 11.98,
-"provincias": [
-"La Habana"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://superexitus.com/wp-content/uploads/2026/12/AFV05281-430x430.jpeg"
-},
-{
-"tienda": "superexitus",
-"id": "83542",
-"nombre": "Yogurt probiótico coágulo natural azucarado 4L – Lialy’s",
-"url": "https://superexitus.com/producto/yogurt-probiotico-coagulo-natural-azucarado-4l-lialys/",
-"eur": 11.98,
-"provincias": [
-"La Habana"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://superexitus.com/wp-content/uploads/2026/12/AFV05280-430x430.jpeg"
-},
-{
-"tienda": "superexitus",
 "id": "83539",
 "nombre": "Yogurt probiótico coágulo natural sin azúcar 4L – Lialy’s",
 "url": "https://superexitus.com/producto/yogurt-probiotico-coagulo-natural-sin-azucar-4l-lialys/",
@@ -27492,20 +27196,6 @@
 "cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/12/AFV05279-430x430.jpeg"
-},
-{
-"tienda": "superexitus",
-"id": "83531",
-"nombre": "Yogurt probiótico coágulo sabor naranja 1L – Lialy’s",
-"url": "https://superexitus.com/producto/yogurt-probiotico-coagulo-sabor-naranja-1l-lialys/",
-"eur": 3.53,
-"provincias": [
-"La Habana"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://superexitus.com/wp-content/uploads/2026/12/AFV05275-430x447.jpeg"
 },
 {
 "tienda": "superexitus",
@@ -27982,20 +27672,6 @@
 "cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/11/AFV05219-430x430.jpeg"
-},
-{
-"tienda": "superexitus",
-"id": "79383",
-"nombre": "Croquetas de Pollo 20 unidades – Delicias",
-"url": "https://superexitus.com/producto/croquetas-de-pollo-20-unidades-delicias/",
-"eur": 1.59,
-"provincias": [
-"La Habana"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://superexitus.com/wp-content/uploads/2026/11/AFV05200-430x430.jpg"
 },
 {
 "tienda": "superexitus",
@@ -29102,6 +28778,20 @@
 "cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/10/TFV00014-430x430.jpg"
+},
+{
+"tienda": "superexitus",
+"id": "70852",
+"nombre": "Pechuga de Pollo 2.2lb – Y&D",
+"url": "https://superexitus.com/producto/pechuga-de-pollo-2-2lb-yd/",
+"eur": 11.93,
+"provincias": [
+"La Habana"
+],
+"tipo": "pechuga",
+"cant": 2.2,
+"variable": false,
+"foto": "https://superexitus.com/wp-content/uploads/2026/09/AFV05002-430x430.jpg"
 },
 {
 "tienda": "superexitus",
@@ -30883,6 +30573,20 @@
 },
 {
 "tienda": "superexitus",
+"id": "46931",
+"nombre": "Jamón Vicking Especial 500g – Y&D",
+"url": "https://superexitus.com/producto/jamon-vicking-especial-500g-yd/",
+"eur": 8.67,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://superexitus.com/wp-content/uploads/2026/03/AFV04648-430x430.jpg"
+},
+{
+"tienda": "superexitus",
 "id": "46506",
 "nombre": "Rigatoni paquete 500g – Poiatti",
 "url": "https://superexitus.com/producto/rigatoni-paquete-500g-poiatti/",
@@ -31452,20 +31156,6 @@
 ],
 "tipo": "res",
 "cant": 5.7,
-"variable": false,
-"foto": "https://superexitus.com/wp-content/uploads/2025/06/AFV04033-430x430.jpeg"
-},
-{
-"tienda": "superexitus",
-"id": "22928",
-"nombre": "Boliche de Res 5,6Lb Aprox. – Friboi",
-"url": "https://superexitus.com/producto/boliche-de-res-friboi-de-56-lb-aprox/",
-"eur": 30.51,
-"provincias": [
-"La Habana"
-],
-"tipo": "res",
-"cant": 5.6,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2025/06/AFV04033-430x430.jpeg"
 },
@@ -39778,6 +39468,34 @@
 },
 {
 "tienda": "alawao",
+"id": "654741",
+"nombre": "Choco Milk",
+"url": "https://alawao.com/producto/choco-milk/",
+"eur": 4.95,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus",
+"Ciego de Ávila",
+"Camagüey",
+"Las Tunas",
+"Holguín",
+"Granma",
+"Santiago de Cuba",
+"Guantánamo"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://alawao.com/wp-content/uploads/2024/11/cuba-alimentos-restaurantes-viajes-envios-medicina-Choco-Milk-300x300.png"
+},
+{
+"tienda": "alawao",
 "id": "663303",
 "nombre": "Combo Proteínas",
 "url": "https://alawao.com/producto/combo-proteinas/",
@@ -39915,6 +39633,118 @@
 "cant": null,
 "variable": false,
 "foto": "https://alawao.com/wp-content/uploads/2024/11/cuba-alimentos-restaurantes-viajes-envios-medicina-cafe-bustelo-capsulas-1-300x300.jpg"
+},
+{
+"tienda": "alawao",
+"id": "673744",
+"nombre": "Combo Kiosko",
+"url": "https://alawao.com/producto/combo-kiosko/",
+"eur": 168.95,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus",
+"Ciego de Ávila",
+"Camagüey",
+"Las Tunas",
+"Holguín",
+"Granma",
+"Santiago de Cuba",
+"Guantánamo"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://alawao.com/wp-content/uploads/2024/12/cuba-alimentos-restaurantes-viajes-envios-medicina-combo-kiosko-300x300.png"
+},
+{
+"tienda": "alawao",
+"id": "675775",
+"nombre": "Combo Mercadona",
+"url": "https://alawao.com/producto/combo-mercadona/",
+"eur": 97.48,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus",
+"Ciego de Ávila",
+"Camagüey",
+"Las Tunas",
+"Holguín",
+"Granma",
+"Santiago de Cuba",
+"Guantánamo"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://alawao.com/wp-content/uploads/2024/12/cuba-alimentos-restaurantes-viajes-envios-medicina-combo-bodegon-300x300.png"
+},
+{
+"tienda": "alawao",
+"id": "675786",
+"nombre": "Combo Jabuco",
+"url": "https://alawao.com/producto/combo-jabuco/",
+"eur": 171.95,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus",
+"Ciego de Ávila",
+"Camagüey",
+"Las Tunas",
+"Holguín",
+"Granma",
+"Santiago de Cuba",
+"Guantánamo"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://alawao.com/wp-content/uploads/2024/12/cuba-alimentos-restaurantes-viajes-envios-medicina-combo-jabuco-300x300.png"
+},
+{
+"tienda": "alawao",
+"id": "675788",
+"nombre": "Combo Bodegón",
+"url": "https://alawao.com/producto/combo-bodegon-2/",
+"eur": 157.95,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus",
+"Ciego de Ávila",
+"Camagüey",
+"Las Tunas",
+"Holguín",
+"Granma",
+"Santiago de Cuba",
+"Guantánamo"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://alawao.com/wp-content/uploads/2024/12/cuba-alimentos-restaurantes-viajes-envios-medicina-combo-bodegon-1-300x300.png"
 },
 {
 "tienda": "alawao",
@@ -40279,6 +40109,34 @@
 "cant": null,
 "variable": false,
 "foto": "https://alawao.com/wp-content/uploads/2025/01/cuba-alimentos-restaurantes-viajes-envios-medicina-atun-claro-aceite-vegetal-300x300.jpg"
+},
+{
+"tienda": "alawao",
+"id": "815709",
+"nombre": "Maníes",
+"url": "https://alawao.com/producto/manies/",
+"eur": 0.95,
+"provincias": [
+"Pinar del Río",
+"Artemisa",
+"La Habana",
+"Mayabeque",
+"Matanzas",
+"Villa Clara",
+"Cienfuegos",
+"Sancti Spíritus",
+"Ciego de Ávila",
+"Camagüey",
+"Las Tunas",
+"Holguín",
+"Granma",
+"Santiago de Cuba",
+"Guantánamo"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://alawao.com/wp-content/uploads/2025/02/cuba-alimentos-restaurantes-viajes-envios-medicina-mani-salado-49g-300x300.jpg"
 },
 {
 "tienda": "alawao",
@@ -41959,34 +41817,6 @@
 "cant": null,
 "variable": false,
 "foto": "https://alawao.com/wp-content/uploads/2025/08/cuba-alimentos-restaurantes-viajes-envios-medicina-Gengibre-selecto-300x300.jpg"
-},
-{
-"tienda": "alawao",
-"id": "1054960",
-"nombre": "Azúcar Blanca Energy",
-"url": "https://alawao.com/producto/azucar-blanca-energy/",
-"eur": 3.95,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus",
-"Ciego de Ávila",
-"Camagüey",
-"Las Tunas",
-"Holguín",
-"Granma",
-"Santiago de Cuba",
-"Guantánamo"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://alawao.com/wp-content/uploads/2024/08/cuba-alimentos-restaurantes-viajes-envios-medicina-azucar-energy-300x300.jpeg"
 },
 {
 "tienda": "alawao",
