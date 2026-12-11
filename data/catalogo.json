@@ -1,7 +1,7 @@
 {
 "tiendas": {
 "tiendahabana": {
-"fecha": "2026-12-10",
+"fecha": "2026-12-11",
 "productos": [
 {
 "tienda": "tiendahabana",
@@ -8546,7 +8546,7 @@
 ]
 },
 "lafamilyshop": {
-"fecha": "2026-12-10",
+"fecha": "2026-12-11",
 "productos": [
 {
 "tienda": "lafamilyshop",
@@ -8829,22 +8829,6 @@
 "cant": null,
 "variable": false,
 "foto": "https://lafamilyshop.com/wp-content/uploads/69-2-231x231.png"
-},
-{
-"tienda": "lafamilyshop",
-"id": "28389",
-"nombre": "Detergente Líquido de Lavar 1lt",
-"url": "https://lafamilyshop.com/producto/detergente-liquido-de-lavar-1lt-2/",
-"eur": 2.8,
-"provincias": [
-"Artemisa",
-"La Habana",
-"Mayabeque"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://lafamilyshop.com/wp-content/uploads/73-2-231x231.png"
 },
 {
 "tienda": "lafamilyshop",
@@ -9307,23 +9291,6 @@
 },
 {
 "tienda": "lafamilyshop",
-"id": "26857",
-"nombre": "Cartón de Huevos (30und)",
-"url": "https://lafamilyshop.com/producto/carton-de-huevos-30und/",
-"eur": 7.2,
-"provincias": [
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Ciego de Ávila"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://lafamilyshop.com/wp-content/uploads/f_huevos-231x231.jpg"
-},
-{
-"tienda": "lafamilyshop",
 "id": "26827",
 "nombre": "Aguas D’Milán Agua Purificada 600ml (Blíster 24und)",
 "url": "https://lafamilyshop.com/producto/aguas-dmilan-agua-purificada-600ml-blister-24und/",
@@ -9419,23 +9386,6 @@
 "cant": 2.0,
 "variable": false,
 "foto": "https://lafamilyshop.com/wp-content/uploads/bandeja-picadillo-pollo-mdm-231x231.jpg"
-},
-{
-"tienda": "lafamilyshop",
-"id": "26730",
-"nombre": "Picadillo Mixto Condimentado Richmeat 400g",
-"url": "https://lafamilyshop.com/producto/picadillo-mixto-condimentado-richmeat-400g/",
-"eur": 1.8,
-"provincias": [
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Ciego de Ávila"
-],
-"tipo": "picadillo",
-"cant": 0.8818,
-"variable": false,
-"foto": "https://lafamilyshop.com/wp-content/uploads/picadillo-mixto-richmeat-400g-231x231.jpg"
 },
 {
 "tienda": "lafamilyshop",
@@ -11321,23 +11271,6 @@
 },
 {
 "tienda": "lafamilyshop",
-"id": "10001",
-"nombre": "Jamón Ahumado Premium 1lb",
-"url": "https://lafamilyshop.com/producto/jamon-ahumado-premium-1lb/",
-"eur": 3.7,
-"provincias": [
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Ciego de Ávila"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://lafamilyshop.com/wp-content/uploads/jamon-ahumado-para-cuba-231x231.png"
-},
-{
-"tienda": "lafamilyshop",
 "id": "6594",
 "nombre": "Chuletas de Cerdo (2,5-3lb)",
 "url": "https://lafamilyshop.com/producto/chuletas-de-cerdo-25-3lb/",
@@ -11457,23 +11390,6 @@
 },
 {
 "tienda": "lafamilyshop",
-"id": "3131",
-"nombre": "Detergente en Polvo 500g",
-"url": "https://lafamilyshop.com/producto/detergente-en-polvo-500g/",
-"eur": 1.8,
-"provincias": [
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Ciego de Ávila"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://lafamilyshop.com/wp-content/uploads/70-1-231x231.png"
-},
-{
-"tienda": "lafamilyshop",
 "id": "2829",
 "nombre": "Escoba de fibra original (Importado de España)",
 "url": "https://lafamilyshop.com/producto/ticket-1/",
@@ -11492,7 +11408,7 @@
 ]
 },
 "esencialpack": {
-"fecha": "2026-12-10",
+"fecha": "2026-12-11",
 "productos": [
 {
 "tienda": "esencialpack",
@@ -12357,20 +12273,6 @@
 },
 {
 "tienda": "esencialpack",
-"id": "287472",
-"nombre": "Trozos de Fruta Bomba en Almíbar 915g",
-"url": "https://esencialpack.com/producto/trozos-de-fruta-bomba-en-almibar-915g/",
-"eur": 4.6,
-"provincias": [
-"Artemisa"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/11/trozos-de-fruta-bomba-en-almibar-915g-4455-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
 "id": "287439",
 "nombre": "Tabla de Picar Mediana Lotus 37×23×0,8cm",
 "url": "https://esencialpack.com/producto/tabla-de-picar-mediana-lotus-37x23x08cm/",
@@ -12506,27 +12408,6 @@
 "cant": 11.0231,
 "variable": false,
 "foto": "https://esencialpack.com/wp-content/uploads/2026/11/leche-en-polvo-mumilk-5-bolsas-de-1kg-4459-300x300.jpg"
-},
-{
-"tienda": "esencialpack",
-"id": "286862",
-"nombre": "Leche en Polvo Mumilk 3 bolsas de 1kg",
-"url": "https://esencialpack.com/producto/leche-en-polvo-mumilk-3-bolsas-de-1kg/",
-"eur": 18.9,
-"provincias": [
-"Pinar del Río",
-"Artemisa",
-"La Habana",
-"Mayabeque",
-"Matanzas",
-"Villa Clara",
-"Cienfuegos",
-"Sancti Spíritus"
-],
-"tipo": "leche",
-"cant": 6.6139,
-"variable": false,
-"foto": "https://esencialpack.com/wp-content/uploads/2026/11/leche-en-polvo-mumilk-3-bolsas-de-1kg-4458-300x300.jpg"
 },
 {
 "tienda": "esencialpack",
@@ -13645,6 +13526,7 @@
 "eur": 10.15,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -13661,6 +13543,7 @@
 "eur": 11.7,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -13677,6 +13560,7 @@
 "eur": 25.95,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -13693,6 +13577,7 @@
 "eur": 15.65,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -13709,6 +13594,7 @@
 "eur": 16.5,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -13725,6 +13611,7 @@
 "eur": 41.25,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -13741,6 +13628,7 @@
 "eur": 9.2,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -13757,6 +13645,7 @@
 "eur": 3.65,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -13773,6 +13662,7 @@
 "eur": 5.85,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -13789,6 +13679,7 @@
 "eur": 16.3,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -13805,6 +13696,7 @@
 "eur": 8.9,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -16822,6 +16714,7 @@
 "eur": 9.85,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -16838,6 +16731,7 @@
 "eur": 19.75,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -16854,6 +16748,7 @@
 "eur": 15.42,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -16870,6 +16765,7 @@
 "eur": 35.5,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -16886,6 +16782,7 @@
 "eur": 12.25,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -16970,6 +16867,7 @@
 "eur": 5.7,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -16986,6 +16884,7 @@
 "eur": 8.85,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -17155,6 +17054,7 @@
 "eur": 2.08,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -17290,6 +17190,7 @@
 "eur": 2.45,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -17995,6 +17896,7 @@
 "eur": 2.14,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -18011,6 +17913,7 @@
 "eur": 4.85,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -18027,6 +17930,7 @@
 "eur": 2.85,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -18043,6 +17947,7 @@
 "eur": 4.25,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -18110,6 +18015,7 @@
 "eur": 9.9,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -18126,6 +18032,7 @@
 "eur": 2.8,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -18142,6 +18049,7 @@
 "eur": 16.5,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -18158,6 +18066,7 @@
 "eur": 8.6,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -18174,6 +18083,7 @@
 "eur": 15.5,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -18190,6 +18100,7 @@
 "eur": 28.3,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -18206,6 +18117,7 @@
 "eur": 8.9,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -18307,6 +18219,7 @@
 "eur": 2.6,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -18323,6 +18236,7 @@
 "eur": 4.07,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -18339,6 +18253,7 @@
 "eur": 3.71,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -18712,6 +18627,7 @@
 "eur": 1.76,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -18779,6 +18695,7 @@
 "eur": 5.82,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -18863,6 +18780,7 @@
 "eur": 3.65,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -18879,6 +18797,7 @@
 "eur": 1.85,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -18895,6 +18814,7 @@
 "eur": 1.99,
 "provincias": [
 "Holguín",
+"Granma",
 "Santiago de Cuba",
 "Guantánamo"
 ],
@@ -21815,7 +21735,7 @@
 ]
 },
 "mercavana": {
-"fecha": "2026-12-10",
+"fecha": "2026-12-11",
 "productos": [
 {
 "tienda": "mercavana",
@@ -26678,8 +26598,64 @@
 ]
 },
 "superexitus": {
-"fecha": "2026-12-10",
+"fecha": "2026-12-11",
 "productos": [
+{
+"tienda": "superexitus",
+"id": "85011",
+"nombre": "Cesta Gran Celebración – El Molino",
+"url": "https://superexitus.com/producto/cesta-gran-celebracion-el-molino/",
+"eur": 29.7,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://superexitus.com/wp-content/uploads/2026/12/AFV05323-430x430.jpg"
+},
+{
+"tienda": "superexitus",
+"id": "85008",
+"nombre": "Cesta Selección Gourmet – El Molino",
+"url": "https://superexitus.com/producto/cesta-seleccion-gourmet-el-molino/",
+"eur": 21.95,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://superexitus.com/wp-content/uploads/2026/12/AFV05322-430x430.jpg"
+},
+{
+"tienda": "superexitus",
+"id": "85005",
+"nombre": "Cesta Desayuno Familiar – El Molino",
+"url": "https://superexitus.com/producto/cesta-desayuno-familiar-el-molino/",
+"eur": 20.55,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://superexitus.com/wp-content/uploads/2026/12/AFV05321-430x430.jpg"
+},
+{
+"tienda": "superexitus",
+"id": "84995",
+"nombre": "Cesta Cena de Nochebuena – El Molino",
+"url": "https://superexitus.com/producto/cesta-cena-de-nochebuena-el-molino/",
+"eur": 20.33,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://superexitus.com/wp-content/uploads/2026/12/AFV05320-430x430.jpg"
+},
 {
 "tienda": "superexitus",
 "id": "84840",
@@ -28317,20 +28293,6 @@
 "cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2026/10/AFV05105-430x430.jpg"
-},
-{
-"tienda": "superexitus",
-"id": "74806",
-"nombre": "Pieza Queso Semicurado 200/300 250g Aprox – Lacteos Mariel",
-"url": "https://superexitus.com/producto/pieza-queso-semicurado-200-300-250g-aprox-lacteos-mariel/",
-"eur": 5.84,
-"provincias": [
-"La Habana"
-],
-"tipo": null,
-"cant": null,
-"variable": false,
-"foto": "https://superexitus.com/wp-content/uploads/2026/10/AFV05103-430x430.jpg"
 },
 {
 "tienda": "superexitus",
@@ -30266,20 +30228,6 @@
 },
 {
 "tienda": "superexitus",
-"id": "50829",
-"nombre": "Boliche de Res de 6.5 a 7.0lb Aprox. – Friboi",
-"url": "https://superexitus.com/producto/boliche-de-res-de-6-5-a-7-0lb-aprox-friboi/",
-"eur": 37.88,
-"provincias": [
-"La Habana"
-],
-"tipo": "res",
-"cant": 7.0,
-"variable": false,
-"foto": "https://superexitus.com/wp-content/uploads/2025/06/AFV04033-430x430.jpeg"
-},
-{
-"tienda": "superexitus",
 "id": "49627",
 "nombre": "Spam de Cerdo 500g – Y&D Ricos",
 "url": "https://superexitus.com/producto/spam-de-cerdo-500g-yd-ricos/",
@@ -30697,6 +30645,20 @@
 "cant": null,
 "variable": false,
 "foto": "https://superexitus.com/wp-content/uploads/2025/11/AFV04501-430x430.jpg"
+},
+{
+"tienda": "superexitus",
+"id": "30287",
+"nombre": "Pan Baguette 300g (1 Unidad) – El Molino",
+"url": "https://superexitus.com/producto/pan-baguette-300g-1-unidad/",
+"eur": 2.49,
+"provincias": [
+"La Habana"
+],
+"tipo": null,
+"cant": null,
+"variable": false,
+"foto": "https://superexitus.com/wp-content/uploads/2025/10/AFV04430-430x430.jpg"
 },
 {
 "tienda": "superexitus",
@@ -31345,7 +31307,7 @@
 ]
 },
 "alawao": {
-"fecha": "2026-12-10",
+"fecha": "2026-12-11",
 "productos": [
 {
 "tienda": "alawao",
@@ -50614,7 +50576,7 @@
 ]
 },
 "lajabalina": {
-"fecha": "2026-12-10",
+"fecha": "2026-12-11",
 "productos": [
 {
 "tienda": "lajabalina",
@@ -56914,7 +56876,7 @@
 ]
 },
 "dimelocubano": {
-"fecha": "2026-12-10",
+"fecha": "2026-12-11",
 "productos": [
 {
 "tienda": "dimelocubano",
@@ -357632,7 +357594,7 @@
 ]
 },
 "propersa": {
-"fecha": "2026-12-10",
+"fecha": "2026-12-11",
 "productos": [
 {
 "tienda": "propersa",
