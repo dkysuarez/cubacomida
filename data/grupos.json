@@ -8,7 +8,8 @@
     "La Habana"
    ],
    "envio": "Recogida en Playa. Domicilio por un costo adicional. Vende por libras y por piezas completas.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": "Playa"
   },
   "g-vendedor-en-el-cerro": {
    "nombre": "Vendedor en el Cerro",
@@ -18,7 +19,8 @@
     "La Habana"
    ],
    "envio": "Recogida en el Cerro. Mensajería por un costo adicional. Sabores: naranja piña, chocolate y fresa.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": "Cerro"
   },
   "g-pollo-a-domicilio": {
    "nombre": "Pollo a domicilio",
@@ -28,7 +30,8 @@
     "La Habana"
    ],
    "envio": "Mensajería incluida en La Habana; más lejos, con un costo adicional.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": ""
   },
   "g-arroz-en-agua-dulce": {
    "nombre": "Arroz en Agua Dulce",
@@ -38,7 +41,8 @@
     "La Habana"
    ],
    "envio": "Recogida en el almacén de Agua Dulce y San Benigno. Desde 1 saco, con factura.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": "Diez de Octubre"
   },
   "g-vendedor-en-centro-habana": {
    "nombre": "Vendedor en Centro Habana",
@@ -48,7 +52,8 @@
     "La Habana"
    ],
    "envio": "Centro Habana. El queso y la leche, sin compra mínima; lo demás, desde una caja, saco o blíster.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": "Centro Habana"
   },
   "g-ofertazo-habana": {
    "nombre": "Ofertazo Habana",
@@ -58,7 +63,8 @@
     "La Habana"
    ],
    "envio": "Escríbele para acordar la recogida o la entrega en La Habana.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": ""
   },
   "g-vendedor-en-arroyo-naranjo": {
    "nombre": "Vendedor en Arroyo Naranjo",
@@ -68,7 +74,8 @@
     "La Habana"
    ],
    "envio": "Arroyo Naranjo. Desde 1 caja. Mensajería con un costo adicional.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": "Arroyo Naranjo"
   },
   "g-vendedor-en-10-de-octubre": {
    "nombre": "Vendedor en 10 de Octubre",
@@ -78,7 +85,8 @@
     "La Habana"
    ],
    "envio": "10 de Octubre. Mensajería disponible.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": "Diez de Octubre"
   },
   "g-pollo-a-granel": {
    "nombre": "Pollo a granel",
@@ -88,7 +96,8 @@
     "La Habana"
    ],
    "envio": "Escríbele para acordar la recogida o la entrega en La Habana.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": ""
   },
   "g-cajas-de-pollo-y-picadillo": {
    "nombre": "Cajas de pollo y picadillo",
@@ -98,7 +107,8 @@
     "La Habana"
    ],
    "envio": "Escríbele para acordar la recogida o la entrega en La Habana.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": ""
   },
   "g-almacen-de-calle-158": {
    "nombre": "Almacén de Calle 158",
@@ -108,7 +118,8 @@
     "La Habana"
    ],
    "envio": "Recogida en Calle 158 No. 3321, entre 33 y 33A, Playa.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": "Playa"
   },
   "g-almacen-guamay": {
    "nombre": "Almacén Guamay",
@@ -118,7 +129,8 @@
     "La Habana"
    ],
    "envio": "Recogida en Ave. 37, entre 264 y 274, Arroyo Arenas, La Lisa. Mensajería disponible.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": "La Lisa"
   },
   "g-vendedor-de-arroz-en-playa": {
    "nombre": "Vendedor de arroz en Playa",
@@ -128,7 +140,8 @@
     "La Habana"
    ],
    "envio": "Playa. Desde 1 saco.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": "Playa"
   },
   "g-arroz-indio-de-almacen": {
    "nombre": "Arroz indio de almacén",
@@ -138,7 +151,8 @@
     "La Habana"
    ],
    "envio": "Sin compra mínima, con factura. Mensajería disponible.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": ""
   },
   "g-arroz-guyanes": {
    "nombre": "Arroz guyanés",
@@ -148,7 +162,8 @@
     "La Habana"
    ],
    "envio": "Mensajería disponible.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": ""
   },
   "g-vendedor-en-la-habana-vieja": {
    "nombre": "Vendedor en La Habana Vieja",
@@ -158,7 +173,8 @@
     "La Habana"
    ],
    "envio": "La Habana Vieja. Desde 1 saco. Mensajería con un costo adicional.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": "La Habana Vieja"
   },
   "g-azucar-por-sacos": {
    "nombre": "Azúcar por sacos",
@@ -168,7 +184,8 @@
     "La Habana"
    ],
    "envio": "Pregunta si tiene compra mínima.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": ""
   },
   "g-arroz-y-azucar-por-pacas": {
    "nombre": "Arroz y azúcar por pacas",
@@ -178,7 +195,8 @@
     "La Habana"
    ],
    "envio": "Se vende por pacas.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": ""
   },
   "g-arroz-brasileno-por-pacas": {
    "nombre": "Arroz brasileño por pacas",
@@ -188,7 +206,8 @@
     "La Habana"
    ],
    "envio": "Se vende por pacas.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": ""
   },
   "g-dona-magaly": {
    "nombre": "Doña Magaly",
@@ -198,7 +217,8 @@
     "La Habana"
    ],
    "envio": "Mensajería en toda La Habana con un costo adicional.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": ""
   },
   "g-galletas-en-el-cerro": {
    "nombre": "Galletas en el Cerro",
@@ -208,7 +228,8 @@
     "La Habana"
    ],
    "envio": "El Cerro. Por transferencia cuesta 1,680.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": "Cerro"
   },
   "g-galletas-para-meriendas-en-el-cerro": {
    "nombre": "Galletas para meriendas en el Cerro",
@@ -218,7 +239,85 @@
     "La Habana"
    ],
    "envio": "El Cerro. Media libra a 700.",
-   "telefono": ""
+   "telefono": "",
+   "municipio": "Cerro"
+  },
+  "g-pollo-en-centro-habana": {
+   "nombre": "Pollo en Centro Habana",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057324658266186/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Centro Habana.",
+   "telefono": "",
+   "municipio": "Centro Habana"
+  },
+  "g-pollo-en-el-cerro": {
+   "nombre": "Pollo en el Cerro",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/814792276729748/permalink/1712574523618181/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "El Cerro.",
+   "telefono": "",
+   "municipio": "Cerro"
+  },
+  "g-muslos-de-pollo-en-10-de-octubre": {
+   "nombre": "Muslos de pollo en 10 de Octubre",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/814792276729748/permalink/1712772150265085/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Diez de Octubre, cerca del Toyo. No vende por libra. Mensajería por un costo adicional.",
+   "telefono": "",
+   "municipio": "Diez de Octubre"
+  },
+  "g-carne-de-res-por-kilo": {
+   "nombre": "Carne de res por kilo",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057372478261404/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Paquetes de 1 kg y 2 kg. Precio por cada kg.",
+   "telefono": "",
+   "municipio": ""
+  },
+  "g-mipyme-en-boyeros": {
+   "nombre": "Mipyme en Boyeros",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2056974778301174/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Boyeros y Luyanó. Con factura. Desde 1 caja o saco. Dice que también cobra en CUP.",
+   "telefono": "",
+   "municipio": "Boyeros"
+  },
+  "g-picadillo-en-guanabacoa": {
+   "nombre": "Picadillo en Guanabacoa",
+   "donde": "Facebook",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2056909944974324/",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Reparto Mañana, Guanabacoa. Con factura. Sin límite de cajas.",
+   "telefono": "",
+   "municipio": "Guanabacoa"
+  },
+  "g-viper-surl": {
+   "nombre": "VIPER SURL",
+   "donde": "WhatsApp",
+   "enlace": "https://whatsapp.com/channel/0029Vaz36JV3rZZgZ9jRfo3M",
+   "provincias": [
+    "La Habana"
+   ],
+   "envio": "Canal de WhatsApp. Oferta por una semana.",
+   "telefono": "",
+   "municipio": ""
   }
  },
  "ofertas": [
@@ -352,30 +451,6 @@
   },
   {
    "fuente": "g-ofertazo-habana",
-   "nombre": "Muslos de pollo paquete 10 lb",
-   "precio": 9000.0,
-   "moneda": "CUP",
-   "enlace": "https://www.facebook.com/groups/359132070243748/permalink/1003408955816053/",
-   "fecha": "2026-12-08"
-  },
-  {
-   "fuente": "g-ofertazo-habana",
-   "nombre": "Muslos de pollo caja 40 lb (4 paquetes de 10 lb)",
-   "precio": 35800.0,
-   "moneda": "CUP",
-   "enlace": "https://www.facebook.com/groups/359132070243748/permalink/1003408955816053/",
-   "fecha": "2026-12-08"
-  },
-  {
-   "fuente": "g-ofertazo-habana",
-   "nombre": "Muslos con contramuslo de pollo caja 33 lb",
-   "precio": 28500.0,
-   "moneda": "CUP",
-   "enlace": "https://www.facebook.com/groups/359132070243748/permalink/1003408955816053/",
-   "fecha": "2026-12-08"
-  },
-  {
-   "fuente": "g-ofertazo-habana",
    "nombre": "Hamburguesas de pollo paquete de 5 unidades",
    "precio": 850.0,
    "moneda": "CUP",
@@ -396,14 +471,6 @@
    "precio": 39200.0,
    "moneda": "CUP",
    "enlace": "https://www.facebook.com/groups/1289139591990017/permalink/2212896906280943/",
-   "fecha": "2026-12-08"
-  },
-  {
-   "fuente": "g-pollo-a-granel",
-   "nombre": "Caja de muslos de pollo a granel 15 kg",
-   "precio": 27100.0,
-   "moneda": "CUP",
-   "enlace": "https://www.facebook.com/groups/964697328208029/permalink/1947101839967568/",
    "fecha": "2026-12-08"
   },
   {
@@ -741,6 +808,230 @@
    "moneda": "USD",
    "enlace": "https://www.facebook.com/groups/1337419957513578/permalink/1835987654323470/",
    "fecha": "2026-12-08"
+  },
+  {
+   "fuente": "g-ofertazo-habana",
+   "nombre": "Muslos de pollo paquete 10 lb",
+   "precio": 8800.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057389124926406/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-ofertazo-habana",
+   "nombre": "Muslos de pollo caja 40 lb (4 paquetes de 10 lb)",
+   "precio": 35000.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057389124926406/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-ofertazo-habana",
+   "nombre": "Muslos con contramuslo de pollo caja 33 lb",
+   "precio": 28500.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057389124926406/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-ofertazo-habana",
+   "nombre": "Muslos de pollo a granel caja 15 kg",
+   "precio": 28000.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057389124926406/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-pollo-a-granel",
+   "nombre": "Caja de muslos de pollo a granel 15 kg",
+   "precio": 27100.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/814792276729748/permalink/1713032583572375/",
+   "fecha": "2026-12-10"
+  },
+  {
+   "fuente": "g-pollo-en-centro-habana",
+   "nombre": "Muslos de pollo a granel caja 33 lb",
+   "precio": 26200.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057324658266186/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-pollo-en-el-cerro",
+   "nombre": "Muslos de pollo caja 33 lb",
+   "precio": 27500.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/814792276729748/permalink/1712574523618181/",
+   "fecha": "2026-12-10"
+  },
+  {
+   "fuente": "g-muslos-de-pollo-en-10-de-octubre",
+   "nombre": "Muslos de pollo grandes paquete de 5 unidades",
+   "precio": 1950.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/814792276729748/permalink/1712772150265085/",
+   "fecha": "2026-12-10"
+  },
+  {
+   "fuente": "g-muslos-de-pollo-en-10-de-octubre",
+   "nombre": "Muslos de pollo grandes paquete de 4 unidades",
+   "precio": 1600.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/814792276729748/permalink/1712772150265085/",
+   "fecha": "2026-12-10"
+  },
+  {
+   "fuente": "g-carne-de-res-por-kilo",
+   "nombre": "Carne de res de primera paquete 1 kg",
+   "precio": 4210.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057372478261404/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-carne-de-res-por-kilo",
+   "nombre": "Carne de res de segunda paquete 1 kg",
+   "precio": 3515.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057372478261404/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-carne-de-res-por-kilo",
+   "nombre": "Filete de res paquete 1 kg",
+   "precio": 3960.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057372478261404/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-carne-de-res-por-kilo",
+   "nombre": "Corazón de res paquete 1 kg",
+   "precio": 1980.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057372478261404/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-carne-de-res-por-kilo",
+   "nombre": "Lengua de res paquete 1 kg",
+   "precio": 1980.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057372478261404/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-carne-de-res-por-kilo",
+   "nombre": "Rabo de res paquete 1 kg",
+   "precio": 1485.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057372478261404/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-carne-de-res-por-kilo",
+   "nombre": "Carne de res de primera paquete 1 kg",
+   "precio": 4.25,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057372478261404/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-carne-de-res-por-kilo",
+   "nombre": "Carne de res de segunda paquete 1 kg",
+   "precio": 3.55,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057372478261404/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-carne-de-res-por-kilo",
+   "nombre": "Filete de res paquete 1 kg",
+   "precio": 4.0,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057372478261404/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-carne-de-res-por-kilo",
+   "nombre": "Corazón de res paquete 1 kg",
+   "precio": 2.0,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057372478261404/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-carne-de-res-por-kilo",
+   "nombre": "Lengua de res paquete 1 kg",
+   "precio": 2.0,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057372478261404/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-carne-de-res-por-kilo",
+   "nombre": "Rabo de res paquete 1 kg",
+   "precio": 1.5,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2057372478261404/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-carne-de-res-por-kilo",
+   "nombre": "Aceite vegetal de soya 900 ml",
+   "precio": 2380.0,
+   "moneda": "CUP",
+   "enlace": "https://www.facebook.com/groups/814792276729748/permalink/1712478243627809/",
+   "fecha": "2026-12-10"
+  },
+  {
+   "fuente": "g-mipyme-en-boyeros",
+   "nombre": "Muslos de pollo caja 40 lb (4 paquetes de 10 lb)",
+   "precio": 33.8,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2056974778301174/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-mipyme-en-boyeros",
+   "nombre": "Picadillo caja 50 lb",
+   "precio": 32.0,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2056974778301174/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-mipyme-en-boyeros",
+   "nombre": "Azúcar Magdalena saco 25 kg",
+   "precio": 29.0,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2056974778301174/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-mipyme-en-boyeros",
+   "nombre": "Leche en polvo paca 10 x 1 kg",
+   "precio": 57.5,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2056974778301174/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-picadillo-en-guanabacoa",
+   "nombre": "Picadillo de pollo MDM caja 40 lb",
+   "precio": 25.5,
+   "moneda": "USD",
+   "enlace": "https://www.facebook.com/groups/1744343712897617/permalink/2056909944974324/",
+   "fecha": "2026-12-11"
+  },
+  {
+   "fuente": "g-viper-surl",
+   "nombre": "Muslo y contramuslo de pollo caja 40 lb",
+   "precio": 34.0,
+   "moneda": "USD",
+   "enlace": "",
+   "fecha": "2026-12-11"
   }
  ]
 }

@@ -1,5 +1,5 @@
 // Con conexión: lo más nuevo. Sin conexión, o si tarda más de 6 s: lo último que se vio.
-const C = 'cubacomida-v21', BASE = ['./', 'estilo.css', 'app.js', 'manifest.webmanifest', 'icono.svg'];
+const C = 'cubacomida-v22', BASE = ['./', 'estilo.css', 'app.js', 'manifest.webmanifest', 'icono.svg'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(BASE.map(u => new Request(u, { cache: 'no-cache' }))))) });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('cubacomida') && x !== C).map(x => caches.delete(x)))).then(() => clients.claim())));
 self.addEventListener('fetch', e => {

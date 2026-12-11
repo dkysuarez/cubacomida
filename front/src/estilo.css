@@ -224,3 +224,5 @@ h3.lista{margin:18px 0 8px;font-size:20px}h3.lista.bien{color:var(--bien)}h3.lis
 .filas .que{flex:1;min-width:0}.filas .que b{display:block;font-size:17px}.filas .que small{display:block;opacity:.8;font-size:14px}
 .filas .cuanto{text-align:right}.filas .cuanto b{display:block;font-size:18px;white-space:nowrap}.filas .cuanto .bien{color:var(--bien);font-weight:600;font-size:13px}
 .filas a>.icono:last-child{width:20px;height:20px;flex:none;opacity:.6}
+.municipio { margin: 0 0 1rem }
+.municipio small { display: block; margin-top: .35rem; color: var(--suave, inherit); font-size: .85rem; line-height: 1.35 }

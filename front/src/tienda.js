@@ -5,7 +5,7 @@ export const oir = f => { oyentes.add(f); return () => oyentes.delete(f) };
 export let D = null;
 export const S = {
   prov: leer('prov', 2), pago: leer('pago', null), fuera: leer('fuera', []), tema: leer('tema', 'auto'), fotos: leer('fotos', true),
-  sigo: leer('sigo', {}),
+  sigo: leer('sigo', {}), muni: leer('muni', ''),
 };
 export const poner = async (k, v) => {
   if (k === 'prov' && !document.getElementById('datos')) { const antes = S.prov; S.prov = v; try { await cargar() } catch { S.prov = antes; oyentes.forEach(f => f()); return false } }
@@ -53,7 +53,11 @@ export const provincia = () => D.provincias[S.prov];
 let mem = {};
 const limpiarMemoria = () => { mem = {} };
 const recordar = (k, f) => mem[k] ??= f();
-const aqui = () => recordar('a', () => D.productos.filter(p => p.p.includes(S.prov) && !S.fuera.includes(p.t)));
+const provincial = () => recordar('pv', () => D.productos.filter(p => p.p.includes(S.prov) && !S.fuera.includes(p.t)));
+// El municipio solo cuenta en La Habana, y solo para vendedores que dicen dónde están.
+export const muni = () => provincia() === 'La Habana' ? S.muni : '';
+export const municipios = () => recordar('mu', () => { const n = {}; for (const p of provincial()) { const z = D.tiendas[p.t].z; if (z) n[z] = (n[z] || 0) + 1 } return n });
+const aqui = () => recordar('a', () => muni() ? provincial().filter(p => D.tiendas[p.t].z === S.muni) : provincial());
 export const visibles = () => recordar('v', () => aqui().filter(p => grupo(p) === S.pago));
 export const conOtraMoneda = () => recordar('o', () => aqui().filter(p => grupo(p) !== S.pago));
 const grupos = () => recordar('g', () => {

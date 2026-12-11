@@ -87,3 +87,12 @@ class Grupos(unittest.TestCase):
                 e.close()
                 return e.code
         self.assertEqual([pedir(), pedir(**{"x-cubacomida": "1", "Host": "malo.com"}), pedir(**{"x-cubacomida": "1"})], [403, 403, 200])
+
+
+class Municipio(unittest.TestCase):
+    def test_solo_municipios_de_la_habana(self):
+        from cubacomida.grupos import limpiar_fuente
+        base = {"nombre": "Pollo", "donde": "Facebook", "enlace": "https://x.com/p", "provincias": ["La Habana"]}
+        self.assertEqual(limpiar_fuente({**base, "municipio": "Boyeros"})["municipio"], "Boyeros")
+        self.assertEqual(limpiar_fuente({**base, "municipio": "Boyero"})["municipio"], "")
+        self.assertEqual(limpiar_fuente({**base, "provincias": ["Matanzas"], "municipio": "Boyeros"})["municipio"], "")

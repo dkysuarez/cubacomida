@@ -23,6 +23,9 @@ from .tiendas import PROVINCIAS, TIENDAS
 
 RUTA, PUERTO, DIAS = DATA / "grupos.json", 8001, 7
 DONDE = ("Facebook", "WhatsApp", "Telegram", "Otro")
+# Dónde está el vendedor, para el filtro de La Habana. Vacío: no lo dice o lleva a toda La Habana.
+MUNICIPIOS = ("Arroyo Naranjo", "Boyeros", "Centro Habana", "Cerro", "Cotorro", "Diez de Octubre", "Guanabacoa", "La Habana del Este",
+              "La Habana Vieja", "La Lisa", "Marianao", "Playa", "Plaza de la Revolución", "Regla", "San Miguel del Padrón")
 
 
 def hoy_cuba():
@@ -155,7 +158,8 @@ def limpiar_fuente(f):
         raise ValueError("Ese teléfono no parece completo.")
     if not enlace and not telefono:
         raise ValueError("Hace falta un enlace, o un teléfono con permiso del vendedor. Si no, la gente no tiene cómo contactarlo.")
-    return {"nombre": nombre, "donde": donde, "enlace": enlace, "provincias": provincias, "envio": envio, "telefono": telefono}
+    municipio = f.get("municipio") if f.get("municipio") in MUNICIPIOS and "La Habana" in provincias else ""
+    return {"nombre": nombre, "donde": donde, "enlace": enlace, "provincias": provincias, "envio": envio, "telefono": telefono, "municipio": municipio}
 
 
 def anadir(d, fuente, ofertas, enlace, hoy):
@@ -186,7 +190,7 @@ def sumar(estado, tasas, hoy, d=None):
     for o in vigentes(d, hoy):
         f, clave = d["fuentes"][o["fuente"]], o["fuente"]
         TIENDAS.setdefault(clave, {"nombre": f"{f['nombre']} ({f['donde']})" if f["donde"] != "Otro" else f["nombre"], "base": "", "web": f["enlace"], "moneda": "CUP", "monedas": {}, "a_eur": 1 / tasas["cup_por_eur"],
-                                   "envio": f["envio"], "contacto": {"whatsapp": [f["telefono"]] if f["telefono"] else [], "telefono": f["telefono"]}})
+                                   "envio": f["envio"], "municipio": f.get("municipio", ""), "contacto": {"whatsapp": [f["telefono"]] if f["telefono"] else [], "telefono": f["telefono"]}})
         t = estado["tiendas"].setdefault(clave, {"fecha": "", "productos": []})
         t["fecha"] = max(t["fecha"], o["fecha"])
         id_ = re.sub(r"[^a-z0-9]+", "-", plano(o["nombre"])).strip("-")
@@ -207,7 +211,7 @@ button{font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:22p
 <h2>1. ¿De quién es?</h2><label>Vendedor o grupo guardado<select id="ya"></select></label>
 <div class="dos"><label>Nombre<input id="nombre"></label><label>Dónde publica<select id="donde"></select></label>
 <label>Enlace del grupo o la página<input id="enlace" placeholder="https://www.facebook.com/groups/..."></label><label>Provincia<select id="prov"></select></label>
-<label>Entrega o recogida<input id="envio" placeholder="Recogida en Centro Habana"></label><label>Teléfono para publicar<input id="telefono" inputmode="tel"></label></div>
+<label>Entrega o recogida<input id="envio" placeholder="Recogida en Centro Habana"></label><label>Municipio (La Habana)<select id="muni"></select></label><label>Teléfono para publicar<input id="telefono" inputmode="tel"></label></div>
 <label class="linea"><input type="checkbox" id="permiso"> El vendedor me dio permiso para publicar su teléfono (sin esto no se guarda)</label>
 <h2>2. Trae las ofertas</h2><p>WhatsApp: en el grupo, Más, Exportar chat, Sin archivos. Abre aquí ese archivo: <input type="file" id="chat" accept=".txt"></p><p>Facebook: en el grupo baja un poco, pulsa Ctrl + A, Ctrl + C, y pégalo aquí.</p><textarea id="texto" placeholder="Arroz 1 kg 650 cup&#10;Aceite 1 L 1100&#10;Paquete de pollo 10 lb 4500"></textarea>
 <div class="dos"><label>Enlace de esta publicación (opcional)<input id="pub"></label><label>Si solo dice $ o nada, es<select id="moneda"><option>CUP<option>USD<option>EUR</select></label></div>
@@ -217,13 +221,13 @@ const $=i=>document.getElementById(i),e=(t,p={},...h)=>{const x=Object.assign(do
 const pedir=async(r,d)=>{const x=await fetch(r,{method:d?'POST':'GET',headers:{'x-cubacomida':'1'},body:d&&JSON.stringify(d)}),j=await x.json();if(!x.ok)throw Error(j.error);return j};
 const hacer=f=>async()=>{$('aviso').textContent='';try{await f()}catch(x){$('aviso').textContent=x.message;scrollTo(0,0)}};
 const ver=async()=>{const d=await pedir('/datos');F=d.fuentes;const v=$('ya').value;$('ya').replaceChildren(e('option',{value:''},'Nuevo'),...Object.entries(F).map(([k,f])=>e('option',{value:k},f.nombre)));$('ya').value=F[v]?v:'';
-if(!$('prov').options.length){$('prov').append(...d.provincias.map(p=>e('option',{selected:p==='La Habana'},p)));$('donde').append(...d.donde.map(p=>e('option',{},p)))}
+if(!$('prov').options.length){$('prov').append(...d.provincias.map(p=>e('option',{selected:p==='La Habana'},p)));$('donde').append(...d.donde.map(p=>e('option',{},p)));$('muni').append(e('option',{value:''},'No lo dice o lleva a toda La Habana'),...d.municipios.map(p=>e('option',{},p)))}
 $('lista').replaceChildren(...(d.ofertas.length?d.ofertas.map(o=>e('div',{className:'linea'},`${F[o.fuente].nombre}: ${o.nombre}, ${o.precio} ${o.moneda} (${o.fecha})`,e('button',{className:'borrar',onclick:hacer(async()=>{await pedir('/borrar',o);await ver()})},'Quitar'))):['Todavía no hay ninguna.']))};
-$('ya').onchange=()=>{const f=F[$('ya').value]||{nombre:'',donde:'Facebook',enlace:'',provincias:['La Habana'],envio:'',telefono:''};for(const k of['nombre','donde','enlace','envio','telefono'])$(k).value=f[k];$('prov').value=f.provincias[0];$('permiso').checked=!!f.telefono};
+$('ya').onchange=()=>{const f=F[$('ya').value]||{nombre:'',donde:'Facebook',enlace:'',provincias:['La Habana'],envio:'',telefono:''};for(const k of['nombre','donde','enlace','envio','telefono'])$(k).value=f[k];$('muni').value=f.municipio||'';$('prov').value=f.provincias[0];$('permiso').checked=!!f.telefono};
 $('revisar').onclick=hacer(async()=>{const o=await pedir('/revisar',{texto:$('chat').files[0]?await $('chat').files[0].text():$('texto').value,moneda:$('moneda').value});if(!o.length)throw Error('No encontré precios en ese texto.');
 const filas=o.map(x=>{const a=e('input',{type:'checkbox',checked:!/^No parece|Sin comparar/.test(x.nota)}),n=e('input',{value:x.nombre}),p=e('input',{type:'number',step:'any',value:x.precio}),m=e('select',{},...['CUP','USD','EUR'].map(y=>e('option',{selected:y===x.moneda},y))),t=e('td',{},x.nota);
 n.onchange=p.onchange=async()=>{t.textContent=(await pedir('/explicar',{nombre:n.value,precio:+p.value})).nota};return{fecha:x.fecha,a,n,p,m,tr:e('tr',{},...[a,n,p,m].map(y=>e('td',{},y)),t)}});
-$('tabla').replaceChildren(e('h2',{},`3. Revisa y guarda (${o.length})`),e('table',{},...filas.map(f=>f.tr)),e('button',{onclick:hacer(async()=>{const r=await pedir('/guardar',{fuente:{nombre:$('nombre').value,donde:$('donde').value,enlace:$('enlace').value,provincias:[$('prov').value],envio:$('envio').value,telefono:$('telefono').value,permiso:$('permiso').checked},enlace:$('pub').value.trim(),
+$('tabla').replaceChildren(e('h2',{},`3. Revisa y guarda (${o.length})`),e('table',{},...filas.map(f=>f.tr)),e('button',{onclick:hacer(async()=>{const r=await pedir('/guardar',{fuente:{nombre:$('nombre').value,donde:$('donde').value,enlace:$('enlace').value,provincias:[$('prov').value],envio:$('envio').value,municipio:$('muni').value,telefono:$('telefono').value,permiso:$('permiso').checked},enlace:$('pub').value.trim(),
 ofertas:filas.filter(f=>f.a.checked).map(f=>({fecha:f.fecha,nombre:f.n.value,precio:+f.p.value,moneda:f.m.value}))});$('tabla').replaceChildren();$('texto').value=$('chat').value='';await ver();$('aviso').textContent=`Guardadas ${r.n} ofertas.`;scrollTo(0,0)})},'Guardar las marcadas'))});
 hacer(ver)();
 </script></html>"""
@@ -247,7 +251,7 @@ class Pagina(BaseHTTPRequestHandler):
             return self.responder({"error": "no"}, 403)
         if self.path == "/datos":
             d = leer()
-            return self.responder({"fuentes": d["fuentes"], "ofertas": vigentes(d, hoy_cuba()), "provincias": PROVINCIAS, "donde": DONDE})
+            return self.responder({"fuentes": d["fuentes"], "ofertas": vigentes(d, hoy_cuba()), "provincias": PROVINCIAS, "donde": DONDE, "municipios": MUNICIPIOS})
         self.responder(HTML, tipo="text/html") if self.path == "/" else self.responder({"error": "no existe"}, 404)
 
     def do_POST(self):

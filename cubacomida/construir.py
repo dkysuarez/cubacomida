@@ -75,6 +75,8 @@ def preparar(estado, historial, diario, tasas, hoy, dias_historial=None, cortes=
         T, f = TIENDAS[clave], a_eur(clave, tasas["usd_por_eur"])
         base = T["base"]
         tiendas[clave] = {"n": T["nombre"], "b": T.get("web", base), "f": t["fecha"], "c": T["contacto"], "m": T["moneda"], "v": T.get("envio", ""), "a": T.get("enlace", "")}
+        if T.get("municipio"):
+            tiendas[clave]["z"] = T["municipio"]
         # "barato": en la tienda venden varios y repiten el mismo producto. En cada provincia queda el más barato.
         for p in sorted((x for x in todos if x["tienda"] == clave), key=lambda x: x["eur"] if T.get("barato") else 0):
             g = categoria_de(p["nombre"])

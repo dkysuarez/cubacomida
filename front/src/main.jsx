@@ -4,7 +4,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'preact/hook
 import { Dibujo, Icono, tono } from './dibujos.jsx';
 import './estilo.css';
 import { contarVisitas } from './visitas.js';
-import { D, S, cambio, cargar, conOtraMoneda, dinero, enDolares, escribir, fecha, grupo, hace, dias, juicio, revisado, mide, mon, ofertas, oir, plano, poner, precio, provincia, publicacion, rango, seguir, tamano, tamanos, tasa, telefono, tiposDe, usual, vestir, visibles } from './tienda.js';
+import { D, S, muni, municipios, cambio, cargar, conOtraMoneda, dinero, enDolares, escribir, fecha, grupo, hace, dias, juicio, revisado, mide, mon, ofertas, oir, plano, poner, precio, provincia, publicacion, rango, seguir, tamano, tamanos, tasa, telefono, tiposDe, usual, vestir, visibles } from './tienda.js';
 
 // --- Piezas ---
 function Foto({ p, grande }) {
@@ -89,8 +89,10 @@ function Linea({ pts, m }) {
 
 const Vacio = ({ t, children, a = '#/', b = 'Ver los precios de hoy' }) => <div class="vacio"><h1>{t}</h1><p>{children}</p><a class="boton si" href={a}>{b}</a></div>;
 const Pago = () => { const id = useId(); return <fieldset class="pago"><legend>¿Con qué vas a pagar?</legend><div class="opciones">{[['CUP', 'CUP'], ['USD', 'Dólares o euros']].map(([k, t]) => <label key={k}><input type="radio" name={id} checked={S.pago === k} onChange={() => poner('pago', k)} /><span>{t}</span></label>)}</div></fieldset> };
+const MUNIS = ['Arroyo Naranjo', 'Boyeros', 'Centro Habana', 'Cerro', 'Cotorro', 'Diez de Octubre', 'Guanabacoa', 'La Habana del Este', 'La Habana Vieja', 'La Lisa', 'Marianao', 'Playa', 'Plaza de la Revolución', 'Regla', 'San Miguel del Padrón'];
+const Municipio = () => { if (provincia() !== 'La Habana') return null; const n = municipios(); return <label class="campo municipio">¿Vendedores de qué municipio?<select value={S.muni} onChange={e => poner('muni', e.target.value)}><option value="">Todos, también las tiendas en línea</option>{MUNIS.map(m => <option key={m} value={m} disabled={!n[m] && S.muni !== m}>{m}{n[m] ? ` (${n[m]})` : ' (sin ofertas aún)'}</option>)}</select>{muni() && <small>Solo salen vendedores que dicen que están en {muni()}. Las tiendas en línea y los que no dicen dónde están no aparecen.</small>}</label> };
 const OtraMoneda = ({ n }) => n > 0 && <button class="boton ancho" onClick={() => poner('pago', S.pago === 'CUP' ? 'USD' : 'CUP')}>{S.pago === 'CUP' ? `Ver ${n.toLocaleString('es-CU')} que se pagan en dólares o euros` : `Ver ${n} que se pagan en CUP`}</button>;
-const SinTienda = ({ f = () => true }) => { const n = conOtraMoneda().filter(f).length; return <div class="vacio"><h2>Nada {S.pago === 'CUP' ? 'en CUP' : 'en dólares o euros'} por ahora en {provincia()}</h2>{n > 0 ? <OtraMoneda n={n} /> : <><p>Prueba otra provincia o marca más tiendas.</p><button class="boton si" onClick={abrirAjustes}>Cambiar provincia o tiendas</button></>}</div> };
+const SinTienda = ({ f = () => true }) => { const n = conOtraMoneda().filter(f).length; return <div class="vacio"><h2>Nada {S.pago === 'CUP' ? 'en CUP' : 'en dólares o euros'} por ahora en {muni() || provincia()}</h2>{muni() ? <><OtraMoneda n={n} /><button class="boton si" onClick={() => poner('muni', '')}>Ver toda La Habana</button></> : n > 0 ? <OtraMoneda n={n} /> : <><p>Prueba otra provincia o marca más tiendas.</p><button class="boton si" onClick={abrirAjustes}>Cambiar provincia o tiendas</button></>}</div> };
 const Categorias = () => <ul class="cats">{Object.entries(D.categorias).map(([k, n]) => <li key={k}><a href={`#/c/${k}`} style={{ '--tono': tono(k) }}><Dibujo g={k} /><span>{n}</span></a></li>)}</ul>;
 
 function Comparacion({ k, t = usual(k), solo }) { // barato, promedio y caro de una misma cosa, en el mismo tamaño
@@ -121,13 +123,13 @@ function Fila({ k }) {
 
 function Inicio() {
   const todo = visibles(), vistos = new Set();
-  if (!todo.length) return <><Pago /><SinTienda /></>;
+  if (!todo.length) return <><Pago /><Municipio /><SinTienda /></>;
   const marcados = c => todo.map(p => [juicio(p), p]).filter(([j]) => j?.c === c).sort((a, b) => c === 'bien' ? a[0].x - b[0].x : b[0].x - a[0].x).filter(([, p]) => !vistos.has(p.k + c) && vistos.add(p.k + c)), buenos = marcados('bien'), caros = marcados('caro'), f = revisado();
   const ks = D.basicos.filter(k => ofertas(k).length);
   return <>
     <section class="pizarra"><h1>¿Dónde está más barata la comida hoy?</h1><p>Precios de tiendas online y de grupos de Facebook de {provincia()}, en un solo lugar. Tocas, comparas y le escribes a quien vende.</p><p class="al-dia">Precios revisados {hace(f)}, {fecha(f)}.</p>
       <ul class="atajos">{Object.entries(D.categorias).filter(([g]) => todo.some(p => p.g === g)).map(([g, n]) => <li key={g}><a href={`#/c/${g}`}><Dibujo g={g} /><span>{n}</span></a></li>)}</ul></section>
-    <Pago />
+    <Pago /><Municipio />
     <h2>Lo más barato hoy</h2><ul class="filas">{ks.map(k => <Fila key={k} k={k} />)}</ul>
     <OtraMoneda n={conOtraMoneda().length} />
     {buenos.length > 0 && <><h2>Buenos precios</h2><p>Cuestan menos que lo normal para su tamaño.</p><Carril n="Buenos precios">{buenos.slice(0, 14).map(([j, p]) => <Tarjeta key={p.id} p={p} nota={j.d} />)}</Carril></>}
@@ -138,9 +140,9 @@ function Inicio() {
 function Categoria({ g }) {
   const [k, filtrar] = useState(''), [orden, ordenar] = useState(() => tiposDe(g).length ? 'bueno' : 'barato');
   const todo = visibles().filter(p => p.g === g), tipos = Object.keys(D.tipos).filter(t => todo.some(p => p.k === t)), ks = tiposDe(g);
-  if (!todo.length) return <><h1>{D.categorias[g]}</h1><Pago /><SinTienda f={p => p.g === g} /></>;
+  if (!todo.length) return <><h1>{D.categorias[g]}</h1><Pago /><Municipio /><SinTienda f={p => p.g === g} /></>;
   const f = { barato: (a, b) => a.e - b.e, bueno: (a, b) => (juicio(a)?.x ?? 9) - (juicio(b)?.x ?? 9) || a.e - b.e, caro: (a, b) => b.e - a.e };
-  return <><div class="titulo" style={{ '--tono': tono(g) }}><Dibujo g={g} /><div><h1>{D.categorias[g]}</h1><p>{todo.length} productos en {provincia()}</p></div></div><Pago />
+  return <><div class="titulo" style={{ '--tono': tono(g) }}><Dibujo g={g} /><div><h1>{D.categorias[g]}</h1><p>{todo.length} productos en {provincia()}</p></div></div><Pago /><Municipio />
     {ks.length > 0 && <><h2>Lo más barato, el promedio y lo más caro</h2><Comparaciones ks={ks} n={6} /></>}
     <h2>Todos los productos</h2>
     {tipos.length > 1 && <div class="chips" role="group" aria-label="Filtrar">{['', ...tipos].map(t => <button key={t} aria-pressed={k === t} onClick={() => filtrar(t)}>{t ? D.tipos[t].n : 'Todo'}</button>)}</div>}
@@ -150,14 +152,14 @@ function Categoria({ g }) {
 
 function Tipo({ k }) {
   const T = D.tipos[k], todos = ofertas(k).length ? tamanos(k) : [], [cual, elegir] = useState(null);
-  if (!todos.length) return <><h1>{T.n}</h1><Pago /><SinTienda f={p => p.k === k} /></>;
+  if (!todos.length) return <><h1>{T.n}</h1><Pago /><Municipio /><SinTienda f={p => p.k === k} /></>;
   // Un botón para los seis tamaños más comunes; los demás van juntos, y los sacos y cajas aparte.
   const u = usual(k), comunes = todos.filter(t => !t.grande && t !== u && t.o.length > 1).sort((a, b) => b.v - a.v || b.o.length - a.o.length).slice(0, 5), sueltos = todos.filter(t => !t.grande && t !== u && !comunes.includes(t)), grandes = todos.filter(t => t.grande && t !== u);
   const juntar = (n, x) => x.length ? [{ n, o: x.flatMap(t => t.o).sort((a, b) => a.c - b.c || a.e - b.e), mezcla: true }] : [];
   const botones = [...todos.filter(t => t === u || comunes.includes(t)), ...juntar('Otros tamaños', sueltos), ...juntar('Sacos y cajas', grandes)];
   const t = botones.find(b => b.n === cual) || u, p = t.o[0], c = !t.mezcla && cambio(p);
   const tiendas = t.mezcla ? [] : t.o.filter((x, i) => t.o.findIndex(y => y.t === x.t) === i);
-  return <><h1>{T.n}</h1><Pago />{botones.length > 1 && <><p>¿De qué tamaño lo quieres?</p><div class="chips" role="group" aria-label="Tamaño">{botones.map(b => <button key={b.n} aria-pressed={b === t || b.n === t.n} onClick={() => elegir(b.n)}>{b.n}</button>)}</div></>}
+  return <><h1>{T.n}</h1><Pago /><Municipio />{botones.length > 1 && <><p>¿De qué tamaño lo quieres?</p><div class="chips" role="group" aria-label="Tamaño">{botones.map(b => <button key={b.n} aria-pressed={b === t || b.n === t.n} onClick={() => elegir(b.n)}>{b.n}</button>)}</div></>}
     {t.mezcla ? <><h2>{t.n}</h2><p>Van del más pequeño al más grande. Cada uno trae una cantidad distinta: fíjate en cuánto trae antes de comparar.</p></> : <>
       <h2>{T.n}, {t.n}</h2><ul class="comparas una"><Comparacion k={k} t={t} solo /></ul>
       {tiendas.length > 1 && <><h2>¿Quién lo vende más barato?</h2><Barras filas={tiendas.slice(0, 8).map(x => [D.tiendas[x.t].n, x.e, `#/x/${x.id}`, x.v])} /></>}
@@ -213,7 +215,7 @@ function Ajustes() {
   abrirAjustes = () => r.current.showModal();
   return <dialog ref={r} aria-labelledby="ta" onClick={e => e.target === r.current && r.current.close()}><div>
     <div class="cabeza"><h2 id="ta">Ajustes</h2><button class="redondo" aria-label="Cerrar" onClick={() => r.current.close()}><Icono n="cerrar" /></button></div>
-    <Lugar /><Pago /><Tiendas />
+    <Lugar /><Pago /><Municipio /><Tiendas />
     <Opciones n="Tema" v={S.tema} f={v => poner('tema', v)} o={[['auto', 'Automático'], ['claro', 'Claro'], ['oscuro', 'Oscuro']]} />
     <label class="check"><input type="checkbox" checked={!S.fotos} onChange={e => poner('fotos', !e.target.checked)} />Ahorrar datos: no cargar fotos</label>
     <p class="nota">¿Se fue la luz? El tema oscuro gasta menos batería en muchos teléfonos, y lo último que viste sigue aquí sin conexión.</p></div></dialog>;
